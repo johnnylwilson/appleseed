@@ -11,7 +11,6 @@ export const site = {
   // Where the audit and contact forms send submissions (Formspree emails them to you).
   formEndpoint: 'https://formspree.io/f/mnpdjryd',
   // Template showcase: prospects pick an industry and template there and request a preview through its own form.
-  templatesUrl: 'https://templates.porchlightmktg.com/',
   year: 2026,
   // Google Business Profile map. Paste the embed URL here (the src="..." value from Google Maps:
   // Share > Embed a map). Leave empty to show the illustrated placeholder map.
@@ -23,11 +22,10 @@ export const services = [
   { slug: 'website-design', name: 'Web Design', short: 'A new website you can see before you pay.', icon: 'layout' },
 ];
 
-// Industry pages under /website-design/<slug>. Each shows the four designs set up for that trade
-// (live demos on the template showcase) with copy written for that trade only.
-const showcase = (industry: string, design: string) => `https://templates.porchlightmktg.com/${industry}/${design}/site/`;
-// Each design × trade also has its own subdomain (e.g. around-town-landscaping.porchlightmktg.com) for "Open full screen".
-const fullSite = (industry: string, design: string) => `https://${design}-${industry}.porchlightmktg.com/`;
+// Industry pages under /website-design/<slug>. Each shows the four designs set up for that trade, with copy written
+// for that trade only. Each design × trade is a live demo on its own subdomain (e.g. around-town-landscaping.appleseed.agency),
+// used both for the embedded preview and for "Open full screen".
+const fullSite = (industry: string, design: string) => `https://${design}-${industry}.appleseed.agency/`;
 // Template numbers and names, in order, for the preview pages and their request forms.
 export const designMeta: Record<string, { number: number; name: string }> = {
   'around-town': { number: 1, name: 'Around Town' },
@@ -78,10 +76,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Four designs,', 'set up for roofers'],
       items: [
-        { name: 'Around Town Roofing', template: 'around-town', url: showcase('roofing', 'around-town'), full: fullSite('roofing', 'around-town'), img: '/images/samples/roofing-around-town.webp', w: 784, h: 4836 },
-        { name: 'Open Door Roofing', template: 'open-door', url: showcase('roofing', 'open-door'), full: fullSite('roofing', 'open-door'), img: '/images/samples/roofing-open-door.webp', w: 784, h: 5166 },
-        { name: 'On Call Roofing', template: 'on-call', url: showcase('roofing', 'on-call'), full: fullSite('roofing', 'on-call'), img: '/images/samples/roofing-on-call.webp', w: 784, h: 5297 },
-        { name: 'Close to Home Roofing', template: 'close-to-home', url: showcase('roofing', 'close-to-home'), full: fullSite('roofing', 'close-to-home'), img: '/images/samples/roofing-close-to-home.webp', w: 784, h: 4863 },
+        { name: 'Around Town Roofing', template: 'around-town', url: fullSite('roofing', 'around-town'), full: fullSite('roofing', 'around-town'), img: '/images/samples/roofing-around-town.webp', w: 784, h: 4836 },
+        { name: 'Open Door Roofing', template: 'open-door', url: fullSite('roofing', 'open-door'), full: fullSite('roofing', 'open-door'), img: '/images/samples/roofing-open-door.webp', w: 784, h: 5166 },
+        { name: 'On Call Roofing', template: 'on-call', url: fullSite('roofing', 'on-call'), full: fullSite('roofing', 'on-call'), img: '/images/samples/roofing-on-call.webp', w: 784, h: 5297 },
+        { name: 'Close to Home Roofing', template: 'close-to-home', url: fullSite('roofing', 'close-to-home'), full: fullSite('roofing', 'close-to-home'), img: '/images/samples/roofing-close-to-home.webp', w: 784, h: 4863 },
       ],
     },
     pricing: {
@@ -139,10 +137,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Four designs,', 'set up for landscapers'],
       items: [
-        { name: 'Around Town Landscaping', template: 'around-town', url: showcase('landscaping', 'around-town'), full: fullSite('landscaping', 'around-town'), img: '/images/samples/landscaping-around-town.webp', w: 784, h: 4869 },
-        { name: 'Open Door Landscaping', template: 'open-door', url: showcase('landscaping', 'open-door'), full: fullSite('landscaping', 'open-door'), img: '/images/samples/landscaping-open-door.webp', w: 784, h: 5209 },
-        { name: 'On Call Landscaping', template: 'on-call', url: showcase('landscaping', 'on-call'), full: fullSite('landscaping', 'on-call'), img: '/images/samples/landscaping-on-call.webp', w: 784, h: 5313 },
-        { name: 'Close to Home Landscaping', template: 'close-to-home', url: showcase('landscaping', 'close-to-home'), full: fullSite('landscaping', 'close-to-home'), img: '/images/samples/landscaping-close-to-home.webp', w: 784, h: 4832 },
+        { name: 'Around Town Landscaping', template: 'around-town', url: fullSite('landscaping', 'around-town'), full: fullSite('landscaping', 'around-town'), img: '/images/samples/landscaping-around-town.webp', w: 784, h: 4869 },
+        { name: 'Open Door Landscaping', template: 'open-door', url: fullSite('landscaping', 'open-door'), full: fullSite('landscaping', 'open-door'), img: '/images/samples/landscaping-open-door.webp', w: 784, h: 5209 },
+        { name: 'On Call Landscaping', template: 'on-call', url: fullSite('landscaping', 'on-call'), full: fullSite('landscaping', 'on-call'), img: '/images/samples/landscaping-on-call.webp', w: 784, h: 5313 },
+        { name: 'Close to Home Landscaping', template: 'close-to-home', url: fullSite('landscaping', 'close-to-home'), full: fullSite('landscaping', 'close-to-home'), img: '/images/samples/landscaping-close-to-home.webp', w: 784, h: 4832 },
       ],
     },
     pricing: {
@@ -201,10 +199,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Four designs,', 'ready for HVAC'],
       items: [
-        { name: 'Around Town Air', template: 'around-town', url: showcase('hvac', 'around-town'), full: fullSite('hvac', 'around-town'), img: '/images/samples/hvac-around-town.webp', w: 784, h: 4653 },
-        { name: 'Open Door Air', template: 'open-door', url: showcase('hvac', 'open-door'), full: fullSite('hvac', 'open-door'), img: '/images/samples/hvac-open-door.webp', w: 784, h: 5038 },
-        { name: 'On Call Air', template: 'on-call', url: showcase('hvac', 'on-call'), full: fullSite('hvac', 'on-call'), img: '/images/samples/hvac-on-call.webp', w: 784, h: 5136 },
-        { name: 'Close to Home Air', template: 'close-to-home', url: showcase('hvac', 'close-to-home'), full: fullSite('hvac', 'close-to-home'), img: '/images/samples/hvac-close-to-home.webp', w: 784, h: 4702 },
+        { name: 'Around Town Air', template: 'around-town', url: fullSite('hvac', 'around-town'), full: fullSite('hvac', 'around-town'), img: '/images/samples/hvac-around-town.webp', w: 784, h: 4653 },
+        { name: 'Open Door Air', template: 'open-door', url: fullSite('hvac', 'open-door'), full: fullSite('hvac', 'open-door'), img: '/images/samples/hvac-open-door.webp', w: 784, h: 5038 },
+        { name: 'On Call Air', template: 'on-call', url: fullSite('hvac', 'on-call'), full: fullSite('hvac', 'on-call'), img: '/images/samples/hvac-on-call.webp', w: 784, h: 5136 },
+        { name: 'Close to Home Air', template: 'close-to-home', url: fullSite('hvac', 'close-to-home'), full: fullSite('hvac', 'close-to-home'), img: '/images/samples/hvac-close-to-home.webp', w: 784, h: 4702 },
       ],
     },
     pricing: {
@@ -262,10 +260,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Four designs,', 'built for plumbers'],
       items: [
-        { name: 'Around Town Plumbing', template: 'around-town', url: showcase('plumbing', 'around-town'), full: fullSite('plumbing', 'around-town'), img: '/images/samples/plumbing-around-town.webp', w: 784, h: 4785 },
-        { name: 'Open Door Plumbing', template: 'open-door', url: showcase('plumbing', 'open-door'), full: fullSite('plumbing', 'open-door'), img: '/images/samples/plumbing-open-door.webp', w: 784, h: 5119 },
-        { name: 'On Call Plumbing', template: 'on-call', url: showcase('plumbing', 'on-call'), full: fullSite('plumbing', 'on-call'), img: '/images/samples/plumbing-on-call.webp', w: 784, h: 5301 },
-        { name: 'Close to Home Plumbing', template: 'close-to-home', url: showcase('plumbing', 'close-to-home'), full: fullSite('plumbing', 'close-to-home'), img: '/images/samples/plumbing-close-to-home.webp', w: 784, h: 4826 },
+        { name: 'Around Town Plumbing', template: 'around-town', url: fullSite('plumbing', 'around-town'), full: fullSite('plumbing', 'around-town'), img: '/images/samples/plumbing-around-town.webp', w: 784, h: 4785 },
+        { name: 'Open Door Plumbing', template: 'open-door', url: fullSite('plumbing', 'open-door'), full: fullSite('plumbing', 'open-door'), img: '/images/samples/plumbing-open-door.webp', w: 784, h: 5119 },
+        { name: 'On Call Plumbing', template: 'on-call', url: fullSite('plumbing', 'on-call'), full: fullSite('plumbing', 'on-call'), img: '/images/samples/plumbing-on-call.webp', w: 784, h: 5301 },
+        { name: 'Close to Home Plumbing', template: 'close-to-home', url: fullSite('plumbing', 'close-to-home'), full: fullSite('plumbing', 'close-to-home'), img: '/images/samples/plumbing-close-to-home.webp', w: 784, h: 4826 },
       ],
     },
     pricing: {
@@ -323,10 +321,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Four designs,', 'made for pool pros'],
       items: [
-        { name: 'Around Town Pools', template: 'around-town', url: showcase('pool', 'around-town'), full: fullSite('pools', 'around-town'), img: '/images/samples/pool-around-town.webp', w: 784, h: 4845 },
-        { name: 'Open Door Pools', template: 'open-door', url: showcase('pool', 'open-door'), full: fullSite('pools', 'open-door'), img: '/images/samples/pool-open-door.webp', w: 784, h: 5184 },
-        { name: 'On Call Pools', template: 'on-call', url: showcase('pool', 'on-call'), full: fullSite('pools', 'on-call'), img: '/images/samples/pool-on-call.webp', w: 784, h: 5353 },
-        { name: 'Close to Home Pools', template: 'close-to-home', url: showcase('pool', 'close-to-home'), full: fullSite('pools', 'close-to-home'), img: '/images/samples/pool-close-to-home.webp', w: 784, h: 4890 },
+        { name: 'Around Town Pools', template: 'around-town', url: fullSite('pools', 'around-town'), full: fullSite('pools', 'around-town'), img: '/images/samples/pool-around-town.webp', w: 784, h: 4845 },
+        { name: 'Open Door Pools', template: 'open-door', url: fullSite('pools', 'open-door'), full: fullSite('pools', 'open-door'), img: '/images/samples/pool-open-door.webp', w: 784, h: 5184 },
+        { name: 'On Call Pools', template: 'on-call', url: fullSite('pools', 'on-call'), full: fullSite('pools', 'on-call'), img: '/images/samples/pool-on-call.webp', w: 784, h: 5353 },
+        { name: 'Close to Home Pools', template: 'close-to-home', url: fullSite('pools', 'close-to-home'), full: fullSite('pools', 'close-to-home'), img: '/images/samples/pool-close-to-home.webp', w: 784, h: 4890 },
       ],
     },
     pricing: {
@@ -384,10 +382,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Pest control designs', 'to choose from'],
       items: [
-        { name: 'Around Town Pest Control', template: 'around-town', url: showcase('pest-control', 'around-town'), full: fullSite('pest-control', 'around-town'), img: '/images/samples/pest-control-around-town.webp', w: 784, h: 4958 },
-        { name: 'Open Door Pest Control', template: 'open-door', url: showcase('pest-control', 'open-door'), full: fullSite('pest-control', 'open-door'), img: '/images/samples/pest-control-open-door.webp', w: 784, h: 5266 },
-        { name: 'On Call Pest Control', template: 'on-call', url: showcase('pest-control', 'on-call'), full: fullSite('pest-control', 'on-call'), img: '/images/samples/pest-control-on-call.webp', w: 784, h: 5487 },
-        { name: 'Close to Home Pest Control', template: 'close-to-home', url: showcase('pest-control', 'close-to-home'), full: fullSite('pest-control', 'close-to-home'), img: '/images/samples/pest-control-close-to-home.webp', w: 784, h: 4940 },
+        { name: 'Around Town Pest Control', template: 'around-town', url: fullSite('pest-control', 'around-town'), full: fullSite('pest-control', 'around-town'), img: '/images/samples/pest-control-around-town.webp', w: 784, h: 4958 },
+        { name: 'Open Door Pest Control', template: 'open-door', url: fullSite('pest-control', 'open-door'), full: fullSite('pest-control', 'open-door'), img: '/images/samples/pest-control-open-door.webp', w: 784, h: 5266 },
+        { name: 'On Call Pest Control', template: 'on-call', url: fullSite('pest-control', 'on-call'), full: fullSite('pest-control', 'on-call'), img: '/images/samples/pest-control-on-call.webp', w: 784, h: 5487 },
+        { name: 'Close to Home Pest Control', template: 'close-to-home', url: fullSite('pest-control', 'close-to-home'), full: fullSite('pest-control', 'close-to-home'), img: '/images/samples/pest-control-close-to-home.webp', w: 784, h: 4940 },
       ],
     },
     pricing: {
@@ -445,10 +443,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Electrician designs', 'ready to preview'],
       items: [
-        { name: 'Around Town Electric', template: 'around-town', url: showcase('electricians', 'around-town'), full: fullSite('electricians', 'around-town'), img: '/images/samples/electricians-around-town.webp', w: 784, h: 4649 },
-        { name: 'Open Door Electric', template: 'open-door', url: showcase('electricians', 'open-door'), full: fullSite('electricians', 'open-door'), img: '/images/samples/electricians-open-door.webp', w: 784, h: 5140 },
-        { name: 'On Call Electric', template: 'on-call', url: showcase('electricians', 'on-call'), full: fullSite('electricians', 'on-call'), img: '/images/samples/electricians-on-call.webp', w: 784, h: 5234 },
-        { name: 'Close to Home Electric', template: 'close-to-home', url: showcase('electricians', 'close-to-home'), full: fullSite('electricians', 'close-to-home'), img: '/images/samples/electricians-close-to-home.webp', w: 784, h: 4733 },
+        { name: 'Around Town Electric', template: 'around-town', url: fullSite('electricians', 'around-town'), full: fullSite('electricians', 'around-town'), img: '/images/samples/electricians-around-town.webp', w: 784, h: 4649 },
+        { name: 'Open Door Electric', template: 'open-door', url: fullSite('electricians', 'open-door'), full: fullSite('electricians', 'open-door'), img: '/images/samples/electricians-open-door.webp', w: 784, h: 5140 },
+        { name: 'On Call Electric', template: 'on-call', url: fullSite('electricians', 'on-call'), full: fullSite('electricians', 'on-call'), img: '/images/samples/electricians-on-call.webp', w: 784, h: 5234 },
+        { name: 'Close to Home Electric', template: 'close-to-home', url: fullSite('electricians', 'close-to-home'), full: fullSite('electricians', 'close-to-home'), img: '/images/samples/electricians-close-to-home.webp', w: 784, h: 4733 },
       ],
     },
     pricing: {
@@ -506,10 +504,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Inspection designs', 'to compare'],
       items: [
-        { name: 'Around Town Home Inspections', template: 'around-town', url: showcase('home-inspectors', 'around-town'), full: fullSite('inspectors', 'around-town'), img: '/images/samples/home-inspectors-around-town.webp', w: 784, h: 4947 },
-        { name: 'Open Door Home Inspections', template: 'open-door', url: showcase('home-inspectors', 'open-door'), full: fullSite('inspectors', 'open-door'), img: '/images/samples/home-inspectors-open-door.webp', w: 784, h: 5319 },
-        { name: 'On Call Home Inspections', template: 'on-call', url: showcase('home-inspectors', 'on-call'), full: fullSite('inspectors', 'on-call'), img: '/images/samples/home-inspectors-on-call.webp', w: 784, h: 5465 },
-        { name: 'Close to Home Home Inspections', template: 'close-to-home', url: showcase('home-inspectors', 'close-to-home'), full: fullSite('inspectors', 'close-to-home'), img: '/images/samples/home-inspectors-close-to-home.webp', w: 784, h: 5029 },
+        { name: 'Around Town Home Inspections', template: 'around-town', url: fullSite('inspectors', 'around-town'), full: fullSite('inspectors', 'around-town'), img: '/images/samples/home-inspectors-around-town.webp', w: 784, h: 4947 },
+        { name: 'Open Door Home Inspections', template: 'open-door', url: fullSite('inspectors', 'open-door'), full: fullSite('inspectors', 'open-door'), img: '/images/samples/home-inspectors-open-door.webp', w: 784, h: 5319 },
+        { name: 'On Call Home Inspections', template: 'on-call', url: fullSite('inspectors', 'on-call'), full: fullSite('inspectors', 'on-call'), img: '/images/samples/home-inspectors-on-call.webp', w: 784, h: 5465 },
+        { name: 'Close to Home Home Inspections', template: 'close-to-home', url: fullSite('inspectors', 'close-to-home'), full: fullSite('inspectors', 'close-to-home'), img: '/images/samples/home-inspectors-close-to-home.webp', w: 784, h: 5029 },
       ],
     },
     pricing: {
@@ -567,10 +565,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Surveying designs', 'side by side'],
       items: [
-        { name: 'Around Town Surveying', template: 'around-town', url: showcase('land-surveyors', 'around-town'), full: fullSite('surveyors', 'around-town'), img: '/images/samples/land-surveyors-around-town.webp', w: 784, h: 4857 },
-        { name: 'Open Door Surveying', template: 'open-door', url: showcase('land-surveyors', 'open-door'), full: fullSite('surveyors', 'open-door'), img: '/images/samples/land-surveyors-open-door.webp', w: 784, h: 5291 },
-        { name: 'On Call Surveying', template: 'on-call', url: showcase('land-surveyors', 'on-call'), full: fullSite('surveyors', 'on-call'), img: '/images/samples/land-surveyors-on-call.webp', w: 784, h: 5390 },
-        { name: 'Close to Home Surveying', template: 'close-to-home', url: showcase('land-surveyors', 'close-to-home'), full: fullSite('surveyors', 'close-to-home'), img: '/images/samples/land-surveyors-close-to-home.webp', w: 784, h: 4940 },
+        { name: 'Around Town Surveying', template: 'around-town', url: fullSite('surveyors', 'around-town'), full: fullSite('surveyors', 'around-town'), img: '/images/samples/land-surveyors-around-town.webp', w: 784, h: 4857 },
+        { name: 'Open Door Surveying', template: 'open-door', url: fullSite('surveyors', 'open-door'), full: fullSite('surveyors', 'open-door'), img: '/images/samples/land-surveyors-open-door.webp', w: 784, h: 5291 },
+        { name: 'On Call Surveying', template: 'on-call', url: fullSite('surveyors', 'on-call'), full: fullSite('surveyors', 'on-call'), img: '/images/samples/land-surveyors-on-call.webp', w: 784, h: 5390 },
+        { name: 'Close to Home Surveying', template: 'close-to-home', url: fullSite('surveyors', 'close-to-home'), full: fullSite('surveyors', 'close-to-home'), img: '/images/samples/land-surveyors-close-to-home.webp', w: 784, h: 4940 },
       ],
     },
     pricing: {
@@ -628,10 +626,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Septic designs', 'to look through'],
       items: [
-        { name: 'Around Town Septic', template: 'around-town', url: showcase('septic', 'around-town'), full: fullSite('septic', 'around-town'), img: '/images/samples/septic-around-town.webp', w: 784, h: 4809 },
-        { name: 'Open Door Septic', template: 'open-door', url: showcase('septic', 'open-door'), full: fullSite('septic', 'open-door'), img: '/images/samples/septic-open-door.webp', w: 784, h: 5151 },
-        { name: 'On Call Septic', template: 'on-call', url: showcase('septic', 'on-call'), full: fullSite('septic', 'on-call'), img: '/images/samples/septic-on-call.webp', w: 784, h: 5345 },
-        { name: 'Close to Home Septic', template: 'close-to-home', url: showcase('septic', 'close-to-home'), full: fullSite('septic', 'close-to-home'), img: '/images/samples/septic-close-to-home.webp', w: 784, h: 4907 },
+        { name: 'Around Town Septic', template: 'around-town', url: fullSite('septic', 'around-town'), full: fullSite('septic', 'around-town'), img: '/images/samples/septic-around-town.webp', w: 784, h: 4809 },
+        { name: 'Open Door Septic', template: 'open-door', url: fullSite('septic', 'open-door'), full: fullSite('septic', 'open-door'), img: '/images/samples/septic-open-door.webp', w: 784, h: 5151 },
+        { name: 'On Call Septic', template: 'on-call', url: fullSite('septic', 'on-call'), full: fullSite('septic', 'on-call'), img: '/images/samples/septic-on-call.webp', w: 784, h: 5345 },
+        { name: 'Close to Home Septic', template: 'close-to-home', url: fullSite('septic', 'close-to-home'), full: fullSite('septic', 'close-to-home'), img: '/images/samples/septic-close-to-home.webp', w: 784, h: 4907 },
       ],
     },
     pricing: {
@@ -689,10 +687,10 @@ export const industryPages: Record<string, any> = {
     designs: {
       title: ['Enclosure designs', 'to choose from'],
       items: [
-        { name: 'Around Town Screen Enclosures', template: 'around-town', url: showcase('screen-enclosures', 'around-town'), full: fullSite('screens', 'around-town'), img: '/images/samples/screen-enclosures-around-town.webp', w: 784, h: 4798 },
-        { name: 'Open Door Screen Enclosures', template: 'open-door', url: showcase('screen-enclosures', 'open-door'), full: fullSite('screens', 'open-door'), img: '/images/samples/screen-enclosures-open-door.webp', w: 784, h: 5193 },
-        { name: 'On Call Screen Enclosures', template: 'on-call', url: showcase('screen-enclosures', 'on-call'), full: fullSite('screens', 'on-call'), img: '/images/samples/screen-enclosures-on-call.webp', w: 784, h: 5311 },
-        { name: 'Close to Home Screen Enclosures', template: 'close-to-home', url: showcase('screen-enclosures', 'close-to-home'), full: fullSite('screens', 'close-to-home'), img: '/images/samples/screen-enclosures-close-to-home.webp', w: 784, h: 4888 },
+        { name: 'Around Town Screen Enclosures', template: 'around-town', url: fullSite('screens', 'around-town'), full: fullSite('screens', 'around-town'), img: '/images/samples/screen-enclosures-around-town.webp', w: 784, h: 4798 },
+        { name: 'Open Door Screen Enclosures', template: 'open-door', url: fullSite('screens', 'open-door'), full: fullSite('screens', 'open-door'), img: '/images/samples/screen-enclosures-open-door.webp', w: 784, h: 5193 },
+        { name: 'On Call Screen Enclosures', template: 'on-call', url: fullSite('screens', 'on-call'), full: fullSite('screens', 'on-call'), img: '/images/samples/screen-enclosures-on-call.webp', w: 784, h: 5311 },
+        { name: 'Close to Home Screen Enclosures', template: 'close-to-home', url: fullSite('screens', 'close-to-home'), full: fullSite('screens', 'close-to-home'), img: '/images/samples/screen-enclosures-close-to-home.webp', w: 784, h: 4888 },
       ],
     },
     pricing: {
@@ -726,19 +724,19 @@ export const industryPages: Record<string, any> = {
 // Template designs shown on /templates. Each design is demoed as a different industry on the template site;
 // a client's site uses the design with their own industry, branding and copy.
 export const templateDesigns = [
-  { slug: 'around-town', number: 1, name: 'Around Town', industry: 'Roofing', sample: 'a roofing company', industrySlug: 'roofing', full: 'https://around-town-roofing.porchlightmktg.com/' },
-  { slug: 'open-door', number: 2, name: 'Open Door', industry: 'Landscaping', sample: 'a landscaping company', industrySlug: 'landscaping', full: 'https://open-door-landscaping.porchlightmktg.com/' },
-  { slug: 'on-call', number: 3, name: 'On Call', industry: 'Pool', sample: 'a pool company', industrySlug: 'pool', full: 'https://on-call-pools.porchlightmktg.com/' },
-  { slug: 'close-to-home', number: 4, name: 'Close to Home', industry: 'Home inspection', sample: 'a home inspection company', industrySlug: 'home-inspectors', full: 'https://close-to-home-inspectors.porchlightmktg.com/' },
+  { slug: 'around-town', number: 1, name: 'Around Town', industry: 'Roofing', sample: 'a roofing company', industrySlug: 'roofing', full: 'https://around-town-roofing.appleseed.agency/' },
+  { slug: 'open-door', number: 2, name: 'Open Door', industry: 'Landscaping', sample: 'a landscaping company', industrySlug: 'landscaping', full: 'https://open-door-landscaping.appleseed.agency/' },
+  { slug: 'on-call', number: 3, name: 'On Call', industry: 'Pool', sample: 'a pool company', industrySlug: 'pool', full: 'https://on-call-pools.appleseed.agency/' },
+  { slug: 'close-to-home', number: 4, name: 'Close to Home', industry: 'Home inspection', sample: 'a home inspection company', industrySlug: 'home-inspectors', full: 'https://close-to-home-inspectors.appleseed.agency/' },
 ];
 // Sample sites on the web design page: three templates published as live demos on their own subdomains.
 // img is a full-length homepage screenshot (784px wide) used for the hover-to-scroll preview.
 export const sampleSites = [
-  { name: 'Around Town Pools', kind: 'Pool company', design: 'Around Town', number: 1, url: 'https://around-town-pools.porchlightmktg.com/', img: '/images/samples/around-town-pools.webp', w: 784, h: 4845 },
-  { name: 'Open Door Landscaping', kind: 'Landscaping company', design: 'Open Door', number: 2, url: 'https://open-door-landscaping.porchlightmktg.com/', img: '/images/samples/open-door-landscaping.webp', w: 784, h: 5209 },
-  { name: 'Close to Home Roofing', kind: 'Roofing company', design: 'Close to Home', number: 4, url: 'https://close-to-home-roofing.porchlightmktg.com/', img: '/images/samples/close-to-home-roofing.webp', w: 784, h: 4863 },
+  { name: 'Around Town Pools', kind: 'Pool company', design: 'Around Town', number: 1, url: 'https://around-town-pools.appleseed.agency/', img: '/images/samples/around-town-pools.webp', w: 784, h: 4845 },
+  { name: 'Open Door Landscaping', kind: 'Landscaping company', design: 'Open Door', number: 2, url: 'https://open-door-landscaping.appleseed.agency/', img: '/images/samples/open-door-landscaping.webp', w: 784, h: 5209 },
+  { name: 'Close to Home Roofing', kind: 'Roofing company', design: 'Close to Home', number: 4, url: 'https://close-to-home-roofing.appleseed.agency/', img: '/images/samples/close-to-home-roofing.webp', w: 784, h: 4863 },
 ];
-export const templateDemoUrl = (t: { slug: string; industrySlug: string }) => `${site.templatesUrl}${t.industrySlug}/${t.slug}/site/`;
+export const templateDemoUrl = (t: { full: string }) => t.full;
 
 // Real reviews carried over from Gridline. Confirm each client is OK with the new brand.
 export const testimonials = {

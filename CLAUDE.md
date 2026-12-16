@@ -76,7 +76,7 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 ## Industry pages (/website-design/<trade>)
 - Each trade's copy lives in industryPages in src/data/site.ts; written fresh for that trade, never adapted from another.
 - Design cards have one action: open /website-design/<trade>/<design> (form left, live demo right).
-  "All templates" goes back to the trade page; "Open full screen" goes to <design>-<trade>.porchlightmktg.com.
+  "All templates" goes back to the trade page; "Open full screen" goes to <design>-<trade>.appleseed.agency (the same subdomain is the embedded demo).
 - The web design page's concept-sites section is the exception and stays as is.
 
 ## Site details
