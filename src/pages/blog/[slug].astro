@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { articleSchema } from '../../data/schema';
+import CtaPair from '../../components/CtaPair.astro';
+import PostCard from '../../components/PostCard.astro';
+import { services } from '../../data/site';
+import { metaTitle } from '../../data/seo';
+import { inlineMarkdown } from '../../lib/markdown';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry, posts } }));
+}
+
+interface Props { entry: CollectionEntry<'blog'>; posts: CollectionEntry<'blog'>[] }
+
+const { entry, posts } = Astro.props;
+const { Content } = await render(entry);
+const post = entry.data;
+const svc = services.find((s) => s.name === post.service)!;
+const related = posts
+  .filter((p) => p.id !== entry.id && p.data.service === post.service)
+  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.data.order - a.data.order)
+  .slice(0, 3);
+const emptySlots = Array.from({ length: Math.max(0, 3 - related.length) });
+---
+<BaseLayout title={metaTitle(post.title)} description={post.description} current="blog" ogType="article" section={post.service} schema={articleSchema(post, entry.id)}>
+  <!-- Title on a soft periwinkle gradient, left aligned, straight bottom edge -->
+  <section class="article-hero">
+    <div class="wrap">
+      <a class="tag" href={`/${svc.slug}`} rel="tag">{post.service === 'Web Design' ? 'Web design' : post.service}</a>
+      <h1>{post.title}</h1>
+      <div class="article-meta">By {post.author === 'Johnny Wilson' ? <a href="/about" rel="author">{post.author}</a> : post.author}</div>
+    </div>
+  </section>
+  <article class="wrap article-body"><div class="prose"><Content /></div></article>
+
+  <!-- Closing note on navy, with Johnny's fist pump on its right edge -->
+  <div class="wrap">
+    <aside class="article-cta">
+      <h2>{post.closing.title}</h2>
+      <Fragment set:html={inlineMarkdown(post.closing.text)} />
+      <CtaPair />
+      <picture class="article-johnny">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-celebrating.webp" />
+        <img src="/brand/mascot/johnny-celebrating-motion.webp" width="260" height="417" alt="" loading="lazy" />
+      </picture>
+    </aside>
+  </div>
+
+  {related.length > 0 ? (
+    <section class="sec sec--toned sec--teal bg-grad-teal related-posts">
+      <div class="wrap">
+        <div class="head"><h2 class="h2">More on {post.service === 'Web Design' ? 'web design' : post.service}</h2></div>
+        <div class="posts">
+          {related.map((p) => <PostCard post={p} />)}
+          {emptySlots.map(() => <div class="post-slot" aria-hidden="true"></div>)}
+        </div>
+      </div>
+    </section>
+  ) : <div style="height:96px"></div>}
+</BaseLayout>

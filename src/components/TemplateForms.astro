@@ -1,0 +1,75 @@
+---
+// Template preview request on each /templates/<design> page.
+// "Do you already have an existing site?" switches between two forms: with a site, the current site supplies the
+// details; without one, a few short fields do. Both send to the same Formspree endpoint (site.formEndpoint).
+import { site } from '../data/site';
+
+interface Props {
+  template: { name: string; number: number };
+  // Set on the industry preview pages, so the request says which trade the design was shown for
+  industry?: string;
+}
+
+const { template, industry } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
+const label = `Template ${template.number}, ${template.name}${industry ? ` (${industry})` : ''}`;
+const forms = [
+  { key: 'yes', answer: 'Has a site' },
+  { key: 'no', answer: 'No site yet' },
+];
+---
+<div class="tpl-forms" data-tpl-forms>
+  <p class="tpl-q" id="tpl-q">Do you already have an existing site?</p>
+  <div class="tpl-toggle" role="group" aria-labelledby="tpl-q">
+    <button type="button" data-site="yes" aria-pressed="true">Yes, I do</button>
+    <button type="button" data-site="no" aria-pressed="false">No, not yet</button>
+  </div>
+
+  {forms.map((f) => (
+    <form class="form preview-form" data-lead-form data-site-form={f.key} method="post" action={endpoint} hidden={f.key === 'no'}>
+      <input type="hidden" name="form" value={`Template preview request: ${label}`} />
+      <input type="hidden" name="_subject" value={`Template preview request: ${label} (${f.answer.toLowerCase()})`} />
+      <input type="hidden" name="template" value={label} />
+      <input type="hidden" name="existing_site" value={f.answer} />
+      <div class="hp" aria-hidden="true">
+        <label for={`tpl-${f.key}-gotcha`}>Leave this field empty</label>
+        <input id={`tpl-${f.key}-gotcha`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="field"><label for={`tpl-${f.key}-name`}>Your name</label><input id={`tpl-${f.key}-name`} name="name" autocomplete="name" required /></div>
+      <div class="field"><label for={`tpl-${f.key}-email`}>Email</label><input id={`tpl-${f.key}-email`} name="email" type="email" autocomplete="email" required /></div>
+      <div class="field"><label for={`tpl-${f.key}-phone`}>Phone</label><input id={`tpl-${f.key}-phone`} name="phone" type="tel" autocomplete="tel" required /></div>
+      {f.key === 'no' && <div class="field"><label for={`tpl-${f.key}-biz`}>Business name</label><input id={`tpl-${f.key}-biz`} name="business" autocomplete="organization" required /></div>}
+      {f.key === 'no' && <div class="field"><label for={`tpl-${f.key}-industry`}>Industry</label><input id={`tpl-${f.key}-industry`} name="industry" placeholder="e.g. Roofing" required /></div>}
+      {f.key === 'no' && <div class="field"><label for={`tpl-${f.key}-creds`}>Licenses and credentials <span class="opt">(optional)</span></label><textarea id={`tpl-${f.key}-creds`} name="licenses_and_credentials" rows="2" placeholder="e.g. state license number, insurance, certifications, memberships"></textarea></div>}
+
+      {f.key === 'yes' ? (
+        <div class="field"><label for="tpl-yes-site">Current website address</label><input id="tpl-yes-site" name="current_website" inputmode="url" placeholder="https://" required /></div>
+      ) : (
+        <Fragment>
+          <div class="field"><label for="tpl-no-services">List up to three services</label><input id="tpl-no-services" name="services" placeholder="e.g. Roof repair, roof replacement, inspections" required /></div>
+          <div class="field"><label for="tpl-no-offices">List up to two office locations <span class="opt">(if applicable)</span></label><textarea id="tpl-no-offices" name="office_locations" rows="2" placeholder="One address per line"></textarea></div>
+          <div class="field"><label for="tpl-no-gbp">Google Business Profile link <span class="opt">(optional)</span></label><input id="tpl-no-gbp" name="google_business_profile" inputmode="url" placeholder="https://" /></div>
+          <div class="row">
+            <div class="field"><label for="tpl-no-colors">Brand colors <span class="opt">(optional)</span></label><input id="tpl-no-colors" name="brand_colors" placeholder="e.g. navy, orange" /></div>
+            <div class="field"><label for="tpl-no-logo">Logo link <span class="opt">(optional)</span></label><input id="tpl-no-logo" name="logo_link" inputmode="url" placeholder="https://" /></div>
+          </div>
+        </Fragment>
+      )}
+
+      <button class="btn btn-primary" type="submit">Get your free preview</button>
+      <div class="form-success" role="status" hidden>Thanks! Your request is in. Your preview link will arrive within 24 hours.</div>
+      <div class="form-error" role="alert" hidden>Sorry, your request didn't go through. Please call <a href={`tel:${site.phoneHref}`}>{site.phone}</a> or try again.</div>
+    </form>
+  ))}
+</div>
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-tpl-forms]');
+    if (!root) return;
+    root.querySelectorAll('[data-site]').forEach((btn) => btn.addEventListener('click', () => {
+      root.querySelectorAll('[data-site]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      root.querySelectorAll('[data-site-form]').forEach((f) => { f.hidden = f.dataset.siteForm !== btn.dataset.site; });
+    }));
+  })();
+</script>

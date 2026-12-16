@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-labelledby="title desc">
+  <title id="title">Appleseed sprouting</title>
+  <desc id="desc">The Appleseed coral seed grows a curved teal stem and two small leaves. Grows once and rests on its final frame.</desc>
+  <style>
+    /* Appleseed brand palette: Warm Coral #E67A63; Muted Teal #397D79. */
+    /* Static finished artwork is the fallback, including reduced-motion mode. */
+    #stem { stroke-dasharray: 100; stroke-dashoffset: 0; }
+    .leaf { transform-origin: 0 0; transform-box: view-box; }
+    @media (prefers-reduced-motion: no-preference) {
+      #stem { animation: stem-grow 6s cubic-bezier(.25,.65,.25,1) 1 both; }
+      #left-leaf { animation: left-unfold 6s ease-out 1 both; }
+      #right-leaf { animation: right-unfold 6s ease-out 1 both; }
+      
+      @keyframes stem-grow {
+        0%, 7% { stroke-dashoffset: 100; opacity: 0; }
+        7.5% { stroke-dashoffset: 100; opacity: 1; }
+        22% { stroke-dashoffset: 42; opacity: 1; }
+        29%, 100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes left-unfold {
+        0%, 22% { transform: rotate(33deg) scale(0); opacity: 0; }
+        23% { transform: rotate(33deg) scale(.02); opacity: 1; }
+        35% { transform: rotate(-3deg) scale(1.035); opacity: 1; }
+        40%, 100% { transform: rotate(0deg) scale(1); opacity: 1; }
+      }
+      @keyframes right-unfold {
+        0%, 29% { transform: rotate(-35deg) scale(0); opacity: 0; }
+        30% { transform: rotate(-35deg) scale(.02); opacity: 1; }
+        41% { transform: rotate(3deg) scale(1.035); opacity: 1; }
+        47%, 100% { transform: rotate(0deg) scale(1); opacity: 1; }
+      }
+      
+    }
+  </style>
+  <!-- Sprout sits behind the original seed path, so its base is always joined. -->
+  <g id="plant" fill="#397D79">
+    <path id="stem" d="M121 120 C116 105 106 90 109 71 C110 60 116 49 121 42" pathLength="100" fill="none" stroke="#397D79" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(109 78)">
+      <path class="leaf" id="left-leaf" d="M0 0 C-25 5 -44 -9 -49 -36 C-24 -35 -5 -23 0 0Z"/>
+    </g>
+    <g transform="translate(121 42)">
+      <path class="leaf" id="right-leaf" d="M0 0 C7 -23 27 -34 52 -31 C46 -8 24 7 0 0Z"/>
+    </g>
+  </g>
+  <g transform="translate(56 119) scale(.95) rotate(-28 50 50)">
+    <path fill="#E67A63" transform="translate(-141.35 -206.97) scale(0.4239)" d="M398.67 700.01C387.96 699.29 377.09 695.38 369.29 689.45C361.35 683.41 355.52 675.36 352.56 666.33C350.34 659.58 349.43 650.65 350.35 644.67C350.53 643.47 350.82 641.45 350.99 640.17C351.17 638.88 351.49 637.16 351.70 636.33C352.68 632.62 354.08 628.09 354.52 627.22C354.78 626.70 355.00 626.14 355.00 625.97C355.00 625.11 361.20 612.67 362.46 611.00C362.67 610.72 363.13 609.97 363.48 609.33C365.04 606.46 370.85 598.11 374.14 594.00C387.63 577.18 404.17 562.19 423.67 549.13C430.43 544.60 431.35 544.00 431.50 544.00C431.58 544.00 433.03 543.16 434.72 542.13C436.42 541.11 438.11 540.13 438.48 539.96C438.86 539.79 440.07 539.13 441.17 538.49C442.27 537.85 443.92 536.95 444.83 536.48C445.75 536.02 446.76 535.50 447.08 535.32C448.58 534.50 448.93 534.32 450.33 533.65C451.16 533.25 453.19 532.27 454.85 531.46C456.51 530.66 457.98 530.00 458.10 530.00C458.23 530.00 459.34 529.54 460.58 528.97C463.88 527.46 464.69 527.12 466.17 526.57C466.90 526.29 468.63 525.62 470.00 525.06C471.37 524.51 472.80 523.98 473.17 523.89C473.53 523.80 474.66 523.40 475.67 523.00C476.68 522.60 477.95 522.16 478.50 522.01C479.05 521.87 479.87 521.60 480.33 521.42C480.79 521.24 482.07 520.82 483.17 520.50C484.27 520.18 485.77 519.72 486.50 519.49C487.23 519.26 488.81 518.81 490.00 518.50C491.19 518.18 492.83 517.72 493.64 517.46C494.45 517.21 495.42 517.00 495.78 517.00C496.14 517.00 497.20 516.79 498.14 516.53C499.07 516.27 500.96 515.83 502.33 515.55C503.71 515.27 505.96 514.81 507.33 514.52C508.71 514.23 510.21 513.99 510.67 514.00C511.13 514.00 512.70 513.79 514.17 513.52C521.36 512.24 526.72 511.86 537.67 511.87C549.50 511.88 549.77 511.92 551.30 513.87C553.42 516.57 550.74 541.68 546.47 559.08C545.47 563.18 544.92 565.22 544.47 566.51C544.21 567.25 544.00 568.11 544.00 568.42C544.00 568.72 543.79 569.47 543.54 570.07C543.29 570.67 542.58 572.74 541.98 574.67C541.37 576.59 540.69 578.62 540.47 579.17C540.25 579.72 539.84 580.77 539.57 581.50C537.18 587.93 534.79 593.45 531.64 599.83C525.17 612.93 519.76 621.69 510.87 633.50C501.92 645.39 487.37 660.64 477.08 668.90C476.21 669.60 474.52 671.00 473.33 672.01C469.36 675.37 460.05 682.11 457.96 683.12C457.71 683.24 457.05 683.64 456.50 684.00C455.95 684.36 455.20 684.81 454.83 685.00C454.47 685.19 453.27 685.87 452.17 686.50C448.74 688.48 439.37 693.00 438.69 693.00C438.52 693.00 437.96 693.21 437.44 693.47C435.69 694.34 433.98 695.00 433.50 695.00C433.24 695.00 432.53 695.21 431.93 695.46C430.81 695.93 428.62 696.60 425.33 697.47C417.03 699.68 407.41 700.59 398.67 700.01Z"/>
+  </g>
+</svg>

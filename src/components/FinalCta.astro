@@ -1,0 +1,50 @@
+---
+// Closing call to action on every page: the kit's falling-apple tree on the left (the apple falls once, when it scrolls
+// into view), the apple silhouette band on the right.
+import Icon from './Icon.astro';
+import Wave from './Wave.astro';
+import { site } from '../data/site';
+interface Props {
+  title: string;
+  text: string;
+  audit?: string;
+  auditHref?: string;
+  eyebrow?: string;
+  // The section above is periwinkle 50 (no wave needed)
+  afterTint?: boolean;
+  // Colour of the section above when it isn't white (the top wave sits on it)
+  above?: string;
+  // More sections follow, so close with a wave back to white
+  waveAfter?: boolean;
+  // Second button: "Contact me" instead of the phone number
+  contact?: boolean;
+  // The city and hours line under the buttons
+  meta?: boolean;
+  // The apple silhouette band behind the section (off when the page uses it elsewhere: one band per page)
+  band?: boolean;
+  // Swap sides: tree on the right, apple silhouette on the left
+  flip?: boolean;
+  // White background (seeds under a white fade) when the section above is coloured
+  white?: boolean;
+}
+const { title, text, audit = 'Get my free preview', auditHref = '/free-preview', eyebrow = "Let's grow", afterTint = false, above, waveAfter = false, contact = false, meta = true, band = true, flip = false, white = false } = Astro.props;
+---
+{!afterTint && <Wave base={above} />}
+<section class:list={['sec closing center', { 'closing--plain': !band, 'closing--flip': flip, 'closing--white': white }]}>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="h2">{title}</h2>
+      <p class="sub">{text}</p>
+      <div class="cta-pair">
+        <a class="btn btn-coral" href={auditHref}>{audit} <Icon name="arrow" /></a>
+        {contact ? <a class="btn btn-ghost" href="/contact">Contact me</a> : <a class="btn btn-ghost" href={`tel:${site.phoneHref}`}><Icon name="phone" />Call {site.phone}</a>}
+      </div>
+      {meta && <p class="meta"><Icon name="pin" />{site.city} · Mon–Fri, 9 AM–5 PM</p>}
+    </div>
+  </div>
+  <div class="edges">
+    <div class:list={["edge grow deco", flip ? "edge-r" : "edge-l"]}><img class="replay" src="/brand/motion/appleseed-apple-tree-once-motion.svg" width="460" height="520" alt="" loading="lazy" /></div>
+  </div>
+</section>
+{waveAfter && <Wave flip />}

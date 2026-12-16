@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><title>Free audit</title><style>@media(prefers-reduced-motion:no-preference){@keyframes in{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes draw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+
+.pg{transform-box:fill-box;transform-origin:50% 100%;animation:in .5s cubic-bezier(.2,.7,.2,1) both}
+.ln{stroke-dasharray:1;animation:draw .35s ease-out both}.l1{animation-delay:.35s}.l2{animation-delay:.55s}.l3{animation-delay:.75s}
+.mg{transform-box:view-box;animation:scan 1s .85s cubic-bezier(.3,.7,.3,1) both}
+@keyframes scan{0%{opacity:0;transform:translate(10px,10px)}40%{opacity:1}60%{transform:translate(-5px,-4px)}80%{transform:translate(1px,1px)}100%{opacity:1;transform:none}}
+}</style><rect class="pg" x="16" y="12" width="28" height="38" rx="4" fill="#fff" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln l1" pathLength="1" d="M22 22h16" stroke="#A6A9D5" stroke-width="3" stroke-linecap="round"/><path class="ln l2" pathLength="1" d="M22 30h12" stroke="#A6A9D5" stroke-width="3" stroke-linecap="round"/><path class="ln l3" pathLength="1" d="M22 38h8" stroke="#A6A9D5" stroke-width="3" stroke-linecap="round"/><g class="mg"><circle cx="42" cy="42" r="8" fill="#fff" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 48l5 5" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

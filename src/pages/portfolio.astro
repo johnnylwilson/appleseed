@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sec from '../components/Sec.astro';
+import WorkCard from '../components/WorkCard.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { pageSchema } from '../data/schema';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('portfolio');
+const items = await getCollection('portfolio', ({ data }) => !data.draft);
+const groups: { name: string; label?: string; items?: any[] }[] = [
+  { name: 'Local SEO' },
+  { name: 'Web Design', label: 'Web design' },
+].map((g) => ({ ...g, items: items.filter((i) => i.data.category === g.name).sort((a, b) => a.data.order - b.data.order) }))
+  .filter((g) => g.items.length);
+---
+<BaseLayout title={seo.title} description={seo.description} current="portfolio" schema={pageSchema('CollectionPage', '/portfolio', 'portfolio')}>
+  <!-- Hero: centred and short, Johnny with his magnifying glass on the left edge -->
+  <section class="hero hero--grid hero--edges hero--short">
+    <div class="wrap">
+      <div class="copy">
+        <h1 class="eyebrow">Portfolio</h1>
+        <h2 class="display">Recent projects</h2>
+      </div>
+    </div>
+    <div class="edges">
+      <div class="edge edge-l short-johnny"><img src="/brand/mascot/johnny-magnifying-glass.webp" width="255" height="420" alt="" fetchpriority="high" /></div>
+    </div>
+  </section>
+
+  <!-- Local SEO work on the green gradient (straight top), web design on white, then the call to action -->
+  {groups.map((g, i) => (
+    i === 0 ? (
+      <Sec tone="teal" grad flat="top">
+        <div class="wrap">
+          <div class="head"><h2 class="h2">{g.label ?? g.name}</h2></div>
+          <div class="works">{g.items.map((item) => <WorkCard item={item} />)}</div>
+        </div>
+      </Sec>
+    ) : (
+      <section class="sec">
+        <div class="wrap">
+          <div class="head"><h2 class="h2">{g.label ?? g.name}</h2></div>
+          <div class="works">{g.items.map((item) => <WorkCard item={item} />)}</div>
+        </div>
+      </section>
+    )
+  ))}
+
+  <FinalCta title="Want to see what I would do for your business?" text="Tell me what you're working on, and I'll point you to the right place to start." contact meta={false} />
+</BaseLayout>

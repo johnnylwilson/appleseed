@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  left?: boolean;
+  // Use the heading as an H1 (page heroes that aren't the display style)
+  as?: 'h1' | 'h2';
+}
+const { eyebrow, title, intro, left = false, as = 'h2' } = Astro.props;
+const H = as;
+---
+<div class:list={['head', { 'head--left': left }]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <H class="h2" set:html={title} />
+  {intro && <p class="sub" set:html={intro} />}
+  <slot />
+</div>

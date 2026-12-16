@@ -1,0 +1,15 @@
+---
+// The free preview button always travels with a Contact me button.
+import Icon from './Icon.astro';
+interface Props {
+  audit?: string;
+  auditHref?: string;
+  contactHref?: string;
+  center?: boolean;
+}
+const { audit = 'Free preview', auditHref = '/free-preview', contactHref = '/contact', center = false } = Astro.props;
+---
+<div class:list={['cta-pair', { 'cta-pair--center': center }]}>
+  <a class="btn btn-coral" href={auditHref}>{audit} <Icon name="arrow" /></a>
+  <a class="btn btn-ghost" href={contactHref}>Contact me</a>
+</div>

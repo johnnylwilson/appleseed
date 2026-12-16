@@ -1,0 +1,61 @@
+---
+// Contact. One card in the hero: details on a navy panel, the form beside it. Then Lake Mary on a green sweep,
+// with Johnny beside the map, ending straight into the footer.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { businessSchema, pageSchema } from '../data/schema';
+import Sec from '../components/Sec.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import AuditForm from '../components/AuditForm.astro';
+import { site, areas } from '../data/site';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('contact');
+---
+<BaseLayout title={seo.title} description={seo.description} current="contact" schema={[pageSchema('ContactPage', '/contact', 'contact'), businessSchema()]}>
+  <section class="hero hero--grid hero--contact">
+    <div class="wrap">
+      <div class="copy">
+        <h1 class="eyebrow">Contact</h1>
+        <h2 class="display">Let's talk about your business.</h2>
+      </div>
+      <div class="contact-card">
+        <div class="contact-side">
+          <h2>Say hello</h2>
+          <p>I'd love to hear about your business and what you want more of. Give me a call or send a quick note, whichever is easier for you.</p>
+          <div class="contact-lines">
+            <div><i><Icon name="phone" /></i><span><b>Phone</b><a href={`tel:${site.phoneHref}`}>{site.phone}</a></span></div>
+            <div><i><Icon name="clock" /></i><span><b>Hours</b><span>{site.hours}</span></span></div>
+            <div><i><Icon name="pin" /></i><span><b>Location</b><span>{site.city}</span></span></div>
+            <div><i><Icon name="map" /></i><span><b>Other areas served</b><span class="area-links">{areas.map((a) => <a href={`/${a.slug}`}>{a.city}</a>)}</span></span></div>
+          </div>
+          <p class="contact-next">Rather see it than talk about it? Ask for a <a href="/free-preview">free preview</a> of your new site.</p>
+        </div>
+        <div class="contact-form" id="audit">
+          <AuditForm id="contact" formName="Contact page" split withServices cta="Send message" />
+        </div>
+      </div>
+    </div>
+    <Wave tone="teal" grad />
+  </section>
+
+  <!-- Lake Mary: copy on the left, the map (or illustration) and Johnny on the right, straight edge into the footer -->
+  <section class="sec sec--toned sec--teal bg-grad-teal sec--flat-bottom" style="padding-top:56px">
+    <div class="wrap location location--johnny">
+      <div>
+        <h2 class="h2">Rooted in Lake Mary, FL</h2>
+        <p class="sub">I work with local businesses wherever they are. If you're close by, let's grab a coffee. If you're farther out, I'm a phone call away.</p>
+        <dl class="gbp-facts">
+          <dt>Location</dt><dd>{site.city}</dd>
+          <dt>Hours</dt><dd>{site.hours}</dd>
+        </dl>
+      </div>
+      <div class="loc-wrap">
+        <div class="loc-card">
+          {site.gbpMapEmbed ? <iframe src={site.gbpMapEmbed} title="Appleseed on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe> : <img class="replay" src="/brand/illus/appleseed-neighborhood-communities-motion.svg" alt="Illustration of a neighborhood with homes and local shops" width="480" height="360" loading="lazy" />}
+        </div>
+        <img class="loc-johnny" src="/brand/mascot/johnny-search-results.webp" width="436" height="420" alt="" loading="lazy" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

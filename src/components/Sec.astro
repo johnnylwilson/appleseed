@@ -1,0 +1,34 @@
+---
+// A page section. Coloured sections get the kit's wave divider above and below,
+// so every change of background tone is softened the same way. Keep a white section between coloured ones.
+// tint = periwinkle 50 (the quiet default). tone picks another colour from the kit: p100, teal, coral or navy.
+import Wave, { type Tone } from './Wave.astro';
+interface Props {
+  tint?: boolean;
+  tone?: Tone;
+  id?: string;
+  class?: string;
+  tight?: boolean;
+  label?: string;
+  // Leave off the bottom wave when the next section has the same colour (the closing call to action)
+  open?: boolean;
+  // A straight edge instead of a wave at the top, the bottom or both. Not every section needs the organic curve,
+  // and the section above the footer always ends straight.
+  flat?: 'top' | 'bottom' | 'both';
+  // A left-to-right gradient that gets slightly darker (p50 and teal); the waves carry the same gradient
+  grad?: boolean;
+  // Colour behind the top wave when the section above isn't white (that section is then `open`)
+  above?: string;
+  // Colour below the bottom wave when it isn't white (e.g. the navy footer)
+  below?: string;
+}
+const { tint = false, tone: t, id, class: cls, tight = false, label, open = false, above, below, flat, grad = false } = Astro.props;
+const flatTop = flat === 'top' || flat === 'both';
+const flatBottom = flat === 'bottom' || flat === 'both';
+const tone: Tone | undefined = t ?? (tint ? 'p50' : undefined);
+---
+{tone && !flatTop && <Wave tone={tone} base={above} grad={grad} />}
+<section id={id} class:list={['sec', tone && 'sec--toned', tone && `sec--${tone === 'p50' ? 'tint' : tone}`, { 'sec--waved': !!tone, 'sec--tight': tight, 'sec--flat-top': !!tone && flatTop, 'sec--flat-bottom': !!tone && flatBottom, [`bg-grad-${tone}`]: grad && !!tone }, cls]} aria-label={label}>
+  <slot />
+</section>
+{tone && !open && !flatBottom && <Wave tone={tone} flip base={below} grad={grad} />}

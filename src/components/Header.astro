@@ -1,0 +1,55 @@
+---
+// Sticky nav: logo left; links and the Free preview button on the right. Collapses into a menu button below 1080px.
+import Icon from './Icon.astro';
+import { industries, industryPages } from '../data/site';
+
+interface Props {
+  current?: string;
+}
+
+const { current } = Astro.props;
+const here = (key: string) => (current === key ? 'page' : undefined);
+const services = [
+  { href: '/local-seo', key: 'local-seo', label: 'Local SEO', icon: 'pin' },
+  { href: '/ai-search', key: 'ai-search', label: 'AI search', icon: 'ai' },
+  { href: '/website-design', key: 'website-design', label: 'Web design', icon: 'layout' },
+];
+const industryKeys = industries.map((i) => industryPages[i.slug].key);
+---
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Appleseed home"><img src="/brand/logo/appleseed-wordmark-primary.svg" alt="" width="148" height="34" /></a>
+    <div class="navr">
+      <nav aria-label="Main" id="mainnav">
+        <ul class="menu">
+          <li><a href="/" aria-current={here('home')}>Home</a></li>
+          <li class:list={['dd', { 'is-current': services.some((s) => s.key === current) }]}>
+            <button type="button" aria-expanded="false" aria-controls="dd-services">Services <Icon name="chev" /></button>
+            <ul class="sub-menu" id="dd-services">
+              {services.map((s) => <li><a href={s.href} aria-current={here(s.key)}><Icon name={s.icon} />{s.label}</a></li>)}
+            </ul>
+          </li>
+          <li class:list={['dd', { 'is-current': industryKeys.includes(current ?? '') }]}>
+            <button type="button" aria-expanded="false" aria-controls="dd-industries">Industries <Icon name="chev" /></button>
+            <ul class="sub-menu sub-menu--cols" id="dd-industries">
+              {industries.map((i) => (
+                <li><a href={industryPages[i.slug].path} aria-current={here(industryPages[i.slug].key)}><Icon name={i.icon} />{i.nav}</a></li>
+              ))}
+            </ul>
+          </li>
+          <li><a href="/about" aria-current={here('about')}>About</a></li>
+          <li class:list={['dd', { 'is-current': current === 'portfolio' || current === 'blog' }]}>
+            <button type="button" aria-expanded="false" aria-controls="dd-resources">Resources <Icon name="chev" /></button>
+            <ul class="sub-menu" id="dd-resources">
+              <li><a href="/portfolio" aria-current={here('portfolio')}><Icon name="layers" />Portfolio</a></li>
+              <li><a href="/blogs" aria-current={here('blog')}><Icon name="doc" />Blog</a></li>
+            </ul>
+          </li>
+          <li><a href="/contact" aria-current={here('contact')}>Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-navy" href="/free-preview">Free preview</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Open menu"><span class="i-open"><Icon name="menu" /></span><span class="i-close"><Icon name="close" /></span></button>
+    </div>
+  </div>
+</header>

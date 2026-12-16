@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="/" aria-label="Appleseed home"><img src="/brand/logo/appleseed-wordmark-reversed.svg" alt="" width="210" height="48" loading="lazy" /></a>
+        <p class="tag-line">{site.tagline}</p>
+        <p class="small">Local SEO, AI search and web design, based in Lake Mary, Florida.</p>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="contact">
+          <li><Icon name="phone" /><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+          <li><Icon name="pin" /><a href="/contact">{site.city}</a></li>
+          <li><Icon name="clock" />Mon–Fri, 9 AM–5 PM</li>
+          <!-- LinkedIn: Johnny will add the profile link -->
+          <li><Icon name="linkedin" /><span class="flink">LinkedIn</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>&copy; {new Date().getFullYear()} Appleseed. All rights reserved.</span>
+      <span><a href="/privacy-policy">Privacy policy</a> &middot; <a href="/terms-of-service">Terms of service</a> &middot; <a href="/client-policies">Client policies</a></span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,103 @@
+---
+// One page per nearby city, built from `areas` in src/data/site.ts.
+// Order: hero with the form, services (green gradient), the process beside Johnny, a review on navy, about me (with the page's apple silhouette),
+// the call to action and the GBP section last.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sec from '../components/Sec.astro';
+import Icon from '../components/Icon.astro';
+import MotionIcon from '../components/MotionIcon.astro';
+import AuditForm from '../components/AuditForm.astro';
+import Testimonial from '../components/Testimonial.astro';
+import FinalCta from '../components/FinalCta.astro';
+import GbpSection from '../components/GbpSection.astro';
+import Founder from '../components/Founder.astro';
+import { areas, testimonials } from '../data/site';
+import { areaSeo } from '../data/seo';
+import { businessSchema, areaSchema } from '../data/schema';
+
+export async function getStaticPaths() {
+  return areas.map((area) => ({ params: { area: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props;
+const seo = areaSeo(area);
+// SEO first, then AI search, then web design; a city shows the services it has copy for
+const offered = [
+  { slug: 'local-seo', name: 'Local SEO', m: 'i-search' },
+  { slug: 'ai-search', name: 'AI search', m: 'i-chat' },
+  { slug: 'website-design', name: 'Web Design', m: 'i-pages' },
+];
+const cards = offered
+  .map((s) => ({ ...s, d: (area.services as Record<string, string>)[s.slug] }))
+  .filter((c) => c.d);
+const stepIcons = ['flow-audit', 'flow-plan', 'i-check'];
+const facts = [{ n: '7+', d: 'years in web design' }, { n: '200+', d: 'websites designed or rebuilt' }, { n: '100%', d: 'of my new sites hit page one of Google' }];
+const label = (n: string) => (n === 'Web Design' ? 'Web design' : n);
+---
+<BaseLayout title={seo.title} description={seo.description} current="" schema={[...areaSchema(area), businessSchema()]}>
+  <!-- Hero: copy on the left, the contact form on the right -->
+  <section class="hero hero--grid hero--area">
+    <div class="wrap hero-split" style="align-items:start">
+      <div>
+        <p class="eyebrow">{cards.map((c) => label(c.name)).join(' · ')}</p>
+        <h1 class="display">Marketing for {area.city} businesses</h1>
+        <p class="sub">{area.lede}</p>
+        <img class="area-street" src="/brand/edge/local-street-grow-motion.svg" width="1000" height="320" alt={`A small main street with a map pin over one shop, like the businesses across ${area.city}`} fetchpriority="high" />
+      </div>
+      <div class="form-panel" id="audit">
+        <h2>Tell me about your business</h2>
+        <p class="sub"><Icon name="clock" />Takes less than a minute</p>
+        <AuditForm id={`area-${area.slug}`} formName={`${area.city} page`} cta="Send message" website={false} note={false} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services: one linked card per service on a green gradient, SEO first -->
+  <Sec tone="teal" grad flat="bottom" id="services">
+    <div class="wrap">
+      <div class="head"><h2 class="h2">{area.servicesTitle}</h2></div>
+      <div class:list={['cards', 'area-cards', { 'cards--2': cards.length === 2 }]}>
+        {cards.map((c, i) => (
+          <a class="card" href={`/${c.slug}`}>
+            <span class="circle circle--sm"><MotionIcon name={c.m} delay={i * 140} /></span>
+            <h3>{label(c.name)} in {area.city}</h3>
+            <p class="grow">{c.d}</p>
+            <span class="text-link">Learn more <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </Sec>
+
+  <!-- Process: numbered steps on the left, Johnny with his magnifying glass on the right -->
+  <section class="sec" id="process">
+    <div class="wrap how">
+      <div>
+        <h2 class="h2">{area.processTitle}</h2>
+        <ol class="numbered">
+          {area.steps.map((st: { t: string; d: string }, i: number) => (
+            <li><span class="circle"><MotionIcon name={stepIcons[i]} delay={i * 180} /></span><div><h3>{st.t}</h3><p>{st.d}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <div class="how-side">
+        <img class="how-mascot how-mascot--glass" src="/brand/mascot/johnny-magnifying-glass.webp" width="255" height="420" alt="" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <Testimonial t={testimonials[area.testimonial as keyof typeof testimonials]} tone="navy" flat="both" class="bg-grad-navy-rev" />
+
+  <section class="sec bg-apple-white" id="about">
+    <div class="wrap">
+      <Founder title={area.aboutTitle} eyebrow="About me">
+        <p class="body">{area.aboutText}</p>
+        <ul class="founder-facts founder-facts--split">{facts.map((f) => <li><b>{f.n}</b><span>{f.d}</span></li>)}</ul>
+      </Founder>
+    </div>
+  </section>
+
+  <FinalCta title={area.ctaTitle} text={area.ctaText} contact meta={false} band={false} />
+
+  <GbpSection seoKey="home" heading={area.gbpHeading} flat="bottom" />
+</BaseLayout>

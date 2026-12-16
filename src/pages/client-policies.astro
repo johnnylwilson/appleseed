@@ -1,0 +1,10 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { Content } from '../legal/client-policies.md';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('client-policies');
+---
+<LegalPage title={seo.title} description={seo.description} heading="Client policies">
+  <Content />
+</LegalPage>

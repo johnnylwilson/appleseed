@@ -1,0 +1,38 @@
+---
+// Where the Local SEO "Free SEO audit" buttons land: an audit request for an existing website.
+// One hero: what the audit covers (animated icons) and Johnny with his magnifying glass on the left, the form on the right.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageSchema } from '../data/schema';
+import AuditForm from '../components/AuditForm.astro';
+import MotionIcon from '../components/MotionIcon.astro';
+import { site } from '../data/site';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('free-audit');
+const checks = [
+  { m: 'i-pin', t: 'Google Maps and search', d: 'Where you appear today for the services and towns you care about.' },
+  { m: 'i-gbp', t: 'Your Google Business Profile', d: 'Categories, services, hours and reviews, plus anything holding the listing back.' },
+  { m: 'i-pages', t: 'Your website', d: 'Service pages, content, speed, phone use and how easily Google can read it.' },
+];
+---
+<BaseLayout title={seo.title} description={seo.description} current="free-audit" schema={pageSchema('ContactPage', '/free-audit', 'free-audit')}>
+  <section class="hero hero--grid hero--audit">
+    <div class="wrap form-layout">
+      <div>
+        <h1 class="display">A free audit of your website</h1>
+        <p class="sub">Send me your site and I'll check how your business shows up on Google. You'll hear what I found and what I'd fix first.</p>
+        <h2 class="list-title">What the audit covers</h2>
+        <ul class="audit-checks">
+          {checks.map((c, i) => <li><span class="circle circle--xs"><MotionIcon name={c.m} delay={i * 140} /></span><div><b>{c.t}</b><span>{c.d}</span></div></li>)}
+        </ul>
+        <div class="audit-call">
+          <img src="/brand/mascot/johnny-magnifying-glass.webp" width="255" height="420" alt="" />
+          <p>Rather talk it through? Call <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p>
+        </div>
+      </div>
+      <div class="form-panel">
+        <AuditForm id="free-audit" formName="Free audit request" business websiteRequired gbp note={false} messageLabel="What would you like help with?" messagePlaceholder="The services you want more of, the towns you serve, or anything that isn't working." />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

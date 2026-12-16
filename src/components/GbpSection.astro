@@ -1,0 +1,44 @@
+---
+import Sec from './Sec.astro';
+import type { Tone } from './Wave.astro';
+// Google Business Profile section near the bottom of the home, service and city pages.
+// The map comes from site.gbpMapEmbed in src/data/site.ts. Until that's set, a kit illustration shows.
+import { site } from '../data/site';
+import { pageSeo, LOCATION } from '../data/seo';
+interface Props {
+  seoKey: string;
+  heading?: string;
+  tint?: boolean;
+  open?: boolean;
+  tone?: Tone;
+  // Colour below the bottom wave when it isn't white (the navy footer when this is the last section)
+  below?: string;
+  flat?: 'top' | 'bottom' | 'both';
+  grad?: boolean;
+  // Colour of the section above when it isn't white (the top wave sits on it)
+  above?: string;
+}
+const { seoKey, heading: custom, tint = false, open = false, tone, below, flat, above, grad } = Astro.props;
+// Sentence case for the visible heading (the focus keyword stays title case in the page title).
+const keep = ['AI', 'SEO', 'HVAC', 'Lake', 'Mary', 'FL', 'Google'];
+const sentence = (t: string) => t.split(' ').map((w, i) => (i === 0 || keep.includes(w.replace(/[^A-Za-z]/g, '')) ? w : w.toLowerCase())).join(' ');
+const heading = custom ?? `${sentence(pageSeo[seoKey].focus)} in ${LOCATION}`;
+---
+<Sec tint={tint} tone={tone} open={open} below={below} flat={flat} above={above} grad={grad}>
+  <div class="wrap location">
+    <div>
+      <h2 id="gbp-heading" class="h2"><a href="/contact">{heading}</a></h2>
+      <dl class="gbp-facts">
+        <dt>Hours</dt><dd>{site.hours}</dd>
+      </dl>
+      <a class="btn btn-ghost" href="/contact">Contact me</a>
+    </div>
+    <div class="loc-card">
+      {site.gbpMapEmbed ? (
+        <iframe src={site.gbpMapEmbed} title="Appleseed on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      ) : (
+        <img src="/brand/illus/appleseed-local-visibility-motion.svg" alt="" width="480" height="360" loading="lazy" />
+      )}
+    </div>
+  </div>
+</Sec>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaPair from '../components/CtaPair.astro';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('not-found');
+---
+<BaseLayout title={seo.title} description={seo.description} noindex>
+  <!-- A short centred message with Johnny planting below, the usual two buttons and links to the main pages -->
+  <section class="hero hero--grid notfound">
+    <div class="wrap">
+      <div class="copy">
+        <h1 class="eyebrow">Page not found</h1>
+        <h2 class="display">This page didn't take root.</h2>
+        <p class="sub">The page you're looking for may have moved. Try one of the pages below, or get in touch and I'll point you in the right direction.</p>
+        <div class="cta"><CtaPair center /></div>
+        <nav class="notfound-links" aria-label="Main pages">
+          <a href="/">Home</a><a href="/local-seo">Local SEO</a><a href="/ai-search">AI search</a><a href="/website-design">Web design</a><a href="/blogs">Blog</a>
+        </nav>
+        <picture class="notfound-johnny">
+          <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-planting-still.webp" />
+          <img src="/brand/mascot/johnny-planting.webp" width="354" height="380" alt="" />
+        </picture>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

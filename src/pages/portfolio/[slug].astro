@@ -1,0 +1,76 @@
+---
+// One page per portfolio project, built from src/content/portfolio.
+// The category tag is the page's one link back to the matching service page.
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sec from '../../components/Sec.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { services } from '../../data/site';
+import { metaTitle } from '../../data/seo';
+import { projectSchema } from '../../data/schema';
+import { projectSeo } from '../../data/portfolio';
+
+export async function getStaticPaths() {
+  const items = await getCollection('portfolio', ({ data }) => !data.draft);
+  return items.map((entry) => ({ params: { slug: entry.id }, props: { entry, items } }));
+}
+
+interface Props { entry: CollectionEntry<'portfolio'>; items: CollectionEntry<'portfolio'>[] }
+
+const { entry, items } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const hasBody = Boolean(entry.body && entry.body.trim());
+const svc = services.find((s) => s.name === d.category)!;
+const seo = projectSeo(d);
+const more = items.filter((i) => i.id !== entry.id && i.data.category === d.category).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+---
+<BaseLayout title={metaTitle(seo.focus)} description={seo.description} current="portfolio" image={d.images[0].src} section={d.category} schema={projectSchema(d, entry.id)}>
+  <!-- Header: left aligned on a periwinkle gradient, lined up with the screenshots; Johnny waving on the right -->
+  <section class="article-hero project-hero">
+    <div class="wrap">
+      <div>
+        <a class="tag" href={`/${svc.slug}`} rel="tag">{d.category === 'Web Design' ? 'Web design' : d.category}</a>
+        <h1>{d.title}</h1>
+        <p class="lede">{seo.lede}</p>
+        {(d.type || d.url || d.note || d.metric) && (
+          <dl class="project-facts">
+            {d.type && <div><dt>Project</dt><dd>{d.type}</dd></div>}
+            {d.url && <div><dt>Website</dt><dd>{d.url}</dd></div>}
+            {d.note && <div><dt>Campaign</dt><dd>{d.note}</dd></div>}
+            {d.metric && <div><dt>{d.metric.label}</dt><dd>{d.metric.value}</dd></div>}
+          </dl>
+        )}
+      </div>
+      <picture class="project-johnny">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-waving.webp" />
+        <img src="/brand/mascot/johnny-waving-motion.webp" width="370" height="550" alt="" />
+      </picture>
+    </div>
+  </section>
+  <section class="wrap project-shots">
+    {hasBody && <div class="prose"><Content /></div>}
+    {d.images.map((im, i) => (
+      <figure class="project-shot" style="margin:0">
+        {im.label && <figcaption>{im.label}</figcaption>}
+        <div class="work-shot work-shot--lg" data-label={d.title}>
+          <span class="work-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src={im.src} alt={im.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" onerror="this.parentNode.classList.add('is-missing')" />
+        </div>
+      </figure>
+    ))}
+  </section>
+
+  {more.length > 0 && (
+    <Sec tone="teal" grad flat="top" class="project-more">
+      <div class="wrap">
+        <div class="head"><h2 class="h2">More {d.category === 'Web Design' ? 'web design' : d.category} work</h2></div>
+        <div class:list={["works", { "works--center": more.length < 3 }]}>{more.map((item) => <WorkCard item={item} />)}</div>
+      </div>
+    </Sec>
+  )}
+
+  <FinalCta title="Want work like this for your business?" text="Request a free preview and see a working version of your next website within 24 hours." contact meta={false} afterTint={more.length > 0} white={more.length > 0} />
+</BaseLayout>

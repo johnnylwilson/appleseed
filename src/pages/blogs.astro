@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageSchema } from '../data/schema';
+import Sec from '../components/Sec.astro';
+import PostCard from '../components/PostCard.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('blog');
+const serviceOrder = ['Local SEO', 'Web Design'];
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || serviceOrder.indexOf(b.data.service) - serviceOrder.indexOf(a.data.service) || b.data.order - a.data.order,
+);
+---
+<BaseLayout title={seo.title} description={seo.description} current="blog" schema={pageSchema('CollectionPage', '/blogs', 'blog')}>
+  <!-- Hero: centred and short, with Johnny holding up a search result on the right edge -->
+  <section class="hero hero--grid hero--edges hero--blog">
+    <div class="wrap">
+      <div class="copy">
+        <h1 class="eyebrow">The Appleseed blog</h1>
+        <h2 class="display">Guides for local businesses</h2>
+      </div>
+    </div>
+    <div class="edges">
+      <div class="edge edge-r blog-johnny"><img src="/brand/mascot/johnny-search-results.webp" width="436" height="420" alt="" fetchpriority="high" /></div>
+    </div>
+  </section>
+
+  <!-- Every post in one grid on the green gradient; a wave down into the white call to action -->
+  <Sec tone="teal" grad flat="top" id="posts">
+    <div class="wrap"><div class="posts">{posts.map((p) => <PostCard post={p} />)}</div></div>
+  </Sec>
+
+  <FinalCta title="Have a question these posts didn't answer?" text="Reach out and ask, or request a free preview to see what a new website could do for your business." contact meta={false} afterTint white />
+</BaseLayout>

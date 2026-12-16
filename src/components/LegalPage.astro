@@ -1,0 +1,28 @@
+---
+// Layout for the Privacy Policy, Terms of Service and Client Policies. The text lives in src/legal/*.md.
+// Header left aligned on the periwinkle gradient (like the blog posts) with links between the three pages and Johnny
+// reading on the right; the text below sits in the same column as the header.
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { title: string; description: string; heading: string }
+const { title, description, heading } = Astro.props;
+const pages = [
+  { href: '/privacy-policy', label: 'Privacy policy' },
+  { href: '/terms-of-service', label: 'Terms of service' },
+  { href: '/client-policies', label: 'Client policies' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '');
+---
+<BaseLayout title={title} description={description}>
+  <section class="article-hero legal-hero">
+    <div class="wrap">
+      <div>
+        <h1>{heading}</h1>
+        <nav class="legal-nav" aria-label="Legal pages">
+          {pages.map((p) => <a href={p.href} aria-current={here.endsWith(p.href) ? 'page' : undefined}>{p.label}</a>)}
+        </nav>
+      </div>
+      <img class="legal-johnny" src="/brand/mascot/johnny-search-results.webp" width="436" height="420" alt="" />
+    </div>
+  </section>
+  <section class="sec legal-body"><div class="wrap"><div class="legal"><slot /></div></div></section>
+</BaseLayout>

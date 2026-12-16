@@ -1,0 +1,23 @@
+---
+import Sec from './Sec.astro';
+import Stars from './Stars.astro';
+import type { Tone } from './Wave.astro';
+interface Props {
+  t: { quote: string; name: string; role: string };
+  tint?: boolean;
+  tone?: Tone;
+  above?: string;
+  flat?: 'top' | 'bottom' | 'both';
+  class?: string;
+}
+const { t, tint = false, tone, above, flat, class: cls } = Astro.props;
+---
+<Sec tint={tint} tone={tone} above={above} flat={flat} class={cls} tight label="Client review">
+  <div class="wrap">
+    <figure class="quote">
+      <Stars />
+      <blockquote>{t.quote}</blockquote>
+      <cite><b>{t.name}</b><span>{t.role}</span></cite>
+    </figure>
+  </div>
+</Sec>

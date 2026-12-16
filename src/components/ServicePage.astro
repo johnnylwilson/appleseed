@@ -1,0 +1,184 @@
+---
+// Local SEO page. Copy lives in servicePages['local-seo'] (src/data/site.ts).
+// Layout follows Lemonade's inner pages: a scene with callouts, open rows of icons and numbers, a growth path,
+// and cards only where they hold real content (the form, FAQ answers, portfolio and posts).
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { serviceSchemas } from '../data/schema';
+import Faq from './Faq.astro';
+import Sec from './Sec.astro';
+import Wave from './Wave.astro';
+import CtaPair from './CtaPair.astro';
+import MotionIcon from './MotionIcon.astro';
+import Icon from './Icon.astro';
+import Testimonial from './Testimonial.astro';
+import FinalCta from './FinalCta.astro';
+import AuditForm from './AuditForm.astro';
+import PostCard from './PostCard.astro';
+import GbpSection from './GbpSection.astro';
+import WorkCard from './WorkCard.astro';
+import Founder from './Founder.astro';
+import { servicePages, testimonials, site } from '../data/site';
+import { seoFor } from '../data/seo';
+import art from '../data/art.json';
+
+interface Props { slug: 'local-seo' }
+
+const { slug } = Astro.props;
+const s = servicePages[slug];
+const seo = seoFor(slug);
+const auditHref = s.ctaHref;
+const testimonial = (testimonials as Record<string, { quote: string; name: string; role: string }>)[s.testimonial];
+const posts = await getCollection('blog', ({ data }) => !data.draft && data.service === s.blogService);
+const related = posts.sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.data.order - a.data.order).slice(0, 3);
+const work = (await getCollection('portfolio', ({ data }) => !data.draft && data.category === s.name)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const flowIcons = ['flow-audit', 'flow-plan', 'flow-estimate'];
+const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden="true"><path d="M6 6C10 26 22 38 40 42M40 42L30 34M40 42L29 47" stroke="#222946" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-48 0)"');
+---
+<BaseLayout title={seo.title} description={seo.description} current={slug} schema={serviceSchemas(slug)}>
+  <!-- Hero: centred copy over a main-street scene, with three callouts pointing into it -->
+  <section class="hero hero--grid hero--scene">
+    <div class="wrap">
+      <div class="copy">
+        <h1><span class="eyebrow">Lake Mary, FL</span><span class="display">{s.h1}</span></h1>
+        <p class="sub">{s.intro}</p>
+        <div class="cta"><CtaPair audit={s.audit} auditHref={auditHref} center /></div>
+      </div>
+      <div class="scene">
+        <img src="/brand/edge/local-street-grow-late-motion.svg" width="1000" height="320" alt="A small main street with a map pin over one shop" fetchpriority="high" />
+        <p class="sco sco-1"><span set:html={s.bullets[2]} /><Fragment set:html={arrow} /></p>
+        <p class="sco sco-2"><span set:html={s.bullets[1]} /><Fragment set:html={arrow} /></p>
+        <p class="sco sco-3"><span set:html={s.bullets[0]} /><Fragment set:html={arrow} /></p>
+      </div>
+    </div>
+    <Wave tone="teal" grad rev />
+  </section>
+
+  <!-- Stats: open numbers on a green gradient, darker on the left -->
+  <section class="sec sec--toned sec--teal bg-grad-teal-rev" style="padding-top:72px">
+    <div class="wrap">
+      <div class="head head--wide">
+        <h2 class="h2">{s.statsTitle}</h2>
+        <p class="sub" set:html={s.statsIntro}></p>
+      </div>
+      <ul class="numbers">
+        {s.stats.map((x: { n: string; d: string; s?: string }) => (
+          <li><b>{x.n}</b><span>{x.d}</span>{x.s && <small>Source: {x.s}</small>}</li>
+        ))}
+      </ul>
+    </div>
+    <img class="stats-mascot stats-mascot--l" src="/brand/mascot/johnny-magnifying-glass.webp" width="255" height="420" alt="" loading="lazy" />
+  </section>
+
+  <!-- Success: copy and buttons on the left; on the right the search illustration (inner side) with its notes on the outer side -->
+  <section class="sec">
+    <div class="wrap harvest">
+      <div>
+        <h2 class="h2">{s.successTitle}</h2>
+        {s.successParas.map((p: string) => <p class="sub">{p}</p>)}
+        <div class="cta-before"><CtaPair audit={s.audit} auditHref={auditHref} /></div>
+      </div>
+      <div class="stage stage--harvest stage--flip">
+        <div class="art"><img class="replay" src="/brand/illus/appleseed-ui-local-search-results-nolabel-motion.svg" width="480" height="464" alt="Illustration of local search results with a business at the top" loading="lazy" /></div>
+        <div class="co tr"><b>{s.successItems[0].t}</b>{s.successItems[0].d}<Fragment set:html={arrowL} /></div>
+        <div class="co br"><b>{s.successItems[1].t}</b>{s.successItems[1].d}<Fragment set:html={arrowL} /></div>
+        <div class="co bm"><b>{s.successItems[2].t}</b>{s.successItems[2].d}<Fragment set:html={arrowL} /></div>
+      </div>
+      <div class="cta-after"><CtaPair audit={s.audit} auditHref={auditHref} center /></div>
+    </div>
+  </section>
+
+  <!-- Services: icons in soft circles with short captions -->
+  <Sec tint open flat="top" class="bg-sweep">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">{s.offerEyebrow}</p><h2 class="h2">{s.offerTitle}</h2></div>
+      <ul class="icon-row">
+        {s.offers.map((o: { m: string; t: string; d: string }, i: number) => (
+          <li><span class="circle"><MotionIcon name={o.m} delay={i * 140} /></span><h3>{o.t}</h3><p>{o.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </Sec>
+
+  <Testimonial t={testimonial} tone="navy" above="var(--grad-p50)" flat="bottom" />
+
+  <!-- Process: a growth path from seed to apple tree, beside the audit form -->
+  <Sec id="audit">
+    <div class="wrap form-layout form-layout--slim">
+      <div>
+        <h2 class="h2">{s.processTitle}</h2>
+        <p class="sub">{s.processIntro}</p>
+        <ol class="growth">
+          {s.steps.map((st: { t: string; d: string; list?: string[]; after?: string }, i: number) => (
+            <li>
+              <span class="node" set:html={art.growth[i]}></span>
+              <div>
+                <h3>{st.t}</h3>
+                <p>{st.d}</p>
+                {st.list && <ul>{st.list.map((l) => <li>{l}</li>)}</ul>}
+                {st.after && <p>{st.after}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="form-panel form-panel--sticky">
+        <h2>{s.formTitle}</h2>
+        <p class="sub"><Icon name="clock" />Takes less than a minute</p>
+        <AuditForm id={`${slug}-audit`} formName={`${s.audit} (${s.name} page)`} cta="Get my free SEO audit" />
+      </div>
+    </div>
+  </Sec>
+
+  <Sec tint flat="bottom" class="bg-apple">
+    <div class="wrap">
+      <Founder title={s.bio.title} eyebrow="Who does the work">
+        <p class="body">{s.bio.text}</p>
+        <ul class="founder-facts founder-facts--split">{s.bio.facts.map((f: { n: string; d: string }) => <li><b>{f.n}</b><span>{f.d}</span></li>)}</ul>
+      </Founder>
+    </div>
+  </Sec>
+
+  {work.length > 0 && (
+    <Sec>
+      <div class="wrap">
+        <div class="head"><h2 class="h2">{s.name} portfolio</h2></div>
+        <div class="works">{work.map((item) => <WorkCard item={item} />)}</div>
+        <p class="work-all"><a class="text-link" href="/portfolio">See the full portfolio <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </Sec>
+  )}
+
+  <!-- Pricing: a statement and a three-step flow joined by arrows -->
+  <Sec tone="teal" flat="both" class="bg-glow">
+    <div class="wrap">
+      <div class="head head--wide">
+        <h2 class="h2">{s.pricing.title}</h2>
+        {s.pricing.paras.map((p: string) => <p class="sub">{p}</p>)}
+      </div>
+      <ol class="flow">
+        {s.pricing.card.steps.map((x: string, i: number) => (
+          <li><span class="circle"><MotionIcon name={flowIcons[i]} delay={i * 300} /></span><p>{x}</p></li>
+        ))}
+      </ol>
+      <div class="sec-cta"><CtaPair audit={s.audit} auditHref={auditHref} center /></div>
+    </div>
+  </Sec>
+
+  <!-- FAQ: answers open on cards, like Lemonade's "Good to know" -->
+  <Faq title={s.faqTitle} items={s.faqs} lede={s.faqLede} />
+
+  <FinalCta title={s.finalTitle} text={s.finalText} audit="Get my free SEO audit" auditHref={auditHref} contact meta={false} band={false} />
+
+  {related.length > 0 && (
+    <Sec>
+      <div class="wrap">
+        <div class="head"><h2 class="h2">More on local SEO</h2></div>
+        <div class="posts">{related.map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </Sec>
+  )}
+
+  <GbpSection seoKey={slug} tone="teal" flat="bottom" grad />
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+// Why Appleseed: the redrawn cycle with corner icons, the kit's play-once sprout in the centre,
+// and four callouts pointing at the icons.
+interface Props { items: { t: string; d: string }[] }
+const { items } = Astro.props;
+const R = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden="true"><path d="M6 6C10 26 22 38 40 42M40 42L30 34M40 42L29 47" stroke="#222946" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const L = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden="true"><path d="M6 6C10 26 22 38 40 42M40 42L30 34M40 42L29 47" transform="scale(-1 1) translate(-48 0)" stroke="#222946" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const [tl, tr, bl, br] = items;
+---
+<div class="stage">
+  <div class="co tl"><b>{tl.t}</b>{tl.d}<Fragment set:html={R} /></div>
+  <div class="co bl"><b>{bl.t}</b>{bl.d}<Fragment set:html={R} /></div>
+  <div class="art">
+    <img src="/brand/edge/why-cycle.svg" width="480" height="360" alt="A slowly turning cycle of search, local reach, a quick yes and fresh content around a growing sprout" />
+    <img class="replay sprout-c" src="/brand/motion/appleseed-sprout.svg" width="220" height="220" alt="" />
+  </div>
+  <div class="co tr"><b>{tr.t}</b>{tr.d}<Fragment set:html={L} /></div>
+  <div class="co br"><b>{br.t}</b>{br.d}<Fragment set:html={L} /></div>
+</div>

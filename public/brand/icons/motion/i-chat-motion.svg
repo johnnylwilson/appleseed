@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><style>@media(prefers-reduced-motion:no-preference){@keyframes in{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@keyframes grow{0%{transform:scaleY(.05)}100%{transform:scaleY(1)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-14px)}55%{opacity:1;transform:translateY(1px)}75%{transform:translateY(-3px)}100%{opacity:1;transform:none}}
+@keyframes spin{0%{transform:rotate(-120deg)}100%{transform:rotate(0)}}
+@keyframes sweep{0%{opacity:0;transform:translate(10px,10px)}40%{opacity:1}65%{transform:translate(-4px,-3px)}100%{opacity:1;transform:none}}
+@keyframes slide{0%{opacity:0;transform:translate(-10px,6px)}100%{opacity:1;transform:none}}
+.a-in{transform-box:fill-box;transform-origin:50% 100%;animation:in .5s cubic-bezier(.2,.7,.2,1) both}
+.a-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pop .45s cubic-bezier(.2,.8,.3,1.2) both}
+.a-draw{stroke-dasharray:1;animation:draw .45s ease-out both}
+.a-grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .5s cubic-bezier(.2,.7,.2,1) both}
+.a-drop{transform-box:fill-box;transform-origin:50% 100%;animation:drop .7s both}
+.a-spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin .9s cubic-bezier(.2,.7,.2,1) both}
+.a-sweep{transform-box:view-box;animation:sweep .9s cubic-bezier(.3,.7,.3,1) both}
+.a-slide{transform-box:view-box;animation:slide .6s cubic-bezier(.2,.7,.2,1) both}
+}</style><path class="a-pop" d="M10 14a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H22l-6 5v-5h-2a4 4 0 0 1-4-4z" fill="#E6E7F4" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="a-pop" style="animation-delay:0.4s" d="M24 31a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-2v5l-6-5H28a4 4 0 0 1-4-4z" fill="#fff" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="a-draw" pathLength="1" d="M30 35H47" stroke="#397D79" stroke-width="3" stroke-linecap="round" style="animation-delay:0.75s"/><path class="a-draw" pathLength="1" d="M30 41H42" stroke="#A6A9D5" stroke-width="3" stroke-linecap="round" style="animation-delay:0.88s"/></svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 320" fill="none" aria-hidden="true" focusable="false"><title>A young apple tree beside a small storefront</title>
+<path d="M18 300H366" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 176H178V196Q159.5 214 141 196Q122.5 214 104 196Q85.5 214 67 196Q48.5 214 30 196Z" fill="#397D79" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="196" width="128" height="104" rx="6" fill="#fff" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66" y="148" width="76" height="28" rx="9" fill="#fff" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="80" y="158.5" width="48" height="7" rx="3.5" fill="#222946"/>
+<rect x="54" y="226" width="54" height="44" rx="6" fill="#E6E7F4" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="122" y="226" width="32" height="74" rx="4" fill="#CDCFE8" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="146" cy="264" r="2.5" fill="#222946"/>
+<path d="M176 300C176 286 186 278 198 278S220 286 220 300" fill="#E6E7F4" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M276 300C278 268 278 222 274 168H290C286 222 286 268 288 300Z" fill="#fff" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 240L262 224M282 226L302 210" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 178C214 176 206 160 212 147C202 132 214 112 232 114C236 96 256 88 272 96C284 82 308 84 316 100C334 98 350 114 344 132C358 144 352 168 334 172C330 188 312 194 298 186C288 198 266 198 258 186C248 192 234 188 232 178Z" fill="#D7E8E6" stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -50C22 -30 22 30 0 50C-22 30 -22 -30 0 -50Z" transform="translate(250 142) rotate(-40) scale(0.32)" fill="#397D79" stroke="#222946" stroke-width="7.81" stroke-linejoin="round"/><path d="M0 -50C22 -30 22 30 0 50C-22 30 -22 -30 0 -50Z" transform="translate(300 128) rotate(35) scale(0.3)" fill="#397D79" stroke="#222946" stroke-width="8.33" stroke-linejoin="round"/><path d="M0 -50C22 -30 22 30 0 50C-22 30 -22 -30 0 -50Z" transform="translate(316 160) rotate(70) scale(0.26)" fill="#397D79" stroke="#222946" stroke-width="9.62" stroke-linejoin="round"/>
+</svg>

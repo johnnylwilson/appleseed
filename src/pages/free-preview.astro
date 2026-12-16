@@ -1,0 +1,70 @@
+---
+// Where every "Free preview" button lands: choose a template or request a custom site.
+// Hero with the two choices and Johnny at his laptop on the right edge, then the custom form on a green sweep.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageSchema } from '../data/schema';
+import Icon from '../components/Icon.astro';
+import Wave from '../components/Wave.astro';
+import MotionIcon from '../components/MotionIcon.astro';
+import PreviewForm from '../components/PreviewForm.astro';
+import { seoFor } from '../data/seo';
+import { site } from '../data/site';
+
+const seo = seoFor('free-preview');
+const steps = [
+  { t: 'I look over your details', d: 'Your industry, your current site and the sites you admire guide the design.' },
+  { t: 'You get a preview and a quote', d: 'Within 24 hours: a link to your key pages, plus pricing for the full site.' },
+  { t: 'You decide', d: 'Like it? I take it live. If not, you owe nothing.' },
+];
+---
+<BaseLayout title={seo.title} description={seo.description} current="free-preview" schema={pageSchema('ContactPage', '/free-preview', 'free-preview')}>
+  <section class="hero hero--grid hero--choices">
+    <div class="wrap">
+      <div class="copy">
+        <h1 class="eyebrow">Free preview</h1>
+        <h2 class="display">See your new site before you spend a dime.</h2>
+        <p class="sub">Pick a starting point. Either way, your preview link arrives within 24 hours, and you only pay if you want the site live.</p>
+      </div>
+      <div class="choices">
+        <article class="choice">
+          <span class="circle circle--sm"><MotionIcon name="i-pages" /></span>
+          <h2>Start with a template</h2>
+          <p>Browse four finished designs and ask for a preview of your favorite. I set it up for your industry, add your branding and write the copy.</p>
+          <p class="choice-price"><b>$279</b> launch, then $279 per month</p>
+          <a class="btn btn-coral" href="/templates">Browse templates <Icon name="arrow" /></a>
+        </article>
+        <article class="choice">
+          <span class="circle circle--sm"><MotionIcon name="i-edit" delay={140} /></span>
+          <h2>Request a custom site</h2>
+          <p>Tell me about your business below and I'll design a site around your brand, then send a preview of the key pages with pricing for the full build.</p>
+          <p class="choice-price"><b>From $679</b> launch, then $379 per month</p>
+          <a class="btn btn-ghost" href="#custom">Fill out the custom form <span aria-hidden="true">&darr;</span></a>
+        </article>
+      </div>
+    </div>
+    <div class="edges">
+      <div class="edge edge-r">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-laptop.webp" />
+          <img class="flip-x" src="/brand/mascot/johnny-laptop-motion.webp" width="250" height="340" alt="Johnny Appleseed working on a laptop" />
+        </picture>
+      </div>
+    </div>
+    <Wave tone="teal" grad />
+  </section>
+
+  <!-- Custom form: numbered steps on the left, the form on the right (the darker side of the sweep) -->
+  <section id="custom" class="sec sec--toned sec--teal bg-grad-teal sec--flat-bottom" style="padding-top:56px">
+    <div class="wrap form-layout">
+      <div>
+        <p class="eyebrow">Custom site</p>
+        <h2 class="h2">Start your custom site</h2>
+        <ol class="num-steps">
+          {steps.map((s, i) => <li><span class="num">{i + 1}</span><div><b>{s.t}</b><span>{s.d}</span></div></li>)}
+        </ol>
+        <div class="audit-call"><img src="/brand/mascot/johnny-magnifying-glass.webp" width="255" height="420" alt="" loading="lazy" /><p>Questions before you start? Call <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p></div>
+      </div>
+      <div class="form-panel"><PreviewForm /></div>
+    </div>
+  </section>
+</BaseLayout>

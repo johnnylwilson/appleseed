@@ -1,0 +1,196 @@
+---
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  // Which nav item is highlighted: home, local-seo, ai-search, website-design, portfolio, about, blog, contact, or an industry key
+  current?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  // Share image (site path or full URL). Defaults to /images/og-image.png.
+  image?: string;
+  // Category of a post or project, added as article:section and article:tag.
+  section?: string;
+  // JSON-LD structured data for this page (see src/data/schema.ts)
+  schema?: object | object[];
+  // Hide the footer (template preview pages fill the screen)
+  bare?: boolean;
+}
+
+const { title, description, current, ogType = 'website', noindex = false, schema, image, section, bare = false } = Astro.props;
+const schemaList = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+
+// Canonical URL without .html or a trailing slash, matching how Vercel serves pages.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Analytics: Johnny will add Appleseed's own Google tag here (one tag per page). -->
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#222946" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Appleseed" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
+    {section && <meta property="article:section" content={section} />}
+    {section && <meta property="article:tag" content={section} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {schemaList.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)}></script>)}
+    <slot name="head" />
+  </head>
+  <body>
+    <Header current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && <Footer />}
+
+    <script>
+      // Header border once the page scrolls
+      const nav = document.querySelector<HTMLElement>('.nav');
+      const onScroll = () => nav?.classList.toggle('scrolled', window.scrollY > 8);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Dropdowns: hover on desktop, click for touch and keyboard
+      const dds = Array.from(document.querySelectorAll<HTMLElement>('.dd'));
+      const closeAll = (except?: HTMLElement) => dds.forEach((d) => {
+        if (d === except) return;
+        d.classList.remove('open');
+        d.querySelector('button')?.setAttribute('aria-expanded', 'false');
+      });
+      dds.forEach((d) => {
+        const btn = d.querySelector('button');
+        btn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = !d.classList.contains('open');
+          closeAll(d);
+          d.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+      document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.dd')) closeAll(); });
+
+      // Mobile menu
+      const burger = document.querySelector<HTMLButtonElement>('.burger');
+      const setMenu = (open: boolean) => {
+        nav?.classList.toggle('nav-open', open);
+        burger?.setAttribute('aria-expanded', String(open));
+        burger?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      burger?.addEventListener('click', () => setMenu(!nav?.classList.contains('nav-open')));
+      document.querySelectorAll('#mainnav a').forEach((a) => a.addEventListener('click', () => { setMenu(false); closeAll(); }));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); setMenu(false); } });
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Play-once motion SVGs restart when they scroll into view (a fresh URL restarts the animation).
+      const play = (img: HTMLImageElement) => {
+        if (img.classList.contains('played')) return;
+        const done = () => img.classList.add('played');
+        if (reduce || !window.fetch) { done(); return; }
+        fetch(img.currentSrc || img.src).then((r) => r.blob()).then((b) => {
+          img.onload = done; img.onerror = done;
+          img.src = URL.createObjectURL(b);
+        }).catch(done);
+      };
+      const replays = document.querySelectorAll<HTMLImageElement>('img.replay');
+      if ('IntersectionObserver' in window) {
+        const pio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const img = e.target as HTMLImageElement; const d = Number(img.dataset.replayDelay || 0); if (d) setTimeout(() => play(img), d); else play(img); pio.unobserve(img); } }), { threshold: 0.35 });
+        replays.forEach((i) => pio.observe(i));
+      } else replays.forEach(play);
+
+      // Edge illustrations slide or grow in as they come into view.
+      const edges = document.querySelectorAll('.edge, .scene');
+      if (!('IntersectionObserver' in window)) edges.forEach((e) => e.classList.add('in'));
+      else {
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+        edges.forEach((e) => io.observe(e));
+      }
+
+      // Stat numbers count up once when they scroll into view (Local SEO and AI search stats)
+      const counts = document.querySelectorAll<HTMLElement>('.numbers b');
+      if (counts.length && 'IntersectionObserver' in window && !reduce) {
+        const run = (el: HTMLElement) => {
+          const m = (el.dataset.final || '').match(/^(\D*)([\d.,]+)(.*)$/);
+          if (!m) return;
+          const to = parseFloat(m[2].replace(/,/g, '')); const dec = (m[2].split('.')[1] || '').length; const t0 = performance.now();
+          const step = (t: number) => { const k = Math.min(1, (t - t0) / 1400); const v = to * (1 - Math.pow(1 - k, 3));
+            el.textContent = m[1] + v.toFixed(dec) + m[3]; if (k < 1) requestAnimationFrame(step); };
+          requestAnimationFrame(step);
+        };
+        const cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target as HTMLElement); cio.unobserve(e.target); } }), { threshold: 0.6 });
+        counts.forEach((el) => { el.dataset.final = el.textContent || ''; const m = el.dataset.final.match(/^(\D*)([\d.,]+)(.*)$/); if (m) { el.textContent = m[1] + '0' + m[3]; cio.observe(el); } });
+      }
+
+      // Content fades up gently as it scrolls into view (everything below the hero). Groups of items follow one another.
+      if ('IntersectionObserver' in window && !reduce) {
+        const groups = '.numbers, .icon-row, .faq-grid, .posts, .works, .flow, .growth, .cards, .quotes';
+        const items: HTMLElement[] = [];
+        document.querySelectorAll<HTMLElement>('main .sec > .wrap > *').forEach((el) => {
+          if (el.matches(groups)) Array.from(el.children).forEach((c, i) => { (c as HTMLElement).style.setProperty('--rv-d', `${Math.min(i, 5) * 90}ms`); items.push(c as HTMLElement); });
+          else items.push(el);
+        });
+        const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('rv-in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+        items.forEach((el) => { el.classList.add('rv'); rio.observe(el); });
+      }
+
+      // Scaled live demos (templates)
+      const fit = () => document.querySelectorAll<HTMLElement>('[data-scale-frame]').forEach((el) => el.style.setProperty('--s', String(el.clientWidth / 1440)));
+      fit(); window.addEventListener('resize', fit);
+
+      // Lead forms: send to the form's action URL (Formspree) without leaving the page.
+      document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
+        const endpoint = form.getAttribute('action');
+        const ok = form.querySelector<HTMLElement>('.form-success');
+        const err = form.querySelector<HTMLElement>('.form-error');
+        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (ok) ok.hidden = true;
+          if (err) err.hidden = true;
+          if (!endpoint) { if (err) err.hidden = false; return; }
+          const label = btn?.textContent ?? '';
+          if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+          try {
+            const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+            if (!res.ok) throw new Error(`Form endpoint returned ${res.status}`);
+            form.reset();
+            if (ok) ok.hidden = false;
+          } catch (error) {
+            console.error(error);
+            if (err) err.hidden = false;
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

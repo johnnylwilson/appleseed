@@ -1,0 +1,30 @@
+---
+// Founder block: photo on the left; headline, story, big stats and a "More about me" button on the right.
+interface Props {
+  title: string;
+  eyebrow?: string;
+  alt?: string;
+  link?: boolean;
+  cap?: boolean;      // the "Founder / Johnny Wilson" card over the photo
+  swash?: string;     // a word in the title to underline with a hand-drawn stroke
+  button?: boolean;   // "More about me" as an outline button instead of a text link
+}
+const { title, eyebrow = 'About', alt = 'Johnny Wilson, founder of Appleseed', link = true, cap = false, swash, button = true } = Astro.props;
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const titleHtml = swash && title.includes(swash) ? esc(title).replace(esc(swash), `<span class="swash">${esc(swash)}</span>`) : esc(title);
+---
+<div class="founder">
+  <div class="fphoto">
+    <img src="/images/johnny-wilson.jpg" alt={alt} width="680" height="850" loading="lazy" decoding="async" />
+    {cap && <div class="cap"><small>Founder</small><strong>Johnny Wilson</strong></div>}
+    <slot name="photo" />
+  </div>
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="h2" set:html={titleHtml} />
+    <slot />
+    {link && (button
+      ? <div class="founder-cta"><a class="btn btn-ghost" href="/about">More about me <span aria-hidden="true">&rarr;</span></a></div>
+      : <a class="text-link" href="/about">More about me <span aria-hidden="true">&rarr;</span></a>)}
+  </div>
+</div>

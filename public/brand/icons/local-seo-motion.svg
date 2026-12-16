@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true"><style>
+@media(prefers-reduced-motion:no-preference){
+
+@keyframes as-in{0%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes as-appear{0%{opacity:0}100%{opacity:1}}
+@keyframes as-pop{0%{opacity:0;transform:scale(.12)}72%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes as-drop{0%{opacity:0;transform:translateY(-12px)}65%{opacity:1;transform:translateY(2px)}82%{transform:translateY(-2px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes as-bars{0%{transform:scaleY(.01);opacity:.35}100%{transform:scaleY(1);opacity:1}}
+@keyframes as-width{0%{transform:scaleX(.01);opacity:.4}100%{transform:scaleX(1);opacity:1}}
+@keyframes as-draw{0%{stroke-dashoffset:100;opacity:0}2%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes as-flow{0%{stroke-dashoffset:25;opacity:.35}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes as-scan{0%{transform:translate(-12px,-10px);opacity:0}35%{opacity:1}75%{transform:translate(3px,0)}100%{transform:translate(0,0);opacity:1}}
+@keyframes as-sway{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-4deg)}70%{transform:rotate(3deg)}}
+@keyframes as-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.10)}}
+@keyframes as-ring{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes as-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes as-focus{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes as-orbit{0%{transform:rotate(-18deg)}100%{transform:rotate(0deg)}}
+@keyframes as-needle{0%{transform:rotate(-95deg)}100%{transform:rotate(0deg)}}
+@keyframes as-fall{0%,15%{opacity:1;transform:translate(0,0) rotate(0deg)}21%{transform:translate(-2px,0) rotate(-10deg)}30%{transform:translate(15px,var(--fall)) rotate(35deg);opacity:1}34%{transform:translate(27px,calc(var(--fall) - 32px)) rotate(64deg)}39%{transform:translate(41px,var(--fall)) rotate(90deg)}42%{transform:translate(48px,calc(var(--fall) - 9px)) rotate(110deg)}47%,78%{transform:translate(51px,var(--fall)) rotate(120deg);opacity:1}88%,96%{transform:translate(51px,var(--fall)) rotate(120deg);opacity:0}97%,100%{transform:translate(0,0) rotate(0deg);opacity:0}}
+@keyframes as-impact{0%,29%,41%,100%{opacity:0;transform:scale(.25)}31%{opacity:.65;transform:scale(.75)}37%{opacity:0;transform:scale(1.4)}}
+@keyframes as-apple-sway{0%,100%{transform:rotate(0)}33%{transform:rotate(-1.4deg)}66%{transform:rotate(1.0deg)}}
+@keyframes as-wave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.78)}}
+
+#as-motion-1{transform-box:fill-box;transform-origin:center;animation:as-drop 0.700s cubic-bezier(.2,.8,.2,1) 0.100s 1 both;}
+#as-motion-2{transform-box:fill-box;transform-origin:center;animation:as-flow 0.800s cubic-bezier(.2,.8,.2,1) 0.400s 1 both;}
+}
+</style><rect x="4" y="8" width="40" height="34" rx="8" fill="#E6E7F4" /><path d="M4 24h40M18 8v34M32 8v34" stroke="#fff" stroke-width="2.5" /><g id="as-motion-1"><path d="M30 6c-6.6 0-12 5.2-12 11.6C18 26 30 36 30 36s12-10 12-18.4C42 11.2 36.6 6 30 6z" fill="#E67A63" stroke="#222946" stroke-width="2.5" stroke-linejoin="round" /><path fill="#fff" transform="translate(30 17.5) rotate(0) scale(0.1000)" d="M41 -42C44 -16 38 14 18 33C4 46 -18 48 -31 38C-44 27 -38 6 -22 -9C-6 -24 16 -37 41 -42Z" /></g><path d="M8 38c4-6 8-8 13-7" stroke="#397D79" stroke-width="2.5" stroke-linecap="round" stroke-dasharray=".5 4.5" id="as-motion-2" /></svg>

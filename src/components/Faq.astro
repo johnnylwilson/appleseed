@@ -1,0 +1,38 @@
+---
+// FAQ section: questions as accordions (<details>). On a white section the questions sit on light green;
+// on a coloured section they sit on white.
+import Sec from './Sec.astro';
+import Icon from './Icon.astro';
+import type { Tone } from './Wave.astro';
+import { site } from '../data/site';
+interface Props {
+  title: string;
+  items: { q: string; a: string }[];
+  eyebrow?: string;
+  // Intro line, split around the phone number: [before, after]
+  lede?: [string, string];
+  tint?: boolean;
+  tone?: Tone;
+  flat?: 'top' | 'bottom' | 'both';
+  grad?: boolean;
+  open?: boolean;
+}
+const { title, items, eyebrow, tint = false, tone, flat, grad, open = false, lede = ["Still have a question? Call", "and I'll talk it through with you."] } = Astro.props;
+---
+<Sec tint={tint} tone={tone} flat={flat} open={open} grad={grad}>
+  <div class="wrap">
+    <div class="head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 class="h2">{title}</h2>
+      <p class="sub">{lede[0]} <a href={`tel:${site.phoneHref}`}>{site.phone}</a> {lede[1]}</p>
+    </div>
+    <div class="faq">
+      {items.map((f) => (
+        <details>
+          <summary><h3 class="faq-q">{f.q}</h3><span class="plus"><Icon name="plus" /></span></summary>
+          <p set:html={f.a}></p>
+        </details>
+      ))}
+    </div>
+  </div>
+</Sec>

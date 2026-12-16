@@ -1,0 +1,50 @@
+---
+// The four template designs, each shown as a live, scaled-down demo. Kept out of search results.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { pageSchema } from '../data/schema';
+import { templateDesigns, templateDemoUrl } from '../data/site';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('templates');
+---
+<BaseLayout title={seo.title} description={seo.description} current="templates" schema={pageSchema('CollectionPage', '/templates', 'templates')} noindex>
+  <!-- Hero: centred and short, Johnny's fist pump on the right edge -->
+  <section class="hero hero--grid hero--edges hero--short">
+    <div class="wrap">
+      <div class="copy">
+        <h1 class="eyebrow">Templates</h1>
+        <h2 class="display">Four designs, ready for your business</h2>
+      </div>
+    </div>
+    <div class="edges">
+      <div class="edge edge-r short-johnny short-johnny--cheer">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-celebrating.webp" />
+          <img src="/brand/mascot/johnny-celebrating-motion.webp" width="260" height="417" alt="" fetchpriority="high" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- The four designs as live demos on the navy gradient (straight edges); each card opens its design page -->
+  <section class="sec sec--toned sec--navy bg-grad-navy-rev sec--designs" id="designs">
+    <div class="wrap">
+      <div class="tpl-grid">
+        {templateDesigns.map((t) => (
+          <a class="tpl-card" href={`/templates/${t.slug}`} aria-label={`View the ${t.name} design`}>
+            <span class="tpl-shot">
+              <span class="frame-scale" data-scale-frame><iframe src={templateDemoUrl(t)} title={`${t.name} template shown as ${t.sample}`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
+            </span>
+            <span class="tpl-body">
+              <span><span class="tpl-meta">Template {t.number}</span><span class="tpl-name">{t.name}</span></span>
+              <span class="text-link">View design <span aria-hidden="true">&rarr;</span></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta title="Want something made only for you?" text="Tell me about your business and I'll design a site around your brand, then send you a preview of the key pages." audit="Request a custom site" auditHref="/free-preview#custom" contact meta={false} afterTint white />
+</BaseLayout>

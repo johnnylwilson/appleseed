@@ -1,0 +1,7 @@
+---
+// One of the motion kit's animated brand icons. It plays once when it scrolls into view ("replay"),
+// staggered by `delay` (ms) when several sit in a row. Reduced-motion visitors see the still icon.
+interface Props { name: string; delay?: number }
+const { name, delay = 0 } = Astro.props;
+---
+<img class="micon replay" src={`/brand/icons/motion/${name}-motion.svg`} width="24" height="24" alt="" loading="lazy" data-replay-delay={delay || undefined} />

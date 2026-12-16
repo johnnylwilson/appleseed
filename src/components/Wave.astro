@@ -1,0 +1,13 @@
+---
+// The kit's moving wave divider, placed where the background changes tone.
+// tone: the coloured section's colour (default periwinkle 50). Default: white above, tone below.
+// flip: tone above, white below. base: the colour on the other side when it isn't white (e.g. the navy footer).
+export type Tone = 'p50' | 'p100' | 'teal' | 'coral' | 'navy';
+// grad: the wave carries the same left-to-right gradient as a gradient section (p50 and teal only).
+// A flipped wave is turned 180°, so it uses the reversed gradient file to stay lined up.
+// rev: the gradient runs the other way (darker on the left), for sections using the reversed gradient.
+interface Props { flip?: boolean; tone?: Tone; base?: string; grad?: boolean; rev?: boolean }
+const { flip = false, tone = 'p50', base, grad = false, rev = false } = Astro.props;
+const src = grad ? `/brand/motion/appleseed-divider-wave-${tone}-grad${flip !== rev ? '-rev' : ''}-motion.svg` : tone === 'p50' ? '/brand/motion/appleseed-divider-wave-motion.svg' : `/brand/motion/appleseed-divider-wave-${tone}-motion.svg`;
+---
+<img class:list={['wave', { flip }]} src={src} width="1440" height="80" alt="" style={base ? `background:${base}` : undefined} />

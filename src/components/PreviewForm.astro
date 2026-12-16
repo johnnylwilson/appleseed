@@ -1,0 +1,50 @@
+---
+// Free preview request. Used for custom sites on /free-preview and, with a template, on each /templates/<design> page.
+// Submits to the same Formspree endpoint as the other forms (site.formEndpoint); the site script handles sending.
+import { site } from '../data/site';
+
+interface Props {
+  // Set on the template pages: the design the visitor is requesting
+  template?: { name: string; number: number };
+}
+
+const { template } = Astro.props;
+const id = template ? 'template' : 'custom';
+const formName = template ? `Template preview request: Template ${template.number}, ${template.name}` : 'Custom site preview request';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
+---
+<form class="form preview-form" data-lead-form method="post" action={endpoint}>
+  <input type="hidden" name="form" value={formName} />
+  <input type="hidden" name="_subject" value={formName} />
+  {template && <input type="hidden" name="template" value={`Template ${template.number}: ${template.name}`} />}
+  <div class="hp" aria-hidden="true">
+    <label for={`${id}-gotcha`}>Leave this field empty</label>
+    <input id={`${id}-gotcha`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="row">
+    <div class="field"><label for={`${id}-name`}>Your name</label><input id={`${id}-name`} name="name" autocomplete="name" placeholder="Your name" required /></div>
+    <div class="field"><label for={`${id}-biz`}>Business name</label><input id={`${id}-biz`} name="business" autocomplete="organization" placeholder="Your business" required /></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" placeholder="you@business.com" required /></div>
+    <div class="field"><label for={`${id}-phone`}>Phone number</label><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" placeholder="(407) 555-0123" required /></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for={`${id}-site`}>Current website <span class="opt">(optional)</span></label><input id={`${id}-site`} name="current_website" inputmode="url" placeholder="yourbusiness.com" /></div>
+    <div class="field"><label for={`${id}-industry`}>Industry</label><input id={`${id}-industry`} name="industry" placeholder="e.g. Roofing" required /></div>
+  </div>
+
+  <fieldset class="field-group">
+    <legend>Websites you like <span class="opt">(optional)</span></legend>
+    {(template ? [1, 2, 3] : [1, 2]).map((n) => (
+      <div class="field"><label class="sr-only" for={`${id}-like-${n}`}>Website you like {n}</label><input id={`${id}-like-${n}`} name={`site_you_like_${n}`} inputmode="url" placeholder="https://" /></div>
+    ))}
+  </fieldset>
+
+  <div class="field"><label for={`${id}-msg`}>Anything else? <span class="opt">(optional)</span></label><textarea id={`${id}-msg`} name="message" placeholder={template ? 'Services you offer, towns you serve, or anything you want changed.' : "Anything you'd like the design to include or avoid."}></textarea></div>
+
+  <button class="btn btn-primary" type="submit">{template ? 'Request my free preview' : 'Request my custom preview'}</button>
+  <div class="form-success" role="status" hidden>{template ? 'Thanks! Your request is in. Your preview link will arrive within 24 hours.' : "Thanks! Your request is in. You'll get your preview link and a quote within 24 hours."}</div>
+  <div class="form-error" role="alert" hidden>Sorry, your request didn't go through. Please call <a href={`tel:${site.phoneHref}`}>{site.phone}</a> or try again.</div>
+</form>

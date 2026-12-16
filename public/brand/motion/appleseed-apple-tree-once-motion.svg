@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="520" viewBox="0 0 460 520" fill="none" role="img" aria-label="Appleseed apple tree with a falling coral apple"><title>Appleseed apple tree</title><style>
+@media(prefers-reduced-motion:no-preference){
+  #fruit{transform-box:fill-box;transform-origin:center;animation:fall 6s 1 both}
+  #impact{transform-box:fill-box;transform-origin:center;animation:impact 6s 1 both}
+  @keyframes fall{
+    0%{opacity:0;transform:translate(0,0) rotate(0)}
+    5%,15%{opacity:1;transform:translate(0,0) rotate(0)}
+    20%{transform:translate(-2px,0) rotate(-10deg);animation-timing-function:cubic-bezier(.55,.02,.9,.45)}
+    31%{transform:translate(12px,234px) rotate(36deg);animation-timing-function:ease-out}
+    35%{transform:translate(23px,190px) rotate(70deg);animation-timing-function:ease-in}
+    40%{transform:translate(38px,234px) rotate(112deg);animation-timing-function:ease-out}
+    43%{transform:translate(46px,221px) rotate(125deg);animation-timing-function:ease-in}
+    48%,100%{transform:translate(54px,234px) rotate(145deg);opacity:1}
+  }
+  @keyframes impact{
+    0%,30%,45%,100%{opacity:0;transform:scale(.2)}
+    31%{opacity:.55;transform:scale(.6)}
+    38%{opacity:0;transform:scale(1.45)}
+  }
+}
+</style><g transform="translate(30 13)"><path d="M184 470C190 410 188 350 172 300L150 270L164 266L192 300L198 250L210 250L212 302L246 262L258 270L230 306C216 350 214 410 222 470Z" fill="#222946" /><circle cx="200" cy="170" r="118" fill="#397D79" /><circle cx="104" cy="214" r="84" fill="#397D79" /><circle cx="296" cy="214" r="84" fill="#397D79" /><circle cx="148" cy="110" r="78" fill="#397D79" /><circle cx="252" cy="110" r="78" fill="#397D79" /><circle cx="200" cy="250" r="92" fill="#397D79" /><circle cx="200" cy="74" r="64" fill="#397D79" /></g><path d="M42 483H418" stroke="#A6A9D5" stroke-width="3" stroke-linecap="round" /><g transform="translate(315 225)"><g id="fruit"><g transform="translate(-20 -23) scale(.20)"><path d="M100 62C80 44 26 40 18 96C10 150 44 206 78 208C90 209 94 202 100 202C106 202 110 209 122 208C156 206 190 150 182 96C174 40 120 44 100 62Z" fill="#E67A63" /><path d="M100 64C100 44 104 30 113 18" stroke="#E67A63" stroke-width="9" stroke-linecap="round" fill="none" /><path fill="#E67A63" transform="translate(136 30) rotate(20) scale(0.4222)" d="M41 -42C44 -16 38 14 18 33C4 46 -18 48 -31 38C-44 27 -38 6 -22 -9C-6 -24 16 -37 41 -42Z" /></g></g></g><ellipse id="impact" cx="327" cy="483" rx="23" ry="5" stroke="#A6A9D5" stroke-width="2" opacity="0" /></svg>

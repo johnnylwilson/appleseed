@@ -1,0 +1,142 @@
+---
+// About. Centered hero with Johnny waving at the edge, the approach beside a row of apple trees (teal sweep), the founder,
+// mission and vision on navy, values as icon cards, then the closing call to action with the apple band.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { businessSchema, personSchema, pageSchema } from '../data/schema';
+import Sec from '../components/Sec.astro';
+import Wave from '../components/Wave.astro';
+import CtaPair from '../components/CtaPair.astro';
+import MotionIcon from '../components/MotionIcon.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { site } from '../data/site';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('about');
+const facts = [
+  { n: '200+', d: 'website builds and upgrades led' },
+  { n: '7+', d: 'years in marketing' },
+  { n: 'PMP', d: 'certified project manager' },
+];
+const mv = [
+  {
+    k: 'Mission',
+    t: 'Make local businesses the name their community knows',
+    l: ['Local SEO that puts you in front of nearby customers', 'Websites that earn trust and bring in inquiries', 'One person handling the details, so it stays easy'],
+  },
+  {
+    k: 'Vision',
+    t: 'The marketing partner Lake Mary businesses recommend',
+    l: ['Referred by name, from one business owner to the next', 'Budgets spent where they bring real local inquiries', 'A higher bar for local visibility and trust'],
+  },
+];
+const values = [
+  { m: 'i-report', t: 'Integrity', d: 'Clear strategy and honest reports, with nothing tucked out of sight.' },
+  { m: 'i-shield', t: 'Stewardship', d: 'Visibility built with care, so your good name stays good for years.' },
+  { m: 'i-search', t: 'Focus', d: 'One job: making sure you show up where local customers search.' },
+];
+---
+<BaseLayout title={seo.title} description={seo.description} current="about" schema={[pageSchema('AboutPage', '/about', 'about'), businessSchema(), personSchema()]}>
+  <!-- Hero: centered like the homepage, Johnny waving on the left edge and a sapling on the right -->
+  <section class="hero hero--grid hero--edges">
+    <div class="wrap">
+      <div class="copy">
+        <h1 class="eyebrow">About Appleseed</h1>
+        <h2 class="display">Built for steady growth.</h2>
+        <p class="sub">Appleseed is a Lake Mary marketing agency for local businesses. I build websites, local SEO and AI search visibility that help nearby customers find you, then keep improving them every month.</p>
+        <div class="cta"><CtaPair center /></div>
+      </div>
+    </div>
+    <div class="edges">
+      <div class="edge edge-l" style="--ew:clamp(150px,13vw,190px)">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-waving.webp" />
+          <img src="/brand/mascot/johnny-waving-motion.webp" width="370" height="550" alt="Johnny Appleseed waving hello" fetchpriority="high" />
+        </picture>
+      </div>
+      <div class="edge edge-r grow deco" style="--ew:clamp(150px,12.5vw,190px)"><img src="/brand/edge/sapling.svg" width="260" height="360" alt="" /></div>
+    </div>
+    <Wave tone="teal" grad />
+  </section>
+
+  <!-- Why Appleseed: the approach on the left, a row of apple trees on the right (the darker side of the sweep) -->
+  <section class="sec sec--toned sec--teal bg-grad-teal sec--flat-bottom" style="padding-top:56px">
+    <div class="wrap harvest">
+      <div>
+        <p class="eyebrow">Why Appleseed</p>
+        <h2 class="h2">Growth that compounds</h2>
+        <div class="body">
+          <p>Appleseed takes its name from a simple idea: the marketing that lasts is planted with care and maintained over time. The foundations of local search are not quick fixes. Kept up month after month, they become the reason customers find you first.</p>
+          <p>Appleseed is built for local businesses that depend on calls, bookings and inquiries. Every strategy, whether local SEO, AI search or a new website, is shaped by your market, your competitors and the work you want more of.</p>
+          <p>Decisions come from data, not guesswork. You get clear reporting, a transparent budget and a plan that adjusts as results come in. I don't promise rankings or lead counts. I commit to doing the work well and keeping you informed at every step.</p>
+        </div>
+        <div class="cta-before"><CtaPair /></div>
+      </div>
+      <div class="orchard">
+        <img class="replay" src="/brand/edge/orchard-row.svg" width="560" height="330" alt="A row of apple trees on a farm, with a basket of picked apples" loading="lazy" />
+      </div>
+      <div class="cta-after"><CtaPair center /></div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="founder founder--about">
+        <div class="fphoto">
+          <img src="/images/johnny-wilson.jpg" alt="Johnny Wilson, founder of Appleseed" width="680" height="850" loading="lazy" />
+        </div>
+        <div>
+          <p class="eyebrow">Who you'll work with</p>
+          <h2 class="h2">Johnny Wilson</h2>
+          <p class="body">I started Appleseed so local businesses could get senior marketing support from someone they can reach directly. My background is in marketing project management, where I led SEO site builds and website upgrades from keyword research through launch, tracking and reporting.</p>
+          <p class="body">I'm a certified Project Management Professional (PMP) through the Project Management Institute, and every new site I have built has reached page one of Google for at least one search.</p>
+          <p class="body">Your market, budget and services all shape results, so I won't hand you a forecast. You deal with me directly, from the first audit to the finished site. Call <a href={`tel:${site.phoneHref}`}>{site.phone}</a> during business hours.</p>
+          <ul class="founder-facts founder-facts--split">{facts.map((f) => <li><b>{f.n}</b><span>{f.d}</span></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission and vision on navy -->
+  <Sec tone="navy" flat="bottom">
+    <div class="wrap">
+      <div class="head"><h2 class="h2">What drives the work</h2></div>
+      <div class="mv mv--johnny">
+        {mv.map((c) => (
+          <div class="card">
+            <p class="eyebrow">{c.k}</p>
+            <h3>{c.t}</h3>
+            <ul class="ticks">{c.l.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+        <div class="mv-johnny">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-celebrating.webp" />
+            <img src="/brand/mascot/johnny-celebrating-motion.webp" width="260" height="417" alt="" loading="lazy" />
+          </picture>
+        </div>
+      </div>
+    </div>
+  </Sec>
+
+  <!-- Values -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Values</p><h2 class="h2">How every project runs</h2></div>
+      <div class="values-wrap">
+      <img class="values-apple" src="/brand/motion/appleseed-section-apple-light-clear-flip-motion.svg" width="1440" height="720" alt="" loading="lazy" />
+      <div class="cards">
+        {values.map((v, i) => (
+          <div class="card">
+            <span class="circle circle--sm"><MotionIcon name={v.m} delay={i * 140} /></span>
+            <h3>{v.t}</h3>
+            <p>{v.d}</p>
+          </div>
+        ))}
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta title="Ready to plant something?" text="Share a few details and I'll build a free, working preview of your next website within 24 hours. No commitment." contact meta={false} band={false} flip />
+</BaseLayout>

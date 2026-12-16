@@ -1,0 +1,149 @@
+---
+// Industry pages (/website-design/<trade>): the four designs set up for one trade, with copy written for that trade.
+// Order: a hero with the four designs fanned out, the free preview in three steps (teal, Johnny planting), what
+// every site includes, the designs (navy gradient, straight edges), pricing with Johnny at his laptop, the designer (teal, with the
+// page's apple silhouette), FAQs, the call to action and the GBP section last.
+// Copy lives in industryPages (src/data/site.ts); add a trade there and to industries to get a page and a menu link.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sec from '../../components/Sec.astro';
+import Wave from '../../components/Wave.astro';
+import MotionIcon from '../../components/MotionIcon.astro';
+import Icon from '../../components/Icon.astro';
+import CtaPair from '../../components/CtaPair.astro';
+import Faq from '../../components/Faq.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import GbpSection from '../../components/GbpSection.astro';
+import Founder from '../../components/Founder.astro';
+import { industryPages, industries } from '../../data/site';
+import { industrySchemas } from '../../data/schema';
+import { seoFor } from '../../data/seo';
+
+export async function getStaticPaths() {
+  return industries.map((i) => ({ params: { industry: i.slug }, props: { slug: i.slug } }));
+}
+
+const { slug } = Astro.props;
+const p = industryPages[slug];
+const seo = seoFor(p.key);
+const heroKey = industries.find((i) => i.slug === slug)?.hero;
+const hero = p.designs.items.find((x: { template: string }) => x.template === heroKey) ?? p.designs.items[0];
+const trade = p.tradeLower ?? p.trade.toLowerCase();
+const stepIcons = ['i-chat', 'i-pages', 'i-check'];
+---
+<BaseLayout title={seo.title} description={seo.description} current={p.key} schema={industrySchemas(slug)}>
+  <!-- Hero: copy on the left; the trade's four designs fanned out on the right, each one opening its preview page -->
+  <section class="hero hero--grid hero--trade">
+    <div class="wrap hero-split">
+      <div>
+        <h1 class="display">{p.h1[0]} {p.h1[1]}</h1>
+        <p class="sub">{p.intro}</p>
+        <div class="cta cta-pair">
+          <a class="btn btn-coral" href="/free-preview">Free preview <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href="#designs">See the designs</a>
+        </div>
+      </div>
+      <div class="hero-visual fan">
+        {[...p.designs.items.filter((x: { template: string }) => x.template !== hero.template), hero].map((x: { name: string; template: string; img: string; w: number; h: number }, i: number) => (
+          <a class={`fan-card fan-card--${i + 1}`} href={`${p.path}/${x.template}`} aria-label={`Preview the ${x.name} design`}>
+            <span class="browser-bar"><i></i><i></i><i></i></span>
+            <span class="fan-shot"><img src={x.img} width={x.w} height={x.h} alt={i === 3 ? `The ${x.name} homepage, a sample ${trade} website` : ''} fetchpriority={i === 3 ? 'high' : undefined} loading={i === 3 ? undefined : 'lazy'} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <Wave tone="teal" grad rev />
+  </section>
+
+  <!-- The free preview in three steps on a green gradient, with Johnny planting a seed on the left -->
+  <section class="sec sec--toned sec--teal bg-grad-teal-rev" id="preview" style="padding-top:72px;padding-bottom:104px">
+    <div class="wrap">
+      <div class="head head--wide"><h2 class="h2">{p.edge.title[0]} {p.edge.title[1]}</h2></div>
+      {p.edge.steps ? (
+        <ol class="flow">
+          {p.edge.steps.map((x: string, i: number) => (
+            <li><span class="circle"><MotionIcon name={stepIcons[i]} delay={i * 300} /></span><p>{x}</p></li>
+          ))}
+        </ol>
+      ) : (
+        <div class="cards cards--2">
+          {p.edge.cards.map((c: { icon: string; t: string; d: string }) => (
+            <article class="card"><div class="ic"><Icon name={c.icon} /></div><h3>{c.t}</h3><p>{c.d}</p></article>
+          ))}
+        </div>
+      )}
+      <div class="sec-cta"><a class="btn btn-coral" href="/free-preview">Get my free preview <Icon name="arrow" /></a></div>
+    </div>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-planting-still.webp" />
+      <img class="stats-mascot stats-mascot--l" src="/brand/mascot/johnny-planting.webp" width="354" height="380" alt="" loading="lazy" />
+    </picture>
+  </section>
+
+  <!-- What every site includes: six cards with Appleseed's motion icons -->
+  <section class="sec" id="needs">
+    <div class="wrap">
+      <div class="head"><h2 class="h2">{p.needs.title[0]} {p.needs.title[1]}</h2></div>
+      <div class="cards">
+        {p.needs.cards.map((c: { icon: string; m?: string; t: string; d: string }, i: number) => (
+          <article class="card">
+            {c.m ? <span class="circle circle--sm"><MotionIcon name={c.m} delay={(i % 3) * 140} /></span> : <div class="ic"><Icon name={c.icon} /></div>}
+            <h3>{c.t}</h3><p>{c.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--toned sec--navy bg-grad-navy-rev sec--designs" id="designs">
+    <div class="wrap">
+      <div class="head"><h2 class="h2">{p.designs.title[0]} {p.designs.title[1]}</h2></div>
+      <div class="samples samples--4">
+        {p.designs.items.map((x: { name: string; template: string; img: string; w: number; h: number }) => (
+          <a class="sample-card" href={`${p.path}/${x.template}`}>
+            <span class="shot"><img src={x.img} width={x.w} height={x.h} alt={`Full homepage of ${x.name}, a sample ${trade} website`} loading="lazy" decoding="async" /></span>
+            <span class="sample-body"><h3>{x.name}</h3><span class="text-link">Preview this design <span aria-hidden="true">&rarr;</span></span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="head"><h2 class="h2">{p.pricing.title[0]} {p.pricing.title[1]}</h2><p class="sub">{p.pricing.lede}</p></div>
+      <div class="plans plans--mascot">
+        <picture class="plans-johnny">
+          <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-laptop.webp" />
+          <img src="/brand/mascot/johnny-laptop-motion.webp" width="251" height="340" alt="" loading="lazy" />
+        </picture>
+        {p.pricing.tiers.map((t: { name: string; launch: string; monthly: string; blurb: string }) => (
+          <article class="plan">
+            <h3>{t.name}</h3>
+            <p class="plan-price"><b>{t.launch}</b><span>launch</span></p>
+            <p class="plan-monthly">then <b>{t.monthly}</b> per month</p>
+            <p class="plan-blurb" style="flex:1">{t.blurb}</p>
+            <a class="btn btn-coral" href="/free-preview">Get my free preview</a>
+          </article>
+        ))}
+      </div>
+      <p class="plans-note"><a class="text-link" href="/website-design#pricing">Compare both plans in full <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
+
+  <!-- The designer on the homepage's green gradient, darker behind the photo -->
+  <section class="sec sec--toned sec--teal bg-grad-teal-rev bg-apple-teal" id="designer" style="padding-top:104px">
+    <div class="wrap">
+      <Founder title={p.designer.title} eyebrow="Your designer" alt={`Johnny Wilson, who designs and builds Appleseed ${trade} websites`}>
+        <p class="body">{p.designer.text}</p>
+        <ul class="founder-facts founder-facts--split">{p.designer.facts.map((f: { n: string; d: string }) => <li><b>{f.n}</b><span>{f.d}</span></li>)}</ul>
+      </Founder>
+    </div>
+  </section>
+  <Wave tone="teal" flip grad rev />
+
+  <Faq title={p.faqTitle} items={p.faqs} lede={p.faqLede} />
+
+  <FinalCta title={p.finalTitle} text={p.finalText} contact meta={false} band={false} />
+
+  <GbpSection seoKey={p.key} heading={p.gbpHeading} flat="bottom" />
+</BaseLayout>
