@@ -26,7 +26,7 @@ const description = `Preview the ${t.name} website template from Appleseed in La
     <div class="tpl-demo">
       <div class="browser browser--live">
         <div class="browser-bar"><i></i><i></i><i></i><span>{t.name} &middot; demo site</span><a class="browser-open" href={t.full} target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></div>
-        <span class="frame-scale" data-scale-frame><iframe src={templateDemoUrl(t)} title={`Live demo of the ${t.name} template, shown as ${t.sample}`}></iframe></span>
+        <span class="frame-scale" data-scale-frame><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="strict-origin-when-cross-origin" src={templateDemoUrl(t)} title={`Live demo of the ${t.name} template, shown as ${t.sample}`}></iframe></span>
       </div>
     </div>
   </section>

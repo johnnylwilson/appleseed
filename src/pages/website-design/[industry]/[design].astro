@@ -36,7 +36,7 @@ const description = `Preview the ${t.name} design set up for ${trade} companies,
     <div class="tpl-demo">
       <div class="browser browser--live">
         <div class="browser-bar"><i></i><i></i><i></i><span>{x.name} &middot; demo site</span><a class="browser-open" href={x.full} target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></div>
-        <span class="frame-scale" data-scale-frame><iframe src={x.url} title={`Live demo of ${x.name}, the ${t.name} design set up for a ${trade} company`}></iframe></span>
+        <span class="frame-scale" data-scale-frame><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="strict-origin-when-cross-origin" src={x.url} title={`Live demo of ${x.name}, the ${t.name} design set up for a ${trade} company`}></iframe></span>
       </div>
     </div>
   </section>

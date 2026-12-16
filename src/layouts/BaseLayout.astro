@@ -61,7 +61,7 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    {schemaList.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)}></script>)}
+    {schemaList.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')}></script>)}
     <slot name="head" />
   </head>
   <body>

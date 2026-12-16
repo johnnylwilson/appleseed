@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { areas } from '../data/site';
 
 // Every public page. New blog posts and portfolio projects are added automatically.
-const pages = ['/', '/local-seo', '/website-design', '/free-preview', '/website-design/roofing', '/website-design/landscaping', '/website-design/hvac', '/website-design/plumbing', '/website-design/pool', '/website-design/pest-control', '/website-design/electricians', '/website-design/home-inspectors', '/website-design/land-surveyors', '/website-design/septic', '/website-design/screen-enclosures', '/free-audit', '/portfolio', '/about', '/contact', '/blogs', '/privacy-policy', '/terms-of-service', '/client-policies'];
+const pages = ['/', '/local-seo', '/ai-search', '/website-design', '/free-preview', '/website-design/roofing', '/website-design/landscaping', '/website-design/hvac', '/website-design/plumbing', '/website-design/pool', '/website-design/pest-control', '/website-design/electricians', '/website-design/home-inspectors', '/website-design/land-surveyors', '/website-design/septic', '/website-design/screen-enclosures', '/free-audit', '/portfolio', '/about', '/contact', '/blogs', '/privacy-policy', '/terms-of-service', '/client-policies'];
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://appleseed.agency');

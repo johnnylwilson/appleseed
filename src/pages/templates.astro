@@ -34,7 +34,7 @@ const seo = seoFor('templates');
         {templateDesigns.map((t) => (
           <a class="tpl-card" href={`/templates/${t.slug}`} aria-label={`View the ${t.name} design`}>
             <span class="tpl-shot">
-              <span class="frame-scale" data-scale-frame><iframe src={templateDemoUrl(t)} title={`${t.name} template shown as ${t.sample}`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
+              <span class="frame-scale" data-scale-frame><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="strict-origin-when-cross-origin" src={templateDemoUrl(t)} title={`${t.name} template shown as ${t.sample}`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
             </span>
             <span class="tpl-body">
               <span><span class="tpl-meta">Template {t.number}</span><span class="tpl-name">{t.name}</span></span>
