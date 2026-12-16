@@ -1,9 +1,9 @@
 ---
-// The four template designs, each shown as a live, scaled-down demo. Kept out of search results.
+// The four template designs, each shown as a full homepage screenshot that scrolls on hover. Kept out of search results.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { pageSchema } from '../data/schema';
-import { templateDesigns, templateDemoUrl } from '../data/site';
+import { templateDesigns } from '../data/site';
 import { seoFor } from '../data/seo';
 
 const seo = seoFor('templates');
@@ -27,15 +27,13 @@ const seo = seoFor('templates');
     </div>
   </section>
 
-  <!-- The four designs as live demos on the navy gradient (straight edges); each card opens its design page -->
+  <!-- The four designs as scrolling screenshots on the navy gradient (straight edges); each card opens its design page -->
   <section class="sec sec--toned sec--navy bg-grad-navy-rev sec--designs" id="designs">
     <div class="wrap">
       <div class="tpl-grid">
         {templateDesigns.map((t) => (
           <a class="tpl-card" href={`/templates/${t.slug}`} aria-label={`View the ${t.name} design`}>
-            <span class="tpl-shot">
-              <span class="frame-scale" data-scale-frame><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="strict-origin-when-cross-origin" src={templateDemoUrl(t)} title={`${t.name} template shown as ${t.sample}`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
-            </span>
+            <span class="tpl-shot shot"><img src={t.img} width={t.w} height={t.h} alt={`Full homepage of the ${t.name} template, shown as ${t.sample}`} loading="lazy" decoding="async" /></span>
             <span class="tpl-body">
               <span><span class="tpl-meta">Template {t.number}</span><span class="tpl-name">{t.name}</span></span>
               <span class="text-link">View design <span aria-hidden="true">&rarr;</span></span>

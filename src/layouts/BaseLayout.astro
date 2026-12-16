@@ -161,6 +161,18 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
         items.forEach((el) => { el.classList.add('rv'); rio.observe(el); });
       }
 
+      // Hover-scroll screenshots: measure on hover so the distance fits the card's current size, and set the duration
+      // from a slow, steady speed (about 110px a second, at least 6s) so every page scrolls at the same gentle pace.
+      document.addEventListener('pointerover', (e) => {
+        const card = (e.target as HTMLElement).closest?.('.sample-card, .browser, .tpl-card');
+        const img = card?.querySelector<HTMLImageElement>('.shot img');
+        const box = img?.parentElement;
+        if (!img || !box) return;
+        const dist = Math.max(0, img.offsetHeight - box.clientHeight);
+        img.style.setProperty('--dist', `${dist}px`);
+        img.style.setProperty('--dur', `${Math.max(6, dist / 110).toFixed(1)}s`);
+      });
+
       // Scaled live demos (templates)
       const fit = () => document.querySelectorAll<HTMLElement>('[data-scale-frame]').forEach((el) => el.style.setProperty('--s', String(el.clientWidth / 1440)));
       fit(); window.addEventListener('resize', fit);

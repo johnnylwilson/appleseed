@@ -387,8 +387,10 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 .samples--4 { grid-template-columns: repeat(4, 1fr); }
 .sample-card { background: #fff; border-radius: var(--card-r); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; text-align: left; }
 .shot { display: block; aspect-ratio: 4 / 3.4; overflow: hidden; background: var(--p50); border-bottom: 1px solid var(--p100); }
-.shot img { width: 100%; height: auto; transform: translateY(0); transition: transform 6s ease; }
-.sample-card:hover .shot img, .browser:hover .shot img { transform: translateY(calc(-100% + 280px)); }
+/* Hover scroll: BaseLayout sets --dist (how far the screenshot can move) and --dur (from a steady pixel speed) on hover,
+   so long and short pages scroll at the same gentle pace, easing in; leaving the card returns it to the top quickly. */
+.shot img { width: 100%; height: auto; transform: translateY(0); transition: transform 1.1s cubic-bezier(.4, 0, .2, 1); }
+.sample-card:hover .shot img, .browser:hover .shot img, .tpl-card:hover .shot img { transform: translateY(calc(-1 * var(--dist, 0px))); transition: transform var(--dur, 20s) cubic-bezier(.2, 0, .8, 1); }
 .sample-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .sample-body h3 { font-size: 22px; }
 .browser { display: block; background: #fff; border-radius: 18px; box-shadow: 0 2px 4px rgba(34, 41, 70, .05), 0 22px 50px rgba(34, 41, 70, .12); overflow: hidden; text-decoration: none; color: inherit; }
@@ -399,7 +401,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 @media (max-width: 1080px) { .samples--4 { grid-template-columns: 1fr 1fr; max-width: 760px; } }
 @media (max-width: 860px) { .samples { grid-template-columns: 1fr; max-width: 520px; } .samples--4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .samples--4 { grid-template-columns: 1fr; max-width: 420px; } }
-@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .sample-card:hover .shot img, .browser:hover .shot img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .sample-card:hover .shot img, .browser:hover .shot img, .tpl-card:hover .shot img { transform: none; } }
 
 /* Trade tiles */
 .trades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1080px; margin: 0 auto; list-style: none; padding: 0; }
@@ -564,7 +566,7 @@ a.tag:hover { background: #c6dfdc; }
 /* Templates: the four designs, and each design's preview page ----------- */
 .tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1080px; margin: 0 auto; }
 .tpl-card { background: #fff; border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; text-align: left; }
-.tpl-shot { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--p50); border-bottom: 1px solid var(--p100); }
+.tpl-shot { display: block; position: relative; aspect-ratio: 16 / 10 !important; overflow: hidden; background: var(--p50); border-bottom: 1px solid var(--p100); }
 .frame-scale { position: absolute; inset: 0; overflow: hidden; }
 .frame-scale iframe { position: absolute; top: 0; left: 0; width: 1440px; height: calc(100% / var(--s, .5)); border: 0; transform: scale(var(--s, .5)); transform-origin: 0 0; pointer-events: none; }
 .tpl-body { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; }
@@ -1174,7 +1176,9 @@ a.card--link .text-link { pointer-events: none; }
 @media (max-width: 600px) { .stage--flip .art.art--answer { width: min(320px, 100%); } }
 
 /* Homepage hero: Johnny planting, a touch smaller than the shared hero edge */
-.hero--home .edge-l { --ew: clamp(216px, 19vw, 288px); --ewm: min(216px, 47vw); }
+.hero--home .edge-l { --ew: clamp(186px, 15.5vw, 226px); --ewm: min(196px, 43vw); }
+@media (min-width: 1200px) { .hero--home .edge-l { left: max(84px, calc((100vw - 1440px) / 2 + 84px)); } }
+@media (min-width: 1200px) { .hero--home { padding-top: 64px; } .hero--home .copy { padding-bottom: 178px; } }
 @media (max-width: 479.98px) { .hero--home .edge-l { --ewm: 190px; } }
 
 /* Industry pages: the trade's four designs fanned out in the hero, the front one is the trade's lead design */
@@ -1295,6 +1299,7 @@ img.plans-johnny--glass { height: auto; transform: scaleX(-1); right: -112px; wi
 /* Templates list: whole-card links on green (one coral button per view, in the call to action) */
 .hero--short .short-johnny--cheer { --ew: clamp(96px, 8vw, 118px); right: max(80px, calc((100vw - 1440px) / 2 + 80px)); }
 .short-johnny--cheer img { transform: scaleX(-1); }
+.hero--short .short-johnny--in { left: max(124px, calc((100vw - 1440px) / 2 + 124px)); }
 a.tpl-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
 a.tpl-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--card-line), var(--shadow-hover); }
 .tpl-card .tpl-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }

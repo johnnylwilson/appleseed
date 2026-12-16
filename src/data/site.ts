@@ -724,10 +724,10 @@ export const industryPages: Record<string, any> = {
 // Template designs shown on /templates. Each design is demoed as a different industry on the template site;
 // a client's site uses the design with their own industry, branding and copy.
 export const templateDesigns = [
-  { slug: 'around-town', number: 1, name: 'Around Town', industry: 'Roofing', sample: 'a roofing company', industrySlug: 'roofing', full: 'https://around-town-roofing.appleseed.agency/' },
-  { slug: 'open-door', number: 2, name: 'Open Door', industry: 'Landscaping', sample: 'a landscaping company', industrySlug: 'landscaping', full: 'https://open-door-landscaping.appleseed.agency/' },
-  { slug: 'on-call', number: 3, name: 'On Call', industry: 'Pool', sample: 'a pool company', industrySlug: 'pool', full: 'https://on-call-pools.appleseed.agency/' },
-  { slug: 'close-to-home', number: 4, name: 'Close to Home', industry: 'Home inspection', sample: 'a home inspection company', industrySlug: 'home-inspectors', full: 'https://close-to-home-inspectors.appleseed.agency/' },
+  { slug: 'around-town', number: 1, name: 'Around Town', industry: 'Roofing', sample: 'a roofing company', industrySlug: 'roofing', img: '/images/samples/roofing-around-town.webp', w: 784, h: 4836, full: 'https://around-town-roofing.appleseed.agency/' },
+  { slug: 'open-door', number: 2, name: 'Open Door', industry: 'Landscaping', sample: 'a landscaping company', industrySlug: 'landscaping', img: '/images/samples/landscaping-open-door.webp', w: 784, h: 5209, full: 'https://open-door-landscaping.appleseed.agency/' },
+  { slug: 'on-call', number: 3, name: 'On Call', industry: 'Pool', sample: 'a pool company', industrySlug: 'pool', img: '/images/samples/pool-on-call.webp', w: 784, h: 5353, full: 'https://on-call-pools.appleseed.agency/' },
+  { slug: 'close-to-home', number: 4, name: 'Close to Home', industry: 'Home inspection', sample: 'a home inspection company', industrySlug: 'home-inspectors', img: '/images/samples/home-inspectors-close-to-home.webp', w: 784, h: 5029, full: 'https://close-to-home-inspectors.appleseed.agency/' },
 ];
 // Sample sites on the web design page: three templates published as live demos on their own subdomains.
 // img is a full-length homepage screenshot (784px wide) used for the hover-to-scroll preview.
