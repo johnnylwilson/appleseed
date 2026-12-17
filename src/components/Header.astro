@@ -1,5 +1,6 @@
 ---
-// Sticky nav: logo left; links and the Free preview button on the right. Collapses into a menu button below 1080px.
+// Sticky nav: logo left; links and the Free preview button on the right. Below 1080px it collapses into a menu button,
+// and the Free preview button moves into the menu, under Contact.
 import Icon from './Icon.astro';
 import { industries, industryPages } from '../data/site';
 
@@ -46,9 +47,10 @@ const industryKeys = industries.map((i) => industryPages[i.slug].key);
             </ul>
           </li>
           <li><a href="/contact" aria-current={here('contact')}>Contact</a></li>
+          <li class="menu-cta"><a class="btn btn-navy" href="/free-preview">Free preview</a></li>
         </ul>
       </nav>
-      <a class="btn btn-navy" href="/free-preview">Free preview</a>
+      <a class="btn btn-navy nav-cta" href="/free-preview">Free preview</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Open menu"><span class="i-open"><Icon name="menu" /></span><span class="i-close"><Icon name="close" /></span></button>
     </div>
   </div>

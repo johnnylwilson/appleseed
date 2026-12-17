@@ -43,6 +43,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
       <div class="copy">
         <h1><span class="eyebrow">Lake Mary, FL</span><span class="display">{s.h1}</span></h1>
         <p class="sub">{s.intro}</p>
+        <ul class="hero-checks">{s.bullets.map((b: string) => <li><Icon name="check" /><span set:html={b} /></li>)}</ul>
         <div class="cta"><CtaPair audit={s.audit} auditHref={auditHref} center /></div>
       </div>
       <div class="scene">

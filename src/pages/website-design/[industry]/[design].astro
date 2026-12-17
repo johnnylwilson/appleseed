@@ -34,6 +34,7 @@ const description = `Preview the ${t.name} design set up for ${trade} companies,
       <TemplateForms template={{ name: t.name, number: t.number }} industry={p.trade} />
     </aside>
     <div class="tpl-demo">
+      <p class="tpl-demo-head">Preview the {t.name} template</p>
       <div class="browser browser--live">
         <div class="browser-bar"><i></i><i></i><i></i><span>{x.name} &middot; demo site</span><a class="browser-open" href={x.full} target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></div>
         <span class="frame-scale" data-scale-frame><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="strict-origin-when-cross-origin" src={x.url} title={`Live demo of ${x.name}, the ${t.name} design set up for a ${trade} company`}></iframe></span>
