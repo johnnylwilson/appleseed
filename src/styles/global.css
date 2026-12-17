@@ -688,6 +688,11 @@ a.tag:hover { background: #c6dfdc; }
   .hero-checks svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--teal); }
   .hero--scene .hero-checks + .cta { margin-top: 30px; }
   .hero--scene .sco { display: none; }
+  /* Phones and tablets: Local SEO and AI search heroes read left-aligned */
+  .hero--scene .copy { text-align: left; }
+  .hero--scene .copy .sub { margin-left: 0; }
+  .hero--scene .copy .hero-checks { margin-left: 0; }
+  .hero--scene .copy .cta-pair { justify-content: flex-start; }
   .scene { display: flex; flex-direction: column; }
   .scene img { order: 2; }
   .sco { position: static; width: auto; text-align: center !important; font-size: 18px; margin-bottom: 8px; }
