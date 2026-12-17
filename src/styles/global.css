@@ -561,7 +561,7 @@ a.tag:hover { background: #c6dfdc; }
 @media (max-width: 860px) {
   .location { grid-template-columns: 1fr; gap: 36px; max-width: 620px; }
   .location .loc-btn-side { display: none; }
-  .location .loc-btn-under { display: inline-flex; justify-self: center; margin-top: -8px; }
+  .location .loc-btn-under { display: inline-flex; justify-self: start; margin-top: -8px; }
 }
 
 /* Closing CTA (every page) ----------------------------------------------- */
@@ -917,11 +917,11 @@ a.tag:hover { background: #c6dfdc; }
 .how-cta { margin-top: 36px; }
 @media (max-width: 960px) {
   .how { grid-template-columns: 1fr; gap: 0; }
-  /* Steps first, then Johnny (left, facing in) beside the facts (right), then the button at the bottom */
+  /* Steps first, then the facts (left) beside Johnny (right, facing in), then the button at the bottom */
   .how > div:first-child { display: contents; }
-  .how-side { order: 1; flex-direction: row; justify-content: center; align-items: center; gap: 28px; margin-top: 44px; }
+  .how-side { order: 1; flex-direction: row-reverse; justify-content: center; align-items: center; gap: 28px; margin-top: 44px; }
   .how-cta { order: 2; margin-top: 40px; justify-content: center; }
-  .how-mascot { height: 200px; transform: none; }
+  .how-mascot { height: 200px; }
   .how-side picture { flex: none; }
   .how-facts.founder-facts--split { flex-direction: column; gap: 14px; margin: 0; flex: 0 1 auto; }
   .how-facts.founder-facts--split li { padding: 0; border: 0; align-items: flex-start; text-align: left; }
@@ -980,7 +980,7 @@ a.tag:hover { background: #c6dfdc; }
 .sec.bg-grad-teal-rev { background: linear-gradient(270deg, #D7E8E6, #C3DBD7); }
 /* Closing call to action: a little more room above and below */
 .closing { padding: 120px 0 152px; }
-@media (max-width: 600px) { .closing { padding: 88px 0 104px; } }
+@media (max-width: 600px) { .closing { padding: 88px 0 84px; } }
 
 /* Card separation on white sections: white cards with a thin light gray outline and the soft shadow (trade tiles: outline only) (the ring is a
    box-shadow so the hover shadow can add to it). Coloured sections keep the soft resting shadow. */
