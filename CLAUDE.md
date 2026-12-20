@@ -24,7 +24,8 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 - No captions under section headings unless they serve an SEO purpose.
 - Only the Local SEO page has free audit calls to action; everything else points to the free preview.
 - Blog posts: one category each (Local SEO, Web Design or AI Search); each service page shows only its own posts.
-  The closing-box link to the service page uses different anchor wording in every post.
+  Vary the closing-box link wording to the service page within reason; an occasional repeat is fine once the
+  natural variations run out.
 
 ## Appleseed brand (applies to every page)
 - Fonts: Fraunces (medium cut) for headings, DM Sans for body and UI (Dec 2026 trial, after DM Serif Display and
