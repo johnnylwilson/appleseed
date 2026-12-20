@@ -12,7 +12,7 @@ You must be at least 18 years old to use our services. If you accept these polic
 
 ## 3. Fees, Payment and Billing
 
-**3.1 Pricing.** Website plans have a one-time launch fee and a monthly fee. Routine edits included with your plan, like updating your hours or contact details, are subject to reasonable use. Redesigns, new features and larger projects are quoted separately.
+**3.1 Pricing.** Website plans have a one-time launch fee and a monthly fee. The monthly fee covers the services listed for your plan. Edits to your site, redesigns, new features and larger projects are not included and are quoted separately.
 
 **3.2 Recurring charges.** By starting a monthly plan, you authorize us to bill the monthly fee each month until the plan is cancelled.
 
