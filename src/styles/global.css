@@ -1063,14 +1063,11 @@ a.card--link .text-link { pointer-events: none; }
 /* Contact: Lake Mary with Johnny beside the map */
 .location--johnny .gbp-facts dd + dt { margin-top: 14px; }
 .loc-wrap { position: relative; }
-/* Contact page: Johnny at the bottom-right of the text column, pointing at the map, never over it (Google's logo and
-   controls must stay visible) */
-.location--johnny > div:first-child { position: relative; }
-.loc-johnny { position: absolute; right: 0; bottom: 0; width: 130px; height: auto; pointer-events: none; }
-@media (max-width: 1199.98px) { .loc-johnny { width: 112px; } }
-@media (max-width: 860px) { .loc-wrap { padding-bottom: 0; } }
-/* Contact page Johnny: desktop only */
-@media (max-width: 1024px) { .location--johnny .loc-johnny { display: none; } }
+/* Contact page: Johnny waving at the right of the hero heading, above the form, facing the heading. Desktop only. */
+.hero--contact .copy { position: relative; }
+.contact-johnny { position: absolute; right: 24px; bottom: -8px; width: 150px; pointer-events: none; }
+.contact-johnny img { width: 100%; height: auto; transform: scaleX(-1); }
+@media (max-width: 1024px) { .contact-johnny { display: none; } }
 
 /* Free preview: two choices, Johnny on the right edge */
 .hero--choices .copy { padding-bottom: 52px; }
@@ -1184,35 +1181,12 @@ a.card--link .text-link { pointer-events: none; }
 :is(.sec--toned, .sec--tint, .sec--teal, .sec--navy) .fphoto { box-shadow: none; }
 .founder p.body + p.body { margin-top: 14px; }
 
-/* Homepage free preview: copy pinned on the left, step cards stacking on the right as the page scrolls */
-.stack-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 72px; align-items: start; max-width: 1120px; margin: 0 auto; text-align: left; }
-.stack-copy { position: sticky; top: calc(var(--nav-h) + 140px); }
-.stack-copy .sub { margin-left: 0; }
-.stack-copy .cta-before { margin-top: 32px; }
-.steps--stack { display: flex; flex-direction: column; gap: 160px; max-width: none; margin: 0; }
-.steps--stack .step { position: sticky; top: calc(var(--nav-h) + 96px + var(--i) * 28px); min-height: 340px; padding: 52px 56px 48px; margin: 0 0 calc((2 - var(--i)) * 28px); display: flex; flex-direction: column; justify-content: center; }
-/* room for the last card to slide all the way up onto the stack before the section moves on */
-/* the cards' bottom margins line up once stacked, so all three let go together */
-.steps--stack::after { content: ""; display: block; height: 20px; }
-#preview { padding-bottom: 0; }
-#preview .stack-layout { padding-bottom: 40px; }
-.steps--stack .step .ic--num { width: 72px; height: 72px; border-radius: 20px; font-size: 38px; margin-bottom: 26px; }
-.steps--stack .step h3 { font-size: 36px; }
-.steps--stack .step p { font-size: 19px; margin-top: 12px; max-width: 36ch; }
-.js #preview .steps--stack.rv, .js #preview .stack-copy.rv { transform: none; }
-@media (max-width: 960px) {
-  .stack-layout { grid-template-columns: 1fr; gap: 40px; }
-  .stack-copy { position: static; text-align: center; }
-  .stack-copy .sub { margin-left: auto; }
-  .steps--stack .step { top: calc(var(--nav-h) + 24px + var(--i) * 18px); min-height: 220px; padding: 32px 28px; margin: 0 0 calc((2 - var(--i)) * 18px); }
-  .steps--stack { gap: 96px; }
-  .steps--stack .step h3 { font-size: 26px; }
-  .steps--stack .step p { font-size: 16px; }
-  .stack-layout .cta-after { text-align: center; }
-  .steps--stack::after { height: 14px; }
-}
-.stack-sapling { position: absolute; right: calc(100% + 28px); bottom: 0; width: 112px; height: auto; pointer-events: none; }
-@media (max-width: 1399.98px) { .stack-sapling { display: none; } }
+/* Homepage free preview: heading centered above three step cards side by side */
+.steps--preview { max-width: 1120px; gap: 28px; }
+.steps--preview .step { padding: 40px 36px 38px; }
+.steps--preview .step .ic--num { width: 64px; height: 64px; border-radius: 18px; font-size: 34px; margin-bottom: 24px; }
+.steps--preview .step h3 { font-size: 28px; }
+.steps--preview .step p { font-size: 17px; margin-top: 10px; }
 
 /* Closing call to action, flipped (homepage): tree on the right, apple silhouette on the left */
 .closing .edges .edge-r { --ew: clamp(200px, 17vw, 260px); --eb: 40px; }

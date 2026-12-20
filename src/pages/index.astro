@@ -99,26 +99,23 @@ const steps = [
     </div>
   </section>
 
-  <!-- Free preview: copy pinned on the left, the three step cards stack on top of each other on the right as you scroll -->
+  <!-- Free preview: heading centered, the three step cards side by side -->
   <section class="sec" id="preview">
-    <div class="wrap stack-layout">
-      <div class="stack-copy">
-        <img class="stack-sapling" src="/brand/edge/sapling.svg" width="260" height="360" alt="A young apple tree" loading="lazy" />
+    <div class="wrap">
+      <div class="head">
         <p class="eyebrow">Free preview</p>
         <h2 class="h2">See it before you spend a dime.</h2>
         <p class="sub">Tell me about your business. I'll reply within 24 hours with a first look at your new site.</p>
-        <div class="cta-before"><a class="btn btn-coral" href="/free-preview">Get my free preview <Icon name="arrow" /></a></div>
       </div>
-      <ol class="steps steps--stack">
+      <ol class="steps steps--preview">
         {steps.map((s, i) => (
-          <li class="step" style={`--i:${i}`}>
+          <li class="step">
             <div class="ic ic--num">{i + 1}</div>
             <h3>{s.t}</h3>
             <p>{s.d}</p>
           </li>
         ))}
       </ol>
-      <div class="cta-after"><a class="btn btn-coral" href="/free-preview">Get my free preview <Icon name="arrow" /></a></div>
     </div>
   </section>
 
