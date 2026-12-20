@@ -1182,6 +1182,10 @@ a.card--link .text-link { pointer-events: none; }
 .founder p.body + p.body { margin-top: 14px; }
 
 /* Homepage free preview: heading centered above three step cards side by side */
+/* The small sapling stands to the left of the centered heading, on its baseline (desktop only) */
+.preview-head { position: relative; }
+.stack-sapling { position: absolute; right: calc(100% + 32px); bottom: 0; width: 104px; height: auto; pointer-events: none; }
+@media (max-width: 1024px) { .stack-sapling { display: none; } }
 .steps--preview { max-width: 1120px; gap: 28px; }
 .steps--preview .step { padding: 40px 36px 38px; }
 .steps--preview .step .ic--num { width: 64px; height: 64px; border-radius: 18px; font-size: 34px; margin-bottom: 24px; }
