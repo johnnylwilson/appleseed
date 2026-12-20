@@ -1186,6 +1186,11 @@ a.card--link .text-link { pointer-events: none; }
 .preview-head { position: relative; }
 .stack-sapling { position: absolute; right: calc(100% + 32px); bottom: 0; width: 104px; height: auto; pointer-events: none; }
 @media (max-width: 1024px) { .stack-sapling { display: none; } }
+/* .sprout: pops up out of the ground once, when it scrolls into view (grows from its base with a small overshoot) */
+@keyframes sprout-up { 0% { transform: scaleY(0); opacity: 0; } 15% { opacity: 1; } 70% { transform: scaleY(1.08); } 85% { transform: scaleY(.97); } 100% { transform: scaleY(1); opacity: 1; } }
+.js .sprout { transform: scaleY(0); transform-origin: 50% 100%; opacity: 0; }
+.js .sprout.in { animation: sprout-up .9s cubic-bezier(.3, .7, .3, 1) .15s both; }
+@media (prefers-reduced-motion: reduce) { .js .sprout { transform: none; opacity: 1; } .js .sprout.in { animation: none; } }
 .steps--preview { max-width: 1120px; gap: 28px; }
 .steps--preview .step { padding: 40px 36px 38px; }
 .steps--preview .step .ic--num { width: 64px; height: 64px; border-radius: 18px; font-size: 34px; margin-bottom: 24px; }

@@ -133,7 +133,7 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
       } else replays.forEach(play);
 
       // Edge illustrations slide or grow in as they come into view.
-      const edges = document.querySelectorAll('.edge, .scene');
+      const edges = document.querySelectorAll('.edge, .scene, .sprout');
       if (!('IntersectionObserver' in window)) edges.forEach((e) => e.classList.add('in'));
       else {
         const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
