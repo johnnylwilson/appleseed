@@ -15,4 +15,8 @@ images:
   - src: "/images/portfolio/better-life.jpg"
     alt: "Better Life Therapy homepage with the headline Local Talk Therapy, Covered by Insurance and four Colorado locations in the top bar"
     label: "Homepage"
+# Closing call to action on this project's page.
+cta:
+  title: "Running more than one location?"
+  text: "Tell me where your offices are, and your free preview will show how each one can get its own place on the site."
 ---

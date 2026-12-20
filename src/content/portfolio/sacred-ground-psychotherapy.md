@@ -15,4 +15,8 @@ images:
   - src: "/images/portfolio/sacred-ground.jpg"
     alt: "Sacred Ground Psychotherapy homepage with the headline Where healing isn\u2019t just learned, it\u2019s felt and a Book Now button"
     label: "Homepage"
+# Closing call to action on this project's page.
+cta:
+  title: "Is your practice's site due for an upgrade?"
+  text: "Share the address and I'll send a free preview of an updated version, built on the content you already have."
 ---

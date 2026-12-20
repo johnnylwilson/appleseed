@@ -32,8 +32,7 @@ const forms = [
       <input type="hidden" name="template" value={label} />
       <input type="hidden" name="existing_site" value={f.answer} />
       <div class="hp" aria-hidden="true">
-        <label for={`tpl-${f.key}-gotcha`}>Leave this field empty</label>
-        <input id={`tpl-${f.key}-gotcha`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+        <input id={`tpl-${f.key}-gotcha`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave empty" />
       </div>
 
       <div class="field"><label for={`tpl-${f.key}-name`}>Your name</label><input id={`tpl-${f.key}-name`} name="name" autocomplete="name" required /></div>
@@ -58,8 +57,8 @@ const forms = [
       )}
 
       <button class="btn btn-primary" type="submit">Get your free preview</button>
-      <div class="form-success" role="status" hidden>Thanks! Your request is in. Your preview link will arrive within 24 hours.</div>
-      <div class="form-error" role="alert" hidden>Sorry, your request didn't go through. Please call <a href={`tel:${site.phoneHref}`}>{site.phone}</a> or try again.</div>
+      <div class="form-success" role="status" hidden data-msg="Thanks! Your request is in. Your preview link will arrive within 24 hours."></div>
+      <div class="form-error" role="alert" hidden data-msg={`Sorry, your request didn't go through. Please call <a href="tel:${site.phoneHref}">${site.phone}</a> or try again.`}></div>
     </form>
   ))}
 </div>

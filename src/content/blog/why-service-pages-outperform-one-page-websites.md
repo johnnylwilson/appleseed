@@ -2,7 +2,7 @@
 title: "Why Service Pages Outperform One-Page Websites"
 service: "Web Design"
 order: 2
-excerpt: "A single scrolling page looks tidy but makes it hard to show up for each service. Dedicated pages help Google and your visitors."
+excerpt: "One scrolling page hides your services. Separate pages help Google and visitors."
 # SEO: the meta title is the post title. The description must include the focus keyword,
 # "Lake Mary, FL", and "Appleseed" or the build will stop with an error.
 focus: "Service Pages"

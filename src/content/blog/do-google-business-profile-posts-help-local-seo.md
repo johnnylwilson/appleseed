@@ -2,7 +2,7 @@
 title: "Do Google Business Profile Posts Help Local SEO?"
 service: "Local SEO"
 order: 4
-excerpt: "Posts won't push you up the map pack on their own, but they can turn more profile views into calls. Here's how to use them well."
+excerpt: "Posts won't move your map ranking alone, but they can win more calls."
 focus: "Google Business Profile Posts"
 description: "Do Google Business Profile posts help local SEO? What posts can and can't do for rankings, what to post, and how often to post for a small business."
 author: "Johnny Wilson"

@@ -1,7 +1,34 @@
 ---
 // One of the motion kit's animated brand icons. It plays once when it scrolls into view ("replay"),
 // staggered by `delay` (ms) when several sit in a row. Reduced-motion visitors see the still icon.
-interface Props { name: string; delay?: number }
-const { name, delay = 0 } = Astro.props;
+// Alt text comes from the icon's name (pass `alt` to override), so every icon has a description.
+interface Props { name: string; delay?: number; alt?: string }
+const { name, delay = 0, alt } = Astro.props;
+const ALT: Record<string, string> = {
+  'i-key': 'Key icon',
+  'i-mail': 'Envelope icon',
+  'i-shield': 'Shield icon',
+  'i-gbp': 'Google Business Profile storefront icon',
+  'i-report': 'Report icon',
+  'i-gear': 'Gear icon',
+  'i-check': 'Check mark icon',
+  'i-pin': 'Map pin icon',
+  'i-pages': 'Web pages icon',
+  'i-edit': 'Pencil editing icon',
+  'i-chart': 'Rising chart icon',
+  'i-search': 'Magnifying glass icon',
+  'i-star': 'Star icon',
+  'i-code': 'Code brackets icon',
+  'i-shop': 'Shopfront icon',
+  'i-chat': 'Chat bubble icon',
+  'i-layout': 'Page layout icon',
+  'i-phone': 'Phone icon',
+  'i-clock': 'Clock icon',
+  'i-calendar': 'Calendar icon',
+  'flow-audit': 'Audit report icon',
+  'flow-plan': 'Map plan icon',
+  'flow-estimate': 'Estimate calendar icon',
+};
+const text = alt ?? ALT[name] ?? `${name.replace(/^(i|flow)-/, '').replace(/-/g, ' ')} icon`;
 ---
-<img class="micon replay" src={`/brand/icons/motion/${name}-motion.svg`} width="24" height="24" alt="" loading="lazy" data-replay-delay={delay || undefined} />
+<img class="micon replay" src={`/brand/icons/motion/${name}-motion.svg`} width="24" height="24" alt={text} loading="lazy" data-replay-delay={delay || undefined} />

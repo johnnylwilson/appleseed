@@ -15,4 +15,8 @@ images:
   - src: "/images/portfolio/atia-counselling.jpg"
     alt: "Atia Counselling Centre homepage with a teal hero, consultation and booking buttons, and the office address in the top bar"
     label: "Homepage"
+# Closing call to action on this project's page.
+cta:
+  title: "Ready to refresh a site that already works?"
+  text: "Send me your current site and I'll show you a free preview of the upgrade, so you can compare before deciding."
 ---

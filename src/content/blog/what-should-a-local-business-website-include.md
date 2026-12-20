@@ -2,7 +2,7 @@
 title: "What Should a Local Business Website Include?"
 service: "Web Design"
 order: 1
-excerpt: "What you do, where you work, and how to reach you, made obvious. Plus the pages, proof, and mobile basics that turn visits into inquiries."
+excerpt: "What you do, where you work and how to reach you, made obvious."
 # SEO: the meta title is the post title. The description must include the focus keyword,
 # "Lake Mary, FL", and "Appleseed" or the build will stop with an error.
 focus: "Local Business Website"

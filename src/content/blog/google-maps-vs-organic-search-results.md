@@ -2,7 +2,7 @@
 title: "Google Maps vs. Organic Results: Where Should a Local Business Focus?"
 service: "Local SEO"
 order: 3
-excerpt: "The map pack usually brings the quickest calls. Organic results build over time. Most local businesses need both, in the right order."
+excerpt: "The map pack brings quicker calls. Organic results build over time."
 # SEO: the meta title is the post title. The description must include the focus keyword,
 # "Lake Mary, FL", and "Appleseed" or the build will stop with an error.
 focus: "Google Maps vs Organic Results"

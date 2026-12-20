@@ -2,7 +2,7 @@
 title: "Website Mistakes That Cost Local Businesses Leads"
 service: "Web Design"
 order: 3
-excerpt: "Vague services, buried contact info, missing proof, and slow mobile pages. Ten common problems and how to fix each one."
+excerpt: "Ten common problems that quietly cost local businesses leads, with fixes."
 # SEO: the meta title is the post title. The description must include the focus keyword,
 # "Lake Mary, FL", and "Appleseed" or the build will stop with an error.
 focus: "Website Mistakes"

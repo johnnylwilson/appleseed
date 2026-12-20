@@ -15,4 +15,8 @@ images:
   - src: "/images/portfolio/harmony-harbor.jpg"
     alt: "Harmony Harbor homepage with an ocean photo, the headline Mindful Therapy For Lasting Change, and a Book Now button"
     label: "Homepage"
+# Closing call to action on this project's page.
+cta:
+  title: "Want a counseling site clients feel calm on?"
+  text: "Request a free preview and see a working draft built around your practice and the people you help."
 ---

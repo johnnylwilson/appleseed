@@ -565,11 +565,12 @@ a.tag:hover { background: #c6dfdc; }
   .location > div:first-child { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 0; }
   .location > div:first-child > .loc-btn-side { margin-top: auto; }
 }
-.loc-btn-under { display: none; }
 @media (max-width: 860px) {
-  .location { grid-template-columns: 1fr; gap: 36px; max-width: 620px; }
-  .location .loc-btn-side { display: none; }
-  .location .loc-btn-under { display: inline-flex; justify-self: start; margin-top: -8px; }
+  .location { grid-template-columns: 1fr; gap: 0; max-width: 620px; }
+  /* The text column's pieces join the grid so the one Contact button can sit under the map */
+  .location > div:first-child { display: contents; }
+  .location > .loc-card { order: 2; margin-top: 32px; }
+  .location .loc-btn-side { order: 3; justify-self: start; margin-top: 28px; }
 }
 
 /* Closing CTA (every page) ----------------------------------------------- */

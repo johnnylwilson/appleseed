@@ -28,8 +28,7 @@ const serviceOptions = ['Local SEO', 'AI search', 'Web design', 'Not sure yet'];
   <input type="hidden" name="form" value={formName} />
   <input type="hidden" name="_subject" value={`New website inquiry: ${formName}`} />
   <div class="hp" aria-hidden="true">
-    <label for={`${id}-gotcha`}>Leave this field empty</label>
-    <input id={`${id}-gotcha`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+    <input id={`${id}-gotcha`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave empty" />
   </div>
 
   {split ? (
@@ -65,6 +64,6 @@ const serviceOptions = ['Local SEO', 'AI search', 'Web design', 'Not sure yet'];
 
   <button class="btn btn-primary" type="submit">{cta}</button>
   {note && <p class="form-note">I usually reply within one business day.</p>}
-  <div class="form-success" role="status" hidden>Thanks! Your message is on its way. I usually reply within one business day.</div>
-  <div class="form-error" role="alert" hidden>Sorry, your message didn't go through. Please call <a href={`tel:${site.phoneHref}`}>{site.phone}</a> or try again.</div>
+  <div class="form-success" role="status" hidden data-msg="Thanks! Your message is on its way. I usually reply within one business day."></div>
+  <div class="form-error" role="alert" hidden data-msg={`Sorry, your message didn't go through. Please call <a href="tel:${site.phoneHref}">${site.phone}</a> or try again.`}></div>
 </form>

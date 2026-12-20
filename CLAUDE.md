@@ -23,6 +23,8 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 - Never say clients' own photos will be added. Johnny doesn't add client photos.
 - No captions under section headings unless they serve an SEO purpose.
 - Only the Local SEO page has free audit calls to action; everything else points to the free preview.
+- Blog posts: one category each (Local SEO, Web Design or AI Search); each service page shows only its own posts.
+  The closing-box link to the service page uses different anchor wording in every post.
 
 ## Appleseed brand (applies to every page)
 - Fonts: Fraunces (medium cut) for headings, DM Sans for body and UI (Dec 2026 trial, after DM Serif Display and
@@ -81,7 +83,8 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 
 ## Site details
 - Domain: https://appleseed.agency. Legal name: Appleseed LLC.
-- LinkedIn: https://www.linkedin.com/company/appleseed-agency/ (site.linkedin; footer and schema sameAs). No Google tag yet.
+- LinkedIn: https://www.linkedin.com/company/appleseed-agency/ (site.linkedin; footer and schema sameAs).
+- Analytics: Google Tag Manager GTM-MX84FPZK in BaseLayout's head; its domains are allowed in vercel.json's CSP.
 - The GBP map embed is site.gbpMapEmbed; the map card stretches to the height of the text column beside it.
 - The photo rule (no client photos) is for the templates only, not for copy on the Appleseed site itself.
 

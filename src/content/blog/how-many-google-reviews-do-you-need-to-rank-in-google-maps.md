@@ -2,7 +2,7 @@
 title: "How Many Google Reviews Do You Need to Rank in Google Maps?"
 service: "Local SEO"
 order: 2
-excerpt: "There's no magic number. The right target depends on the competition already ranking near you. Here's a quick way to find yours."
+excerpt: "No magic number. Your target depends on who already ranks near you."
 # SEO: the meta title is the post title. The description must include the focus keyword,
 # "Lake Mary, FL", and "Appleseed" or the build will stop with an error.
 focus: "Google Reviews and Rankings"

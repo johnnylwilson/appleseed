@@ -10,4 +10,4 @@ interface Props { flip?: boolean; tone?: Tone; base?: string; grad?: boolean; re
 const { flip = false, tone = 'p50', base, grad = false, rev = false } = Astro.props;
 const src = grad ? `/brand/motion/appleseed-divider-wave-${tone}-grad${flip !== rev ? '-rev' : ''}-motion.svg` : tone === 'p50' ? '/brand/motion/appleseed-divider-wave-motion.svg' : `/brand/motion/appleseed-divider-wave-${tone}-motion.svg`;
 ---
-<img class:list={['wave', { flip }]} src={src} width="1440" height="80" alt="" style={base ? `background:${base}` : undefined} />
+<img class:list={['wave', { flip }]} src={src} width="1440" height="80" alt="Wave divider between sections" style={base ? `background:${base}` : undefined} />

@@ -15,4 +15,8 @@ images:
   - src: "/images/portfolio/spacetime.jpg"
     alt: "Spacetime& homepage with a large black and red wordmark over an orange gradient"
     label: "Homepage"
+# Closing call to action on this project's page.
+cta:
+  title: "Thinking about a single-page site?"
+  text: "Ask for a free preview, and we can talk through whether one page or several suits your business best."
 ---

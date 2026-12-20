@@ -2,7 +2,7 @@
 title: "Should I Redesign My Small Business Website or Start Over?"
 service: "Web Design"
 order: 4
-excerpt: "If the bones are solid, a redesign can work. If the site is slow, hard to edit, or built around the wrong pages, starting over is usually cheaper in the long run."
+excerpt: "Solid bones? Redesign. Slow, hard to edit or built wrong? Start over."
 focus: "Website Redesign vs New Website"
 description: "How to tell whether your small business website needs a redesign or a fresh start, with simple checks for speed, structure, editing, and leads."
 author: "Johnny Wilson"

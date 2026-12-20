@@ -31,7 +31,14 @@ const cards = offered
   .map((s) => ({ ...s, d: (area.services as Record<string, string>)[s.slug] }))
   .filter((c) => c.d);
 const stepIcons = ['flow-audit', 'flow-plan', 'i-check'];
-const facts = [{ n: '7+', d: 'years in web design' }, { n: '200+', d: 'websites designed or rebuilt' }, { n: '100%', d: 'of my new sites hit page one of Google' }];
+// Stats worded and ordered differently on each city page, so the founder block doesn't repeat across them.
+const FACTS: Record<string, { n: string; d: string }[]> = {
+  'heathrow-fl': [{ n: '7+', d: 'years in websites and search' }, { n: '200+', d: 'sites built for clients' }, { n: '100%', d: 'of new sites ranking page one' }],
+  'longwood-fl': [{ n: '100%', d: 'new sites that made page one' }, { n: '7+', d: 'years of local web work' }, { n: '200+', d: 'client sites launched' }],
+  'sanford-fl': [{ n: '200+', d: 'sites designed and launched' }, { n: '100%', d: 'of fresh builds on page one' }, { n: '7+', d: 'years with local businesses' }],
+  'winter-springs-fl': [{ n: '7+', d: 'years building and ranking sites' }, { n: '200+', d: 'websites shipped' }, { n: '100%', d: 'of new builds reaching page one' }],
+};
+const facts = FACTS[area.slug] ?? FACTS['heathrow-fl'];
 const label = (n: string) => (n === 'Web Design' ? 'Web design' : n);
 ---
 <BaseLayout title={seo.title} description={seo.description} current="" schema={[...areaSchema(area), businessSchema()]}>

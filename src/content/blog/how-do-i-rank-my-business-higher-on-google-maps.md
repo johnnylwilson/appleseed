@@ -2,7 +2,7 @@
 title: "How Do I Rank My Business Higher on Google Maps?"
 service: "Local SEO"
 order: 1
-excerpt: "A complete Google Business Profile, steady reviews, clear location signals, and consistent details around the web. Here's how each piece fits."
+excerpt: "A complete profile, steady reviews and consistent details, and how they fit."
 # SEO: the meta title is the post title. The description must include the focus keyword,
 # "Lake Mary, FL", and "Appleseed" or the build will stop with an error.
 focus: "Rank Higher on Google Maps"

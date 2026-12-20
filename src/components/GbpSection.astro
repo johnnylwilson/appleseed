@@ -31,6 +31,7 @@ const heading = custom ?? `${sentence(pageSeo[seoKey].focus)} in ${LOCATION}`;
       <dl class="gbp-facts">
         <dt>Hours</dt><dd>{site.hours}</dd>
       </dl>
+      <!-- One button: beside the hours on desktop, moved under the map on phones and tablets (CSS order) -->
       <a class="btn btn-ghost loc-btn-side" href="/contact">Contact me</a>
     </div>
     <div class="loc-card">
@@ -40,7 +41,5 @@ const heading = custom ?? `${sentence(pageSeo[seoKey].focus)} in ${LOCATION}`;
         <img src="/brand/illus/appleseed-local-visibility-motion.svg" alt="Illustration of a map with a business pin at the center" width="480" height="360" loading="lazy" />
       )}
     </div>
-    <!-- On phones and tablets the button sits under the map instead -->
-    <a class="btn btn-ghost loc-btn-under" href="/contact">Contact me</a>
   </div>
 </Sec>

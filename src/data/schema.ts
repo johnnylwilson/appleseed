@@ -233,7 +233,7 @@ export function serviceSchemas(slug: ServiceSlug) {
 
 // Category signals for posts and projects. The category is one of the three services, and each
 // service page is the category's home: the visible tag links there, and the data below says so too.
-const CATEGORY_PATHS: Record<string, string> = { 'Local SEO': '/local-seo', 'Web Design': '/website-design' };
+const CATEGORY_PATHS: Record<string, string> = { 'Local SEO': '/local-seo', 'Web Design': '/website-design', 'AI Search': '/ai-search' };
 const categoryPath = (category: string) => CATEGORY_PATHS[category] ?? '/';
 // Points at the Service described on that service page (see serviceSchemas).
 const categoryRef = (category: string) => ({ '@type': 'Service', '@id': `${url(categoryPath(category))}#service`, name: category });
@@ -305,7 +305,7 @@ export function areaSchema(area: { slug: string; city: string; description: stri
       '@type': 'Service',
       '@id': `${u}#service`,
       name: `Marketing for ${area.city} businesses`,
-      serviceType: ['Local SEO', 'Web Design'],
+      serviceType: ['Local SEO', 'Web Design', 'AI Search'],
       description: area.description,
       url: u,
       provider: { '@id': BUSINESS_ID },

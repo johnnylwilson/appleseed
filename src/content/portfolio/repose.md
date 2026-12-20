@@ -15,4 +15,8 @@ images:
   - src: "/images/portfolio/repose.jpg"
     alt: "Repose homepage with office addresses in the header, a soft full-width photo, and a Your Journey Starts Here button"
     label: "Homepage"
+# Closing call to action on this project's page.
+cta:
+  title: "Serving clients across several states?"
+  text: "Your free preview can show how a clearer layout handles more than one office and region at once."
 ---

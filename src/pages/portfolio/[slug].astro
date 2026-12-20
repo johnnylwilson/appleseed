@@ -72,5 +72,5 @@ const more = items.filter((i) => i.id !== entry.id && i.data.category === d.cate
     </Sec>
   )}
 
-  <FinalCta title="Want work like this for your business?" text="Request a free preview and see a working version of your next website within 24 hours." contact meta={false} afterTint={more.length > 0} white={more.length > 0} />
+  <FinalCta title={d.cta?.title ?? "Want work like this for your business?"} text={d.cta?.text ?? "Request a free preview and see a working version of your next website within 24 hours."} contact meta={false} afterTint={more.length > 0} white={more.length > 0} />
 </BaseLayout>

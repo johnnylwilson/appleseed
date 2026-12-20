@@ -15,4 +15,8 @@ images:
   - src: "/images/portfolio/marikita.jpg"
     alt: "Marikita Agency homepage with promotional products around the headline Original, Memorable Products"
     label: "Homepage"
+# Closing call to action on this project's page.
+cta:
+  title: "Have a product or service that deserves the spotlight?"
+  text: "Ask for a free preview, and you'll get a working homepage that puts your best work up front."
 ---

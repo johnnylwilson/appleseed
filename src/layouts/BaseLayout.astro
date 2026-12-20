@@ -33,7 +33,13 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
 <html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
-    <!-- Analytics: Johnny will add Appleseed's own Google tag here (one tag per page). -->
+    <!-- Analytics: Appleseed's Google Tag Manager container (GTM-MX84FPZK), one tag per page. Its domains are allowed in vercel.json's CSP. -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-MX84FPZK"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <script is:inline>
       document.documentElement.classList.replace('no-js', 'js');
     </script>
@@ -187,17 +193,19 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
           e.preventDefault();
           if (ok) ok.hidden = true;
           if (err) err.hidden = true;
-          if (!endpoint) { if (err) err.hidden = false; return; }
+          // The messages live in data-msg (kept out of the page text, which repeats on every form) and are filled in here.
+          const show = (el: HTMLElement | null) => { if (!el) return; if (el.dataset.msg) el.innerHTML = el.dataset.msg; el.hidden = false; };
+          if (!endpoint) { show(err); return; }
           const label = btn?.textContent ?? '';
           if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
           try {
             const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
             if (!res.ok) throw new Error(`Form endpoint returned ${res.status}`);
             form.reset();
-            if (ok) ok.hidden = false;
+            show(ok);
           } catch (error) {
             console.error(error);
-            if (err) err.hidden = false;
+            show(err);
           } finally {
             if (btn) { btn.disabled = false; btn.textContent = label; }
           }

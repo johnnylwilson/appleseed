@@ -20,6 +20,9 @@ const { entry, posts } = Astro.props;
 const { Content } = await render(entry);
 const post = entry.data;
 const svc = services.find((s) => s.name === post.service)!;
+// Sentence case for the tag and the "More on ..." heading.
+const LABELS: Record<string, [string, string]> = { 'Local SEO': ['Local SEO', 'Local SEO'], 'Web Design': ['Web design', 'web design'], 'AI Search': ['AI search', 'AI search'] };
+const [label, labelLower] = LABELS[post.service];
 const related = posts
   .filter((p) => p.id !== entry.id && p.data.service === post.service)
   .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.data.order - a.data.order)
@@ -30,7 +33,7 @@ const emptySlots = Array.from({ length: Math.max(0, 3 - related.length) });
   <!-- Title on a soft periwinkle gradient, left aligned, straight bottom edge -->
   <section class="article-hero">
     <div class="wrap">
-      <a class="tag" href={`/${svc.slug}`} rel="tag">{post.service === 'Web Design' ? 'Web design' : post.service}</a>
+      <a class="tag" href={`/${svc.slug}`} rel="tag">{label}</a>
       <h1>{post.title}</h1>
       <div class="article-meta">By {post.author === 'Johnny Wilson' ? <a href="/about" rel="author">{post.author}</a> : post.author}</div>
     </div>
@@ -53,7 +56,7 @@ const emptySlots = Array.from({ length: Math.max(0, 3 - related.length) });
   {related.length > 0 ? (
     <section class="sec sec--toned sec--teal bg-grad-teal related-posts">
       <div class="wrap">
-        <div class="head"><h2 class="h2">More on {post.service === 'Web Design' ? 'web design' : post.service}</h2></div>
+        <div class="head"><h2 class="h2">More on {labelLower}</h2></div>
         <div class="posts">
           {related.map((p) => <PostCard post={p} />)}
           {emptySlots.map(() => <div class="post-slot" aria-hidden="true"></div>)}

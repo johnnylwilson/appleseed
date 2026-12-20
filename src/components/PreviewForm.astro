@@ -18,8 +18,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
   <input type="hidden" name="_subject" value={formName} />
   {template && <input type="hidden" name="template" value={`Template ${template.number}: ${template.name}`} />}
   <div class="hp" aria-hidden="true">
-    <label for={`${id}-gotcha`}>Leave this field empty</label>
-    <input id={`${id}-gotcha`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+    <input id={`${id}-gotcha`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave empty" />
   </div>
 
   <div class="row">
@@ -45,6 +44,6 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
   <div class="field"><label for={`${id}-msg`}>Anything else? <span class="opt">(optional)</span></label><textarea id={`${id}-msg`} name="message" placeholder={template ? 'Services you offer, towns you serve, or anything you want changed.' : "Anything you'd like the design to include or avoid."}></textarea></div>
 
   <button class="btn btn-primary" type="submit">{template ? 'Request my free preview' : 'Request my custom preview'}</button>
-  <div class="form-success" role="status" hidden>{template ? 'Thanks! Your request is in. Your preview link will arrive within 24 hours.' : "Thanks! Your request is in. You'll get your preview link and a quote within 24 hours."}</div>
-  <div class="form-error" role="alert" hidden>Sorry, your request didn't go through. Please call <a href={`tel:${site.phoneHref}`}>{site.phone}</a> or try again.</div>
+  <div class="form-success" role="status" hidden data-msg={template ? 'Thanks! Your request is in. Your preview link will arrive within 24 hours.' : "Thanks! Your request is in. You'll get your preview link and a quote within 24 hours."}></div>
+  <div class="form-error" role="alert" hidden data-msg={`Sorry, your request didn't go through. Please call <a href="tel:${site.phoneHref}">${site.phone}</a> or try again.`}></div>
 </form>

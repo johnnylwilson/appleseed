@@ -8,7 +8,7 @@ import FinalCta from '../components/FinalCta.astro';
 import { seoFor } from '../data/seo';
 
 const seo = seoFor('blog');
-const serviceOrder = ['Local SEO', 'Web Design'];
+const serviceOrder = ['Local SEO', 'AI Search', 'Web Design'];
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || serviceOrder.indexOf(b.data.service) - serviceOrder.indexOf(a.data.service) || b.data.order - a.data.order,
 );

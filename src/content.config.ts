@@ -8,7 +8,7 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     // Which service the post supports. Decides its tag, related posts, and closing call to action.
-    service: z.enum(['Local SEO', 'Web Design']),
+    service: z.enum(['Local SEO', 'Web Design', 'AI Search']),
     // Sort order within its service (1 shows first).
     order: z.number().default(99),
     // Short summary shown on blog cards.
@@ -48,6 +48,8 @@ const portfolio = defineCollection({
     description: z.string().optional(),
     // Short line under the title, such as the ad group.
     note: z.string().optional(),
+    // Closing call to action for this project's page (written per project so the pages don't repeat).
+    cta: z.object({ title: z.string(), text: z.string() }).optional(),
     // One headline number, such as { value: "17.62%", label: "CTR" }.
     metric: z.object({ value: z.string(), label: z.string() }).optional(),
     // The first image is the card preview and the page's share image. All of them show on the project page, in order.

@@ -15,4 +15,8 @@ images:
   - src: "/images/portfolio/zamakan.jpg"
     alt: "Zamakan Agency homepage with the words Journey Beyond above a blue dotted globe on a dark background"
     label: "Homepage"
+# Closing call to action on this project's page.
+cta:
+  title: "After a bolder look for your brand?"
+  text: "Request a free preview and see a working draft with the style you have in mind, before anything is final."
 ---

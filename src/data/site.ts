@@ -21,6 +21,7 @@ export const site = {
 export const services = [
   { slug: 'local-seo', name: 'Local SEO', short: 'Get found in Google Maps and local search.', icon: 'pin' },
   { slug: 'website-design', name: 'Web Design', short: 'A new website you can see before you pay.', icon: 'layout' },
+  { slug: 'ai-search', name: 'AI Search', short: 'Help AI tools describe your business accurately.', icon: 'search' },
 ];
 
 // Industry pages under /website-design/<slug>. Each shows the four designs set up for that trade, with copy written
@@ -398,7 +399,7 @@ export const industryPages: Record<string, any> = {
       ],
     },
     designer: {
-      title: 'Your designer, start to finish',
+      title: 'Your designer from day one',
       text: 'Appleseed is a one-person studio in Lake Mary, and that person is me, Johnny Wilson. I plan, write and build your pest control site, and after launch I\'m still the one making your monthly updates.',
       facts: [{ n: '100%', d: 'of my new sites made page one' }, { n: '200+', d: 'sites I have built or improved' }, { n: '7+', d: 'years of building sites' }],
     },
@@ -797,9 +798,9 @@ export const servicePages: Record<string, any> = {
       { t: 'Publish and keep watch', d: 'Your updated pages, content and profile go live. From there I track rankings and website visits in analytics to see how the changes are doing.' },
     ],
     bio: {
-      title: 'Hands-on from start to finish',
-      text: 'Years of hands-on search work go into every plan, so yours is built on what reliably helps local businesses show up in Google Maps and search. That means pages matched to the towns you serve, a site that stays quick and easy for Google to read, and a close eye on where you rank and how many people visit. I do the work myself, from the kickoff audit until your updates go live, and I\'ll walk you through every change.',
-      facts: [{ n: '100%', d: 'of new sites reached page one' }, { n: '200+', d: 'sites built or upgraded' }, { n: '7+', d: 'years of experience' }],
+      title: 'Personal care for your rankings',
+      text: 'Every plan draws on my own local search work, so yours is built on what reliably helps local businesses show up in Google Maps and search. That means pages matched to the towns you serve, a site that stays quick and easy for Google to read, and a close eye on where you rank and how many people visit. I do the work myself, from the kickoff audit until your updates go live, and I\'ll walk you through every change.',
+      facts: [{ n: '7+', d: 'years in local search' }, { n: '100%', d: 'of new sites ranking on page one' }, { n: '200+', d: 'sites tuned for search' }],
     },
     pricing: {
       title: 'What local SEO costs',
@@ -880,7 +881,7 @@ export const servicePages: Record<string, any> = {
       eyebrow: 'Your designer',
       title: 'Meet the person building your site',
       text: 'Every Appleseed website is designed, written and built by one person, from the free preview to launch day and the monthly updates that follow. When you want something changed, you ask me directly and the change gets made, with no hand-offs along the way.',
-      facts: [{ n: '100%', d: "of new sites made Google's first page" }, { n: '200+', d: 'sites built or upgraded' }, { n: '7+', d: 'years of experience' }],
+      facts: [{ n: '200+', d: 'sites I have designed' }, { n: '7+', d: 'years of design work' }, { n: '100%', d: "of new sites made Google's first page" }],
     },
     pricing: {
       eyebrow: 'Pricing',
@@ -1059,14 +1060,14 @@ servicePages['ai-search'] = {
     { t: 'Check the answers again', d: 'Each month the same questions get asked again, so you can see how the answers change over time.' },
   ],
   bio: {
-    title: 'Local search know-how, start to finish',
-    text: 'AI search builds on years of hands-on local search work for local businesses. The same care goes into how AI tools describe your business: accurate details, helpful pages and regular checks on the answers. You work with me directly from the first snapshot to every follow-up, and each change gets explained along the way.',
-    facts: [{ n: '100%', d: 'of new sites reached page one' }, { n: '200+', d: 'sites built or upgraded' }, { n: '7+', d: 'years of experience' }],
+    title: 'Search experience behind the answers',
+    text: 'My AI search work grows out of the local SEO I have done for small businesses. The same care goes into how AI tools describe your business: accurate details, helpful pages and regular checks on the answers. You work with me directly from the first snapshot to every follow-up, and each change gets explained along the way.',
+    facts: [{ n: '200+', d: 'sites shaped for search' }, { n: '100%', d: 'of new sites seen on page one' }, { n: '7+', d: 'years following search' }],
   },
   pricing: {
     title: 'What AI search costs',
     paras: ['AI search work is scoped to your business: how many services and towns you cover, and how much needs fixing. It often pairs with local SEO, and your quote covers only what your business needs.'],
-    card: { title: 'How pricing works', steps: ['A look at what AI tools say about you today', 'A plan built around your services and towns', 'A clear estimate before any work starts'] },
+    card: { title: 'How pricing works', steps: ['A look at what AI tools say about you today', 'A plan for the pages and details AI tools read', 'A written quote before anything beginsarts'] },
   },
   testimonial: 'david',
   faqTitle: 'Good to know',
@@ -1079,6 +1080,6 @@ servicePages['ai-search'] = {
   ],
   finalTitle: 'Curious what AI says about you?',
   finalText: 'Ask about AI search, or start with a free preview of a new website built to be easy for Google and AI tools to read.',
-  blogService: 'Local SEO',
-  postsTitle: 'More on getting found',
+  blogService: 'AI Search',
+  postsTitle: 'More on AI search',
 };
