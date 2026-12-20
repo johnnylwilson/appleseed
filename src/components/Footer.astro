@@ -6,7 +6,7 @@ import { site } from '../data/site';
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand">
-        <a class="logo" href="/" aria-label="Appleseed home"><img src="/brand/logo/appleseed-wordmark-reversed.svg" alt="" width="210" height="48" loading="lazy" /></a>
+        <a class="logo" href="/" aria-label="Appleseed home"><img src="/brand/logo/appleseed-wordmark-reversed.svg" alt="Appleseed" width="210" height="48" loading="lazy" /></a>
         <p class="tag-line">{site.tagline}</p>
         <p class="small">Local SEO, AI search and web design, based in Lake Mary, Florida.</p>
       </div>
@@ -16,8 +16,7 @@ import { site } from '../data/site';
           <li><Icon name="phone" /><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
           <li><Icon name="pin" /><a href="/contact">{site.city}</a></li>
           <li><Icon name="clock" />Mon–Fri, 9 AM–5 PM</li>
-          <!-- LinkedIn: Johnny will add the profile link -->
-          <li><Icon name="linkedin" /><span class="flink">LinkedIn</span></li>
+          <li><Icon name="linkedin" /><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
     </div>

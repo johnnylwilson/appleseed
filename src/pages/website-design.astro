@@ -80,7 +80,7 @@ const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden
       <div class="how-side">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-laptop.webp" />
-          <img class="how-mascot" src="/brand/mascot/johnny-laptop-motion.webp" width="251" height="340" alt="" loading="lazy" />
+          <img class="how-mascot" src="/brand/mascot/johnny-laptop-motion.webp" width="251" height="340" alt="Johnny, the Appleseed mascot, working on a laptop" loading="lazy" />
         </picture>
         <ul class="founder-facts founder-facts--split how-facts">{s.facts.slice(0, 3).map((f: { n: string; d: string }) => <li><b>{f.n}</b><span>{f.d}</span></li>)}</ul>
       </div>
@@ -137,7 +137,7 @@ const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden
     <div class="wrap">
       <div class="head"><p class="eyebrow">{s.pricing.eyebrow}</p><h2 class="h2">{s.pricing.title[0]} {s.pricing.title[1]}</h2><p class="sub">{s.pricing.intro}</p></div>
       <div class="plans plans--mascot">
-        <img class="plans-johnny plans-johnny--glass" src="/brand/mascot/johnny-magnifying-glass.webp" width="255" height="420" alt="" loading="lazy" />
+        <img class="plans-johnny plans-johnny--glass" src="/brand/mascot/johnny-magnifying-glass.webp" width="255" height="420" alt="Johnny, the Appleseed mascot, looking through a magnifying glass" loading="lazy" />
         {s.pricing.tiers.map((p: { name: string; launch: string; monthly: string; blurb: string; items: string[] }) => (
           <article class="plan">
             <h3>{p.name}</h3>

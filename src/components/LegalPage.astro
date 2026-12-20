@@ -21,7 +21,7 @@ const here = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '');
           {pages.map((p) => <a href={p.href} aria-current={here.endsWith(p.href) ? 'page' : undefined}>{p.label}</a>)}
         </nav>
       </div>
-      <img class="legal-johnny" src="/brand/mascot/johnny-search-results.webp" width="436" height="420" alt="" />
+      <img class="legal-johnny" src="/brand/mascot/johnny-search-results.webp" width="436" height="420" alt="Johnny, the Appleseed mascot, pointing to a search result with a map pin" />
     </div>
   </section>
   <section class="sec legal-body"><div class="wrap"><div class="legal"><slot /></div></div></section>

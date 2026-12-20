@@ -14,7 +14,8 @@ export const site = {
   year: 2026,
   // Google Business Profile map. Paste the embed URL here (the src="..." value from Google Maps:
   // Share > Embed a map). Leave empty to show the illustrated placeholder map.
-  gbpMapEmbed: '',
+  gbpMapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d223975.18310401108!2d-81.36582449999999!3d28.7012439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2da2e245ca51ec5%3A0x7aeda3c5ed6be842!2sAppleseed!5e0!3m2!1sen!2sus!4v1797559406493!5m2!1sen!2sus',
+  linkedin: 'https://www.linkedin.com/company/appleseed-agency/',
 };
 
 export const services = [

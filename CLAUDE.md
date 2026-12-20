@@ -81,7 +81,8 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 
 ## Site details
 - Domain: https://appleseed.agency. Legal name: Appleseed LLC.
-- No LinkedIn link and no Google tag yet: Johnny will set up new ones.
+- LinkedIn: https://www.linkedin.com/company/appleseed-agency/ (site.linkedin; footer and schema sameAs). No Google tag yet.
+- The GBP map embed is site.gbpMapEmbed; the map card stretches to the height of the text column beside it.
 - The photo rule (no client photos) is for the templates only, not for copy on the Appleseed site itself.
 
 ## Process

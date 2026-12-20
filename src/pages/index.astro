@@ -1,7 +1,7 @@
 ---
 // Homepage: the approved v1 design (December 2026), rebuilt as components.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { businessSchema, websiteSchema } from '../data/schema';
+import { homeSchema, websiteSchema } from '../data/schema';
 import Icon from '../components/Icon.astro';
 import Wave from '../components/Wave.astro';
 import Callouts from '../components/Callouts.astro';
@@ -28,7 +28,7 @@ const steps = [
   { icon: 'check', t: 'Decide, no pressure.', d: 'Like what you see? I plant it. Month to month, no contract.' },
 ];
 ---
-<BaseLayout title={seo.title} description={seo.description} current="home" schema={[businessSchema(), websiteSchema()]}>
+<BaseLayout title={seo.title} description={seo.description} current="home" schema={[homeSchema(), websiteSchema()]}>
   <section class="hero hero--grid hero--edges hero--home">
     <div class="wrap">
       <div class="copy">
@@ -48,7 +48,7 @@ const steps = [
           <img src="/brand/mascot/johnny-planting.webp" width="354" height="380" alt="Johnny Appleseed planting a seed" fetchpriority="high" />
         </picture>
       </div>
-      <div class="edge edge-r grow deco"><img src="/brand/edge/storefront-tree.svg" width="380" height="320" alt="" /></div>
+      <div class="edge edge-r grow deco"><img src="/brand/edge/storefront-tree.svg" width="380" height="320" alt="A small shopfront next to a tree" /></div>
     </div>
     <Wave grad />
   </section>
@@ -64,7 +64,7 @@ const steps = [
       <div class="cards">
         {services.map((s) => (
           <a class="card card--link" href={s.href}>
-            <div class="svc"><img class="replay" src={`/brand/icons/${s.icon}-motion.svg`} width="56" height="56" alt="" /></div>
+            <div class="svc"><img class="replay" src={`/brand/icons/${s.icon}-motion.svg`} width="56" height="56" alt={`${s.t} icon`} /></div>
             <h3>{s.t}</h3>
             <p class="grow">{s.d}</p>
             <span class="text-link">Learn more <Icon name="arrow" /></span>
@@ -103,7 +103,7 @@ const steps = [
   <section class="sec" id="preview">
     <div class="wrap stack-layout">
       <div class="stack-copy">
-        <img class="stack-sapling" src="/brand/edge/sapling.svg" width="260" height="360" alt="" loading="lazy" />
+        <img class="stack-sapling" src="/brand/edge/sapling.svg" width="260" height="360" alt="A young apple tree" loading="lazy" />
         <p class="eyebrow">Free preview</p>
         <h2 class="h2">See it before you spend a dime.</h2>
         <p class="sub">Tell me about your business. I'll reply within 24 hours with a first look at your new site.</p>

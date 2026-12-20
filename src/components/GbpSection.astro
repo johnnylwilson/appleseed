@@ -35,9 +35,9 @@ const heading = custom ?? `${sentence(pageSeo[seoKey].focus)} in ${LOCATION}`;
     </div>
     <div class="loc-card">
       {site.gbpMapEmbed ? (
-        <iframe src={site.gbpMapEmbed} title="Appleseed on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <iframe src={site.gbpMapEmbed} title="Appleseed on Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       ) : (
-        <img src="/brand/illus/appleseed-local-visibility-motion.svg" alt="" width="480" height="360" loading="lazy" />
+        <img src="/brand/illus/appleseed-local-visibility-motion.svg" alt="Illustration of a map with a business pin at the center" width="480" height="360" loading="lazy" />
       )}
     </div>
     <!-- On phones and tablets the button sits under the map instead -->

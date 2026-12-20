@@ -46,7 +46,7 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
         {[...p.designs.items.filter((x: { template: string }) => x.template !== hero.template), hero].map((x: { name: string; template: string; img: string; w: number; h: number }, i: number) => (
           <a class={`fan-card fan-card--${i + 1}`} href={`${p.path}/${x.template}`} aria-label={`Preview the ${x.name} design`}>
             <span class="browser-bar"><i></i><i></i><i></i></span>
-            <span class="fan-shot"><img src={x.img} width={x.w} height={x.h} alt={i === 3 ? `The ${x.name} homepage, a sample ${trade} website` : ''} fetchpriority={i === 3 ? 'high' : undefined} loading={i === 3 ? undefined : 'lazy'} /></span>
+            <span class="fan-shot"><img src={x.img} width={x.w} height={x.h} alt={`The ${x.name} homepage, a sample ${trade} website`} fetchpriority={i === 3 ? 'high' : undefined} loading={i === 3 ? undefined : 'lazy'} /></span>
           </a>
         ))}
       </div>
@@ -75,7 +75,7 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
     </div>
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-planting-still.webp" />
-      <img class="stats-mascot stats-mascot--l" src="/brand/mascot/johnny-planting.webp" width="354" height="380" alt="" loading="lazy" />
+      <img class="stats-mascot stats-mascot--l" src="/brand/mascot/johnny-planting.webp" width="354" height="380" alt="Johnny, the Appleseed mascot, planting a seed" loading="lazy" />
     </picture>
   </section>
 
@@ -114,7 +114,7 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
       <div class="plans plans--mascot">
         <picture class="plans-johnny">
           <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-laptop.webp" />
-          <img src="/brand/mascot/johnny-laptop-motion.webp" width="251" height="340" alt="" loading="lazy" />
+          <img src="/brand/mascot/johnny-laptop-motion.webp" width="251" height="340" alt="Johnny, the Appleseed mascot, working on a laptop" loading="lazy" />
         </picture>
         {p.pricing.tiers.map((t: { name: string; launch: string; monthly: string; blurb: string }) => (
           <article class="plan">

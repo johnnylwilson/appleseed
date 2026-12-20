@@ -557,6 +557,14 @@ a.tag:hover { background: #c6dfdc; }
 .loc-card { position: relative; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); background: #fff; aspect-ratio: 16 / 10; }
 .loc-card img { width: 100%; height: 100%; object-fit: cover; }
 .loc-card iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* Desktop: the map stretches to the height of the text column beside it, so the two columns match */
+@media (min-width: 861px) {
+  .location { align-items: stretch; }
+  .location .loc-card { aspect-ratio: auto; min-height: 350px; }
+  /* The text column takes the map's height; the extra space goes between the hours and the button */
+  .location > div:first-child { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 0; }
+  .location > div:first-child > .loc-btn-side { margin-top: auto; }
+}
 .loc-btn-under { display: none; }
 @media (max-width: 860px) {
   .location { grid-template-columns: 1fr; gap: 36px; max-width: 620px; }
