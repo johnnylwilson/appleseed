@@ -39,7 +39,7 @@ const seo = seoFor('contact');
     <Wave tone="teal" grad />
   </section>
 
-  <!-- Lake Mary: copy on the left, the map (or illustration) and Johnny on the right, straight edge into the footer -->
+  <!-- Lake Mary: copy and Johnny on the left, the map on the right, straight edge into the footer -->
   <section class="sec sec--toned sec--teal bg-grad-teal sec--flat-bottom" style="padding-top:56px">
     <div class="wrap location location--johnny">
       <div>
@@ -48,12 +48,13 @@ const seo = seoFor('contact');
         <dl class="gbp-facts">
           <dt>Hours</dt><dd>{site.hours}</dd>
         </dl>
+        <!-- Johnny sits under the text, pointing toward the map (kept off the map so Google's logo and controls stay clear) -->
+        <img class="loc-johnny" src="/brand/mascot/johnny-search-results.webp" width="436" height="420" alt="Johnny, the Appleseed mascot, pointing to a search result with a map pin" loading="lazy" />
       </div>
       <div class="loc-wrap">
         <div class="loc-card">
-          {site.gbpMapEmbed ? <iframe src={site.gbpMapEmbed} title="Appleseed on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe> : <img class="replay" src="/brand/illus/appleseed-neighborhood-communities-motion.svg" alt="Illustration of a neighborhood with homes and local shops" width="480" height="360" loading="lazy" />}
+          {site.gbpMapEmbed ? <iframe src={site.gbpMapEmbed} title="Appleseed on Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> : <img class="replay" src="/brand/illus/appleseed-neighborhood-communities-motion.svg" alt="Illustration of a neighborhood with homes and local shops" width="480" height="360" loading="lazy" />}
         </div>
-        <img class="loc-johnny" src="/brand/mascot/johnny-search-results.webp" width="436" height="420" alt="Johnny, the Appleseed mascot, pointing to a search result with a map pin" loading="lazy" />
       </div>
     </div>
   </section>
