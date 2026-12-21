@@ -16,6 +16,10 @@ gsap.registerPlugin(ScrollTrigger);
 const q = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const qa = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(s));
 
+// Headings rise out of a mask. Once a heading has fully risen the mask is taken away, so no browser or font
+// metrics can ever clip a descender (the "y" in "they"); it comes back only if the heading is scrolled back out.
+const setMask = (els: HTMLElement[], on: boolean) => els.forEach((el) => { el.style.overflow = on ? 'hidden' : 'visible'; });
+
 const mm = gsap.matchMedia();
 const conditions = {
   motion: '(prefers-reduced-motion: no-preference)',
@@ -35,7 +39,7 @@ mm.add(conditions, (ctx) => {
   if (hero) {
     const words = qa('.display .w > span', hero);
     gsap.set(qa('.display .w', hero), { display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '.24em', marginBottom: '-.24em' });
-    const arrive = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    const arrive = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => setMask(qa('.display .w', hero), false) });
     arrive
       .from(q('.copy > .eyebrow', hero), { y: 14, autoAlpha: 0, duration: .8 }, 0)
       .from(words, { yPercent: 110, rotate: 4, duration: 1.1, stagger: .07 }, .1)
@@ -94,6 +98,8 @@ mm.add(conditions, (ctx) => {
     if (eyebrow) tl.from(eyebrow, { y: 16, autoAlpha: 0, ease: 'none' }, 0);
     tl.from(qa('.h2 .line > span', head), { yPercent: 105, ease: 'none', stagger: .1 }, .05)
       .from(q('.sub', head), { y: 24, autoAlpha: 0, ease: 'none' }, .25);
+    const lines = qa('.h2 .line', head);
+    tl.eventCallback('onUpdate', () => setMask(lines, tl.progress() < .999));
   });
   gsap.set(qa('.h2 .line'), { display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '.24em', marginBottom: '-.24em' });
   gsap.set(qa('.h2 .line > span'), { display: 'inline-block' });
@@ -277,14 +283,14 @@ mm.add(conditions, (ctx) => {
 
     // Type: eyebrow, heading line by line, story, then the numbers count up over their rules, then the button
     const text = q('.ftext', fdr)!;
-    const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' }, onComplete: () => setMask(qa('.h2 .line', text), false) });
     tl.from(q('.eyebrow', text), { y: 14, autoAlpha: 0, duration: .8 }, 0)
       .from(qa('.h2 .line > span', text), { yPercent: 110, duration: 1.1, stagger: .12 }, .1)
       .from(q('.body', text), { y: 24, autoAlpha: 0, duration: 1 }, .4)
       .from(qa('.fact-rule', text), { scaleX: 0, duration: 1.2, stagger: .14, ease: 'power3.inOut' }, .6)
       .from(qa('.fdr-facts span', text), { y: 10, autoAlpha: 0, duration: .8, stagger: .14 }, .8)
       .from(q('.fdr-cta', text), { y: 18, autoAlpha: 0, duration: .9 }, 1.1);
-    // The numbers roll up like an odometer, each digit on its own wheel, tied to the scroll. Screen readers get the
+    // The numbers roll up like an odometer, each digit on its own wheel, once they come into view. Screen readers get the
     // plain figure; the wheels are hidden from them.
     const facts = q('.fdr-facts', text);
     const wheels: { strip: HTMLElement; to: number; col: number }[] = [];
@@ -327,10 +333,11 @@ mm.add(conditions, (ctx) => {
       probe.remove();
     });
     if (facts && wheels.length) {
-      const roll = gsap.timeline({ defaults: { ease: 'power2.out' } });
-      // later digits spin further and settle a touch later, like a real counter
-      wheels.forEach((w) => roll.fromTo(w.strip, { yPercent: 0 }, { yPercent: -(w.to / 20) * 100, duration: 1 + w.col * .25 }, w.col * .08));
-      ScrollTrigger.create({ trigger: facts, start: 'top 95%', end: 'top 50%', scrub: .8, animation: roll });
+      const roll = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      // later digits spin a little longer and settle a touch later, like a real counter
+      wheels.forEach((w) => roll.fromTo(w.strip, { yPercent: 0 }, { yPercent: -(w.to / 20) * 100, duration: 1.3 + w.col * .2 }, w.col * .06));
+      roll.pause();
+      ScrollTrigger.create({ trigger: facts, start: 'top 88%', once: true, onEnter: () => roll.play() });
     }
     ScrollTrigger.create({ trigger: text, start: 'top 75%', once: true, onEnter: () => tl.play() });
   }
@@ -391,15 +398,15 @@ mm.add(conditions, (ctx) => {
       .to(spin, { rotation: 145, duration: .64, ease: 'power1.out' }, .91)
       // the ripple widens where the apple lands: its own radii grow, so it can never drift off the ground line
       .fromTo(impact, { opacity: .6, attr: { rx: 14, ry: 3 } }, { opacity: 0, attr: { rx: 37, ry: 8 }, duration: .7, ease: 'power2.out' }, .9);
-    // Growth plays at its own pace once the base of the tree reaches the screen, slowly enough to watch:
+    // Growth plays at its own pace (about a second) once half the tree is on screen:
     // ground line, trunk, the canopy filling in, the two apples, then a beat later one apple drops.
     const grow = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-    grow.from(q('.at-ground', fin), { scaleX: 0, transformOrigin: '50% 50%', duration: .5, ease: 'power2.inOut' }, 0)
-      .from(q('.at-trunk', fin), { scaleY: 0, scaleX: .4, duration: .75 }, .15)
-      .from(qa('.at-c', fin), { scale: 0, duration: .6, stagger: .09, ease: 'back.out(1.5)' }, .6)
-      .from([q('.at-stay', fin), fruit], { scale: 0, transformOrigin: '50% 50%', duration: .4, stagger: .15, ease: 'back.out(2.5)' }, 1.45)
-      .add(() => { drop.play(); }, 3.1);
-    ScrollTrigger.create({ trigger: q('.finale-tree', fin), start: 'bottom bottom+=40', once: true, onEnter: () => grow.play() });
+    grow.from(q('.at-ground', fin), { scaleX: 0, transformOrigin: '50% 50%', duration: .35, ease: 'power2.inOut' }, 0)
+      .from(q('.at-trunk', fin), { scaleY: 0, scaleX: .4, duration: .45 }, .08)
+      .from(qa('.at-c', fin), { scale: 0, duration: .4, stagger: .05, ease: 'back.out(1.5)' }, .32)
+      .from([q('.at-stay', fin), fruit], { scale: 0, transformOrigin: '50% 50%', duration: .3, stagger: .1, ease: 'back.out(2.5)' }, .78)
+      .add(() => { drop.play(); }, 1.9);
+    ScrollTrigger.create({ trigger: q('.finale-tree', fin), start: 'center bottom', once: true, onEnter: () => grow.play() });
     // the heading's buttons arrive together, just after the heading
     ScrollTrigger.create({ trigger: q('.cta-pair', fin), start: 'top 92%', once: true, onEnter: () => {
       gsap.from(q('.cta-pair', fin), { y: 28, scale: .94, autoAlpha: 0, duration: 1, ease: 'back.out(1.6)' });
