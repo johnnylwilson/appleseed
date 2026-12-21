@@ -4,6 +4,7 @@
 import Icon from './Icon.astro';
 import Wave from './Wave.astro';
 import { site } from '../data/site';
+import AppleTree from './home/AppleTree.astro';
 interface Props {
   title: string;
   text: string;
@@ -26,11 +27,13 @@ interface Props {
   flip?: boolean;
   // White background (seeds under a white fade) when the section above is coloured
   white?: boolean;
+  // The homepage's closing scene: larger centred heading, and the tree that grows and drops an apple (interior pages)
+  grow?: boolean;
 }
-const { title, text, audit = 'Get my free preview', auditHref = '/free-preview', eyebrow = "Let's grow", afterTint = false, above, waveAfter = false, contact = false, meta = true, band = true, flip = false, white = false } = Astro.props;
+const { title, text, audit = 'Get my free preview', auditHref = '/free-preview', eyebrow = "Let's grow", afterTint = false, above, waveAfter = false, contact = false, meta = true, band = true, flip = false, white = false, grow = false } = Astro.props;
 ---
 {!afterTint && <Wave base={above} />}
-<section class:list={['sec closing center', { 'closing--plain': !band, 'closing--flip': flip, 'closing--white': white }]}>
+<section class:list={['sec closing center', { 'closing--plain': !band, 'closing--flip': flip, 'closing--white': white, 'sc-finale': grow }]}>
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">{eyebrow}</p>
@@ -43,8 +46,14 @@ const { title, text, audit = 'Get my free preview', auditHref = '/free-preview',
       {meta && <p class="meta"><Icon name="pin" />{site.city} · Mon–Fri, 9 AM–5 PM</p>}
     </div>
   </div>
-  <div class="edges">
-    <div class:list={["edge grow deco", flip ? "edge-r" : "edge-l"]}><img class="replay" src="/brand/motion/appleseed-apple-tree-once-motion.svg" width="460" height="520" alt="An apple tree with an apple falling from a branch" loading="lazy" /></div>
-  </div>
+  {grow ? (
+    <div class="finale-art">
+      <div class:list={['finale-tree', flip ? 'finale-tree--r' : 'finale-tree--l']}><AppleTree /></div>
+    </div>
+  ) : (
+    <div class="edges">
+      <div class:list={["edge grow deco", flip ? "edge-r" : "edge-l"]}><img class="replay" src="/brand/motion/appleseed-apple-tree-once-motion.svg" width="460" height="520" alt="An apple tree with an apple falling from a branch" loading="lazy" /></div>
+    </div>
+  )}
 </section>
 {waveAfter && <Wave flip />}

@@ -299,7 +299,7 @@ mm.add(conditions, (ctx) => {
 
     // Played in time, not tied to the scroll: once the diagram is well into view the walk runs through on its own
     build.pause();
-    build.timeScale(1.7); // about three seconds from first tile to finished sprout
+    build.timeScale(2.8); // about two seconds from first tile to finished sprout
     ScrollTrigger.create({ trigger: stage, start: 'top 75%', once: true, onEnter: () => build.play() });
   }
 

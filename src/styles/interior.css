@@ -99,3 +99,26 @@
   .isc .sc-takeover > .sc-rise { position: relative; z-index: 1; margin-top: -1px; }
   .isc .sc-tint { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #E3E4F2; opacity: 0; }
 }
+
+/* Closing call to action on the interior pages, as on the homepage: a larger centred heading and the apple tree that
+   grows and drops an apple (src/components/home/AppleTree.astro), standing on the page's usual side */
+.sc-finale { position: relative; padding: 104px 0 0; }
+.sc-finale .head { margin: 0 auto; max-width: 720px; position: relative; z-index: 2; }
+.sc-finale .h2 { font-size: clamp(38px, 4.8vw, 64px); line-height: 1.05; }
+.sc-finale .cta-pair { margin-top: 34px; }
+.sc-finale .finale-art { position: relative; height: 300px; margin-top: 40px; }
+.sc-finale .finale-tree { position: absolute; left: 50%; bottom: -14px; height: 100%; aspect-ratio: 460 / 520; transform: translateX(-50%); }
+.sc-finale .finale-tree .at { width: 100%; height: 100%; overflow: visible; }
+.sc-finale :is(.at-trunk, .at-c, .at-fruit, .at-stay) { transform-box: fill-box; }
+.sc-finale :is(.at-trunk, .at-c) { transform-origin: 50% 100%; }
+@media (min-width: 1024px) {
+  .sc-finale { min-height: calc(86svh - 72px - 64px); display: flex; flex-direction: column; justify-content: center; padding: 88px 0; }
+  .sc-finale .finale-art { position: absolute; inset: 0; height: auto; margin: 0; pointer-events: none; }
+  .sc-finale .finale-tree { transform: none; height: min(50vh, 400px); bottom: -10px; }
+  .sc-finale .finale-tree--l { left: max(8px, calc((100% - 1440px) / 2 + 24px)); right: auto; }
+  .sc-finale .finale-tree--r { left: auto; right: max(8px, calc((100% - 1440px) / 2 + 24px)); }
+}
+@media (min-width: 1024px) and (max-width: 1365.98px) { .sc-finale .finale-tree { height: min(42vh, 320px); } }
+
+/* Services (Local SEO, AI search): more room under the grid before the review section */
+.sec:has(> .wrap > :is(.icon-row, .icon-list)) { padding-bottom: clamp(128px, 12vw, 168px); }

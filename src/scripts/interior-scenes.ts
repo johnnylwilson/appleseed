@@ -399,21 +399,7 @@ mm.add(conditions, (ctx) => {
     if (clock) { clocks.push(clock); tl.to(clock.state, { p: 1, duration: 3, onUpdate: clock.seek }, 0); }
   }));
 
-  // How every project runs (About): the three principles come in turn, each icon replaying as its card settles,
-  // while the apple silhouette drifts in behind them
-  sections.filter((sec) => q('.values-wrap', sec)).forEach((sec) => pin(sec, 650, (tl) => {
-    const cards = qa('.values-wrap .cards > *', sec);
-    mark(cards);
-    const apple = q('.values-apple', sec);
-    if (apple) { mark([apple]); tl.fromTo(apple, { x: -40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: cards.length * .45 + .4, ease: 'power1.out' }, 0); }
-    cards.forEach((card, k) => {
-      const at = .1 + k * .4;
-      tl.fromTo(card, { y: 40, scale: .97, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: .75, ease: 'power2.out', force3D: false }, at);
-      const icon = q('.circle', card);
-      const img = icon && iconOf(icon);
-      if (img) tl.call(() => replayIcon(img), [], at + .15);
-    });
-  }));
+  // (How every project runs on About is not held: its cards rise in turn as the section comes into view.)
 
   // Large screenshots inside pinned sections are loaded and decoded ahead of time (once the page has settled), so the
   // browser never stops to decode an image while a pinned sequence is playing
@@ -625,6 +611,36 @@ mm.add(conditions, (ctx) => {
     if (!pinnedSecs.has(sec)) groups.push(qa('.how-side', sec));
     groups.forEach((g) => riseOnView(g.filter((e) => !handled.has(e) && !e.closest('.founder')), undefined, { stagger: .08 }));
   });
+
+  /* 11. Closing call to action: as on the homepage, the tree grows once half of it is on screen (about a second:
+         ground, trunk, the canopy filling in, two apples), then a beat later one apple wobbles, drops and bounces */
+  const fin = q('.sc-finale');
+  if (fin) {
+    const fruit = q('.at-fruit', fin);
+    const spin = q('.at-spin', fin);
+    const impact = q('.at-impact', fin);
+    gsap.set(spin, { transformOrigin: '50% 50%' });
+    const drop = gsap.timeline({ paused: true });
+    drop.to(spin, { rotation: -12, duration: .18, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0)
+      .to(fruit, { y: 234, x: 12, duration: .55, ease: 'power2.in' }, .36)
+      .to(spin, { rotation: 36, duration: .55, ease: 'power1.in' }, .36)
+      .to(fruit, { y: 200, x: 26, duration: .2, ease: 'power2.out' }, .91)
+      .to(fruit, { y: 234, x: 38, duration: .2, ease: 'power2.in' }, 1.11)
+      .to(fruit, { y: 224, x: 46, duration: .12, ease: 'power2.out' }, 1.31)
+      .to(fruit, { y: 234, x: 54, duration: .12, ease: 'power2.in' }, 1.43)
+      .to(spin, { rotation: 145, duration: .64, ease: 'power1.out' }, .91)
+      .fromTo(impact, { opacity: .6, attr: { rx: 14, ry: 3 } }, { opacity: 0, attr: { rx: 37, ry: 8 }, duration: .7, ease: 'power2.out' }, .9);
+    // (every canopy circle and apple starts hidden up front, so none shows early and snaps back)
+    gsap.set(qa('.at-c', fin), { scale: 0 });
+    gsap.set([q('.at-stay', fin), fruit], { scale: 0, transformOrigin: '50% 50%' });
+    const grow = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+    grow.from(q('.at-ground', fin), { scaleX: 0, transformOrigin: '50% 50%', duration: .35, ease: 'power2.inOut' }, 0)
+      .from(q('.at-trunk', fin), { scaleY: 0, scaleX: .4, duration: .45 }, .08)
+      .fromTo(qa('.at-c', fin), { scale: 0 }, { scale: 1, duration: .4, stagger: .05, ease: 'back.out(1.5)' }, .32)
+      .fromTo([q('.at-stay', fin), fruit], { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .3, stagger: .1, ease: 'back.out(2.5)' }, .78)
+      .add(() => { drop.play(); }, 1.9);
+    ScrollTrigger.create({ trigger: q('.finale-tree', fin), start: 'center bottom', once: true, onEnter: () => grow.play() });
+  }
 
   const rest = qa<HTMLImageElement>('.sc img.replay').filter((i) => !owned.has(i));
   if (rest.length) {
