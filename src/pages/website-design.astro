@@ -30,10 +30,12 @@ const work = (await getCollection('portfolio', ({ data }) => !data.draft && data
 const t = testimonials[s.testimonial as keyof typeof testimonials];
 const stepIcons = ['i-chat', 'i-pages', 'i-check'];
 const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden="true"><path d="M6 6C10 26 22 38 40 42M40 42L30 34M40 42L29 47" stroke="#222946" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+import InteriorScenes from '../components/InteriorScenes.astro';
 ---
 <BaseLayout title={seo.title} description={seo.description} current="website-design" schema={serviceSchemas('website-design')}>
+  <InteriorScenes />
   <!-- Hero: copy on the left, a live sample site on the right with handwritten notes around it -->
-  <section class="hero hero--grid hero--web">
+  <section class="hero hero--grid hero--web sc sc-hero">
     <div class="wrap hero-split">
       <div>
         <h1><span class="eyebrow">Lake Mary, FL</span><span class="display">{s.h1[0]} {s.h1[1]}</span></h1>
@@ -65,7 +67,7 @@ const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden
   </section>
 
   <!-- How it works: three numbered steps, with Johnny at his laptop on the right (mirrored to face the steps) -->
-  <section class="sec" id="how-it-works">
+  <section class="sec sc" id="how-it-works">
     <div class="wrap how">
       <div>
         <p class="eyebrow">{s.stepsHead.eyebrow}</p>
@@ -88,7 +90,7 @@ const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden
   </section>
 
   <!-- Monthly care: six grouped lists on teal -->
-  <Sec tone="teal" flat="both" id="monthly" class="bg-sweep-teal">
+  <Sec tone="teal" flat="both" id="monthly" class="bg-sweep-teal sc">
     <div class="wrap">
       <div class="head">{s.monthly.eyebrow && <p class="eyebrow">{s.monthly.eyebrow}</p>}<h2 class="h2">{s.monthly.title[0]} {s.monthly.title[1]}</h2><p class="sub">{s.monthly.intro}</p></div>
       <div class="cards care-cards">
@@ -100,7 +102,7 @@ const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden
   </Sec>
 
   <!-- Concept sites: unchanged -->
-  <Sec id="samples">
+  <Sec id="samples" class="sc">
     <div class="wrap">
       <div class="head"><p class="eyebrow">{s.samples.eyebrow}</p><h2 class="h2">{s.samples.title[0]} {s.samples.title[1]}</h2></div>
       <div class="samples">
@@ -124,7 +126,7 @@ const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden
   </Sec>
 
   <!-- The designer, with the page's one apple silhouette band behind -->
-  <Sec tint flat="bottom" id="designer" class="bg-apple">
+  <Sec tint flat="bottom" id="designer" class="bg-apple sc">
     <div class="wrap">
       <Founder title={s.designer.title} eyebrow={s.designer.eyebrow} alt="Johnny Wilson, the web designer behind Appleseed">
         <p class="body">{s.designer.text}</p>
@@ -133,7 +135,7 @@ const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden
     </div>
   </Sec>
 
-  <Sec id="pricing">
+  <Sec id="pricing" class="sc">
     <div class="wrap">
       <div class="head"><p class="eyebrow">{s.pricing.eyebrow}</p><h2 class="h2">{s.pricing.title[0]} {s.pricing.title[1]}</h2><p class="sub">{s.pricing.intro}</p></div>
       <div class="plans plans--mascot">
@@ -156,7 +158,7 @@ const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden
   <Testimonial t={t} tone="navy" flat="both" />
 
   {work.length > 0 && (
-    <Sec id="portfolio">
+    <Sec id="portfolio" class="sc">
       <div class="wrap">
         <div class="head"><h2 class="h2">Web design portfolio</h2></div>
         <div class="works">{work.map((item) => <WorkCard item={item} />)}</div>

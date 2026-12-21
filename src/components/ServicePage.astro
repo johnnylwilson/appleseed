@@ -21,6 +21,9 @@ import Founder from './Founder.astro';
 import { servicePages, testimonials, site } from '../data/site';
 import { seoFor } from '../data/seo';
 import art from '../data/art.json';
+import InteriorScenes from './InteriorScenes.astro';
+import { inlineSvg } from '../lib/inline-svg';
+import resultsRaw from '../../public/brand/illus/appleseed-ui-local-search-results-nolabel-motion.svg?raw';
 
 interface Props { slug: 'local-seo' }
 
@@ -34,11 +37,13 @@ const related = posts.sort((a, b) => (b.data.date ?? '').localeCompare(a.data.da
 const work = (await getCollection('portfolio', ({ data }) => !data.draft && data.category === s.name)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const flowIcons = ['flow-audit', 'flow-plan', 'flow-estimate'];
 const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden="true"><path d="M6 6C10 26 22 38 40 42M40 42L30 34M40 42L29 47" stroke="#222946" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const resultsSvg = inlineSvg(resultsRaw, 'lsr', 'Illustration of local search results with a business at the top');
 const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-48 0)"');
 ---
 <BaseLayout title={seo.title} description={seo.description} current={slug} schema={serviceSchemas(slug)}>
+  <InteriorScenes />
   <!-- Hero: centred copy over a main-street scene, with three callouts pointing into it -->
-  <section class="hero hero--grid hero--scene">
+  <section class="hero hero--grid hero--scene sc sc-hero">
     <div class="wrap">
       <div class="copy">
         <h1><span class="eyebrow">Lake Mary, FL</span><span class="display">{s.h1}</span></h1>
@@ -57,7 +62,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   </section>
 
   <!-- Stats: open numbers on a green gradient, darker on the left -->
-  <section class="sec sec--toned sec--teal bg-grad-teal-rev" style="padding-top:72px">
+  <section class="sec sec--toned sec--teal bg-grad-teal-rev sc" style="padding-top:72px">
     <div class="wrap">
       <div class="head head--wide">
         <h2 class="h2">{s.statsTitle}</h2>
@@ -73,7 +78,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   </section>
 
   <!-- Success: copy and buttons on the left; on the right the search illustration (inner side) with its notes on the outer side -->
-  <section class="sec">
+  <section class="sec sc">
     <div class="wrap harvest">
       <div>
         <h2 class="h2">{s.successTitle}</h2>
@@ -81,7 +86,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
         <div class="cta-before"><CtaPair audit={s.audit} auditHref={auditHref} /></div>
       </div>
       <div class="stage stage--harvest stage--flip">
-        <div class="art"><img class="replay" src="/brand/illus/appleseed-ui-local-search-results-nolabel-motion.svg" width="480" height="464" alt="Illustration of local search results with a business at the top" loading="lazy" /></div>
+        <div class="art sc-svg" set:html={resultsSvg}></div>
         <div class="co tr"><b>{s.successItems[0].t}</b>{s.successItems[0].d}<Fragment set:html={arrowL} /></div>
         <div class="co br"><b>{s.successItems[1].t}</b>{s.successItems[1].d}<Fragment set:html={arrowL} /></div>
         <div class="co bm"><b>{s.successItems[2].t}</b>{s.successItems[2].d}<Fragment set:html={arrowL} /></div>
@@ -91,7 +96,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   </section>
 
   <!-- Services: icons in soft circles with short captions -->
-  <Sec tint open flat="top" class="bg-sweep">
+  <Sec tint open flat="top" class="bg-sweep sc">
     <div class="wrap">
       <div class="head"><p class="eyebrow">{s.offerEyebrow}</p><h2 class="h2">{s.offerTitle}</h2></div>
       <ul class="icon-row">
@@ -105,7 +110,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   <Testimonial t={testimonial} tone="navy" above="var(--grad-p50)" flat="bottom" />
 
   <!-- Process: a growth path from seed to apple tree, beside the audit form -->
-  <Sec id="audit">
+  <Sec id="audit" class="sc">
     <div class="wrap form-layout form-layout--slim">
       <div>
         <h2 class="h2">{s.processTitle}</h2>
@@ -132,7 +137,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
     </div>
   </Sec>
 
-  <Sec tint flat="bottom" class="bg-apple">
+  <Sec tint flat="bottom" class="bg-apple sc">
     <div class="wrap">
       <Founder title={s.bio.title} eyebrow="Who does the work">
         <p class="body">{s.bio.text}</p>
@@ -142,7 +147,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   </Sec>
 
   {work.length > 0 && (
-    <Sec>
+    <Sec class="sc">
       <div class="wrap">
         <div class="head"><h2 class="h2">{s.name} portfolio</h2></div>
         <div class="works">{work.map((item) => <WorkCard item={item} />)}</div>
@@ -152,7 +157,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   )}
 
   <!-- Pricing: a statement and a three-step flow joined by arrows -->
-  <Sec tone="teal" flat="both" class="bg-glow">
+  <Sec tone="teal" flat="both" class="bg-glow sc">
     <div class="wrap">
       <div class="head head--wide">
         <h2 class="h2">{s.pricing.title}</h2>

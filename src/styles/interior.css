@@ -1,0 +1,59 @@
+/* Interior pages' scroll choreography (service pages, industry pages, About). Loaded only by InteriorScenes.astro.
+   Everything here is scoped to sections marked "sc"; motion rules also need html.isc, which the script adds only
+   when the visitor allows motion. */
+
+/* Inlined motion drawings fill their box like the images they replaced */
+.sc-svg > svg, .sc .art.sc-svg > svg { display: block; width: 100%; height: auto; }
+.orchard .sc-svg svg { width: 100%; max-width: 600px; margin-left: auto; }
+@media (max-width: 1099.98px) { .orchard .sc-svg svg { margin: 0 auto; max-width: 480px; } }
+
+/* About hero: close to a full screen on laptops and desktops, with the copy centred in it */
+@media (min-width: 1200px) and (min-height: 680px) {
+  .sc-about.hero--edges { min-height: calc(100svh - 112px); display: flex; flex-direction: column; }
+  /* the copy takes the spare height; the wave stays on the hero's bottom edge under Johnny */
+  .sc-about.hero--edges > .wrap { width: 100%; margin-top: auto; margin-bottom: auto; }
+}
+
+/* Before the script has set the starting frames, the hero's moving parts wait (2.5s at most, see InteriorScenes) */
+@media (prefers-reduced-motion: no-preference) {
+  .isc-wait .sc-hero :is(.display, .sub, .hero-checks, .scene, .sco, .web-visual, .fan, .edge-l, h1 > .eyebrow, .copy > .eyebrow) { visibility: hidden; }
+}
+
+/* The page's own CSS transitions would fight the scripted motion, so they stand down inside choreographed sections */
+.isc .sc :is(.scene, .edge, .scene .sco) { transition: none; opacity: 1; transform: none; }
+.isc .sc-hero .fan:not(.fan-ready) .fan-card { transition: none; }
+.isc .sc-hero .fan.fan-ready .fan-card { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s ease; }
+
+/* Entrances move with the separate translate, scale and rotate properties, so they never fight the cards' own
+   hover transforms and transitions */
+.isc .ent { translate: var(--tx, 0px) var(--ty, 0px); scale: var(--ts, 1); rotate: var(--tr, 0deg); }
+.isc .ent-i { scale: var(--is, 1); }
+
+/* Hover: the screenshot settles closer and the arrow runs on */
+.isc .sc .work-card :is(img) { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.isc .sc .work-card:hover img { transform: scale(1.04); }
+.isc .sc :is(.sample-card, .work-card) .text-link span:not(.sr-only) { display: inline-block; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.isc .sc :is(.sample-card, .work-card):hover .text-link span:not(.sr-only) { transform: translateX(5px); }
+
+/* Ticks pop in one after another */
+.isc .sc .ticks li::before { transform: scale(var(--tk, 1)); }
+
+/* Flow arrows draw in turn (they float on their own once drawn) */
+.isc .sc .flow li + li::before { clip-path: inset(0 calc((1 - var(--ar, 1)) * 100%) 0 0); }
+
+/* Growth path: a solid line fills the dotted one as the steps are reached */
+.sc-fill { position: absolute; left: 30px; top: 74px; bottom: -24px; width: 4px; border-radius: 2px; background: var(--teal); transform-origin: 50% 0; transform: scaleY(0); pointer-events: none; }
+.sc-link { position: absolute; left: 31px; top: 72px; bottom: -20px; width: 2px; border-radius: 1px; background: var(--teal); opacity: .45; transform-origin: 50% 0; transform: scaleY(0); pointer-events: none; }
+.numbered > li { position: relative; }
+@media (prefers-reduced-motion: reduce) { .sc-fill, .sc-link { display: none; } }
+
+/* Founder numbers roll like an odometer */
+.sc .odo { display: inline-flex; align-items: flex-start; margin: -.1em 0; }
+.sc .odo-col { display: inline-block; height: 1.3em; overflow: hidden; }
+.sc .odo-strip { display: flex; flex-direction: column; }
+.sc .odo-strip > span, .sc .odo-sym { display: block; height: 1.3em; line-height: 1.3; text-align: center; }
+
+/* The four designs lift a little further on hover */
+.isc .sc .samples--4 .sample-card:hover { transform: translateY(-6px); }
+/* the facts' label style would otherwise shrink the wheels' digits */
+.sc .founder-facts b span { font-size: inherit; color: inherit; max-width: none; }

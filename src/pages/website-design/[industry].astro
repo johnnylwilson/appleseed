@@ -29,10 +29,12 @@ const heroKey = industries.find((i) => i.slug === slug)?.hero;
 const hero = p.designs.items.find((x: { template: string }) => x.template === heroKey) ?? p.designs.items[0];
 const trade = p.tradeLower ?? p.trade.toLowerCase();
 const stepIcons = ['i-chat', 'i-pages', 'i-check'];
+import InteriorScenes from '../../components/InteriorScenes.astro';
 ---
 <BaseLayout title={seo.title} description={seo.description} current={p.key} schema={industrySchemas(slug)}>
+  <InteriorScenes />
   <!-- Hero: copy on the left; the trade's four designs fanned out on the right, each one opening its preview page -->
-  <section class="hero hero--grid hero--trade">
+  <section class="hero hero--grid hero--trade sc sc-hero">
     <div class="wrap hero-split">
       <div>
         <h1 class="display">{p.h1[0]} {p.h1[1]}</h1>
@@ -55,7 +57,7 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
   </section>
 
   <!-- The free preview in three steps on a green gradient, with Johnny planting a seed on the left -->
-  <section class="sec sec--toned sec--teal bg-grad-teal-rev" id="preview" style="padding-top:72px;padding-bottom:104px">
+  <section class="sec sec--toned sec--teal bg-grad-teal-rev sc" id="preview" style="padding-top:72px;padding-bottom:104px">
     <div class="wrap">
       <div class="head head--wide"><h2 class="h2">{p.edge.title[0]} {p.edge.title[1]}</h2></div>
       {p.edge.steps ? (
@@ -80,7 +82,7 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
   </section>
 
   <!-- What every site includes: six cards with Appleseed's motion icons -->
-  <section class="sec" id="needs">
+  <section class="sec sc" id="needs">
     <div class="wrap">
       <div class="head"><h2 class="h2">{p.needs.title[0]} {p.needs.title[1]}</h2></div>
       <div class="cards">
@@ -94,7 +96,7 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
     </div>
   </section>
 
-  <section class="sec sec--toned sec--navy bg-grad-navy-rev sec--designs" id="designs">
+  <section class="sec sec--toned sec--navy bg-grad-navy-rev sec--designs sc" id="designs">
     <div class="wrap">
       <div class="head"><h2 class="h2">{p.designs.title[0]} {p.designs.title[1]}</h2></div>
       <div class="samples samples--4">
@@ -108,7 +110,7 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
     </div>
   </section>
 
-  <section class="sec" id="pricing">
+  <section class="sec sc" id="pricing">
     <div class="wrap">
       <div class="head"><h2 class="h2">{p.pricing.title[0]} {p.pricing.title[1]}</h2><p class="sub">{p.pricing.lede}</p></div>
       <div class="plans plans--mascot">
@@ -131,7 +133,7 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
   </section>
 
   <!-- The designer on the homepage's green gradient, darker behind the photo -->
-  <section class="sec sec--toned sec--teal bg-grad-teal-rev bg-apple-teal" id="designer" style="padding-top:104px">
+  <section class="sec sec--toned sec--teal bg-grad-teal-rev bg-apple-teal sc" id="designer" style="padding-top:104px">
     <div class="wrap">
       <Founder title={p.designer.title} eyebrow="Your designer" alt={`Johnny Wilson, who designs and builds Appleseed ${trade} websites`}>
         <p class="body">{p.designer.text}</p>

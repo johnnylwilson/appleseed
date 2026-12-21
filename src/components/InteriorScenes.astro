@@ -1,0 +1,16 @@
+---
+// Scroll choreography for the interior pages (service pages, industry pages, About). Sections that take part carry
+// the class "sc"; the page's generic fade-up skips them and src/scripts/interior-scenes.ts moves them instead.
+// The homepage and every other page never load this.
+import '../styles/interior.css';
+---
+<script is:inline>
+  // Hold the hero's parts for a moment so they build in rather than flash; lifted by the script, or after 2.5s regardless.
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.documentElement.classList.add('isc-wait');
+    setTimeout(function () { document.documentElement.classList.remove('isc-wait'); }, 2500);
+  }
+</script>
+<script>
+  import '../scripts/interior-scenes';
+</script>

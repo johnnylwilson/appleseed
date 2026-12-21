@@ -30,10 +30,15 @@ const related = posts.sort((a, b) => (b.data.date ?? '').localeCompare(a.data.da
 const flowIcons = ['flow-audit', 'flow-plan', 'flow-estimate'];
 const arrow = '<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden="true"><path d="M6 6C10 26 22 38 40 42M40 42L30 34M40 42L29 47" stroke="#222946" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-48 0)"');
+import InteriorScenes from '../components/InteriorScenes.astro';
+import { inlineSvg } from '../lib/inline-svg';
+import answerRaw from '../../public/brand/illus/appleseed-ai-answer-clean-motion.svg?raw';
+const answerSvg = inlineSvg(answerRaw, 'aia', 'Illustration of a question answered by an AI assistant');
 ---
 <BaseLayout title={seo.title} description={seo.description} current={slug} schema={serviceSchemas(slug)}>
+  <InteriorScenes />
   <!-- Hero: a homeowner's question, an AI answer naming local businesses, and the shop it points to -->
-  <section class="hero hero--grid hero--scene">
+  <section class="hero hero--grid hero--scene sc sc-hero">
     <div class="wrap">
       <div class="copy">
         <h1><span class="eyebrow">Lake Mary, FL</span><span class="display">{s.h1}</span></h1>
@@ -52,7 +57,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   </section>
 
   <!-- Stats: big numbers on a navy gradient (darker on the left), ending on a straight edge -->
-  <section class="sec sec--toned sec--navy sec--stats bg-grad-navy-rev" style="padding-top:72px">
+  <section class="sec sec--toned sec--navy sec--stats bg-grad-navy-rev sc" style="padding-top:72px">
     <div class="wrap">
       <div class="head head--wide">
         <h2 class="h2">{s.statsTitle}</h2>
@@ -68,7 +73,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   </section>
 
   <!-- Results: copy and buttons on the left, the answer illustration and its notes on the right -->
-  <section class="sec">
+  <section class="sec sc">
     <div class="wrap harvest">
       <div>
         <h2 class="h2">{s.successTitle}</h2>
@@ -76,7 +81,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
         <div class="cta-before"><CtaPair audit={s.audit} auditHref={s.ctaHref} /></div>
       </div>
       <div class="stage stage--harvest stage--flip">
-        <div class="art art--answer"><img class="replay" src="/brand/illus/appleseed-ai-answer-clean-motion.svg" width="400" height="454" alt="Illustration of a question answered by an AI assistant" loading="lazy" /></div>
+        <div class="art art--answer sc-svg" set:html={answerSvg}></div>
         <div class="co tr"><b>{s.successItems[0].t}</b>{s.successItems[0].d}<Fragment set:html={arrowL} /></div>
         <div class="co br"><b>{s.successItems[1].t}</b>{s.successItems[1].d}<Fragment set:html={arrowL} /></div>
         <div class="co bm"><b>{s.successItems[2].t}</b>{s.successItems[2].d}<Fragment set:html={arrowL} /></div>
@@ -86,7 +91,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   </section>
 
   <!-- Services: a left-aligned list of icons and short notes on a light green sweep, joined to the navy review -->
-  <Sec tone="teal" flat="top" open class="bg-sweep-teal">
+  <Sec tone="teal" flat="top" open class="bg-sweep-teal sc">
     <div class="wrap">
       <div class="head"><p class="eyebrow">{s.offerEyebrow}</p><h2 class="h2">{s.offerTitle}</h2></div>
       <ul class="icon-list">
@@ -100,7 +105,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   <Testimonial t={testimonial} tone="navy" above="var(--grad-teal)" flat="bottom" />
 
   <!-- Process: the growth path beside a short question form -->
-  <Sec id="ask">
+  <Sec id="ask" class="sc">
     <div class="wrap form-layout form-layout--slim">
       <div>
         <h2 class="h2">{s.processTitle}</h2>
@@ -127,7 +132,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
     </div>
   </Sec>
 
-  <Sec tint flat="bottom" class="bg-apple">
+  <Sec tint flat="bottom" class="bg-apple sc">
     <div class="wrap">
       <Founder title={s.bio.title} eyebrow="Who does the work">
         <p class="body">{s.bio.text}</p>
@@ -137,7 +142,7 @@ const arrowL = arrow.replace('<path', '<path transform="scale(-1 1) translate(-4
   </Sec>
 
   <!-- Pricing: a statement and a three-step flow, with straight edges -->
-  <Sec tone="teal" flat="both" class="bg-glow">
+  <Sec tone="teal" flat="both" class="bg-glow sc">
     <div class="wrap">
       <div class="head head--wide">
         <h2 class="h2">{s.pricing.title}</h2>

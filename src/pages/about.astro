@@ -34,10 +34,16 @@ const values = [
   { m: 'i-shield', t: 'Stewardship', d: 'Visibility built with care, so your good name stays good for years.' },
   { m: 'i-search', t: 'Focus', d: 'One job: making sure you show up where local customers search.' },
 ];
+import InteriorScenes from '../components/InteriorScenes.astro';
+import { inlineSvg } from '../lib/inline-svg';
+import orchardRaw from '../../public/brand/edge/orchard-row.svg?raw';
+// the basket comes in right after the last tree grows, before the apples, so it shows while the section is in view
+const orchardSvg = inlineSvg(orchardRaw, 'orc', 'A row of apple trees on a farm, with a basket of picked apples').replace('animation-delay:2.6s', 'animation-delay:1.25s');
 ---
 <BaseLayout title={seo.title} description={seo.description} current="about" schema={[pageSchema('AboutPage', '/about', 'about'), businessSchema(), personSchema()]}>
+  <InteriorScenes />
   <!-- Hero: centered like the homepage, Johnny waving on the left edge and a sapling on the right -->
-  <section class="hero hero--grid hero--edges">
+  <section class="hero hero--grid hero--edges sc sc-hero sc-about">
     <div class="wrap">
       <div class="copy">
         <h1 class="eyebrow">About Appleseed</h1>
@@ -59,7 +65,7 @@ const values = [
   </section>
 
   <!-- Why Appleseed: the approach on the left, a row of apple trees on the right (the darker side of the sweep) -->
-  <section class="sec sec--toned sec--teal bg-grad-teal sec--flat-bottom" style="padding-top:56px">
+  <section class="sec sec--toned sec--teal bg-grad-teal sec--flat-bottom sc" style="padding-top:56px">
     <div class="wrap harvest">
       <div>
         <p class="eyebrow">Why Appleseed</p>
@@ -72,14 +78,14 @@ const values = [
         <div class="cta-before"><CtaPair /></div>
       </div>
       <div class="orchard">
-        <img class="replay" src="/brand/edge/orchard-row.svg" width="560" height="330" alt="A row of apple trees on a farm, with a basket of picked apples" loading="lazy" />
+        <div class="sc-svg" set:html={orchardSvg}></div>
       </div>
       <div class="cta-after"><CtaPair center /></div>
     </div>
   </section>
 
   <!-- Founder -->
-  <section class="sec">
+  <section class="sec sc">
     <div class="wrap">
       <div class="founder founder--about">
         <div class="fphoto">
@@ -98,7 +104,7 @@ const values = [
   </section>
 
   <!-- Mission and vision on navy -->
-  <Sec tone="navy" flat="bottom">
+  <Sec tone="navy" flat="bottom" class="sc">
     <div class="wrap">
       <div class="head"><h2 class="h2">What drives the work</h2></div>
       <div class="mv mv--johnny">
@@ -120,7 +126,7 @@ const values = [
   </Sec>
 
   <!-- Values -->
-  <section class="sec">
+  <section class="sec sc">
     <div class="wrap">
       <div class="head"><p class="eyebrow">Values</p><h2 class="h2">How every project runs</h2></div>
       <div class="values-wrap">
