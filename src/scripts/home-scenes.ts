@@ -297,8 +297,9 @@ mm.add(conditions, (ctx) => {
     if (leafR) build.to(leafR, { scale: 1, svgOrigin: '242 161', duration: .7, ease: 'back.out(1.6)' }, 3.3);
     build.to({}, { duration: .4 }); // a short hold on the finished diagram before the page moves on
 
-    // not pinned: the walk follows the scroll as the diagram passes through the screen
-    ScrollTrigger.create({ trigger: stage, start: 'top 85%', end: 'center 58%', scrub: .7, animation: build });
+    // not pinned: the walk follows the scroll as the diagram passes through the screen, spread over a longer stretch
+    // and with more easing so it moves at a gentle pace
+    ScrollTrigger.create({ trigger: stage, start: 'top 95%', end: 'center 45%', scrub: 1.2, animation: build });
   }
 
   /* 4. Founder --------------------------------------------------------------------------------------------------- */
