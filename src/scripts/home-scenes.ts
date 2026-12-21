@@ -116,12 +116,12 @@ mm.add(conditions, (ctx) => {
     const fitsScreen = () => !!scene && scene.offsetHeight <= window.innerHeight - 72 + 2;
     const stories = new Map<HTMLElement, gsap.core.Timeline>();
     if (pinServices) {
-      gsap.set(cards, { yPercent: 45, autoAlpha: .08 });
+      gsap.set(cards, { y: 32, scale: .96, autoAlpha: 0, transformOrigin: '50% 100%' });
     } else if (c.desktop) {
       gsap.timeline({ scrollTrigger: { trigger: '.svc-cards', start: 'top 92%', end: 'top 44%', scrub: .5 } })
-        .fromTo(cards, { yPercent: 45, autoAlpha: .08 }, { yPercent: 0, autoAlpha: 1, ease: 'power2.out', duration: 1, stagger: .7 });
+        .fromTo(cards, { y: 32, scale: .96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, ease: 'power2.out', duration: 1, stagger: .7 });
     } else {
-      cards.forEach((card) => gsap.fromTo(card, { yPercent: 30, autoAlpha: .08 }, { yPercent: 0, autoAlpha: 1, ease: 'power2.out', scrollTrigger: { trigger: card, start: 'top 98%', end: 'top 62%', scrub: .5 } }));
+      cards.forEach((card) => gsap.fromTo(card, { y: 32, scale: .96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, ease: 'power2.out', scrollTrigger: { trigger: card, start: 'top 98%', end: 'top 66%', scrub: .8 } }));
     }
 
     cards.forEach((card) => {
@@ -133,27 +133,32 @@ mm.add(conditions, (ctx) => {
       gsap.set(all('.sa-pin, .sa-ripple, .sa-shadow, .sa-q, .sa-card, .sa-chip, .sa-star, .sa-mag, .sa-win, .sa-img, .sa-btn, .sa-box, .sa-phone, .sa-pbtn, .sa-person'), { transformOrigin: '50% 50%' });
       gsap.set(all('.sa-pin, .sa-phone'), { transformOrigin: '50% 100%' });
 
-      // Arrival, played once when the card is in view: a few parts, in order
-      const story = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: .8 } });
+      // Arrival, played once when the card is substantially in view. The base of each picture (the map, the answer
+      // card's outline, the browser) is never blank for long: the story moves the focal parts in and out of place.
+      const story = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
       if (name === 'local-seo') {
-        story.from(one('.sa-streets'), { autoAlpha: 0, duration: .6 }, 0)
-          .from(one('.sa-park'), { scale: 0, ease: 'back.out(2)', duration: .6 }, .15)
-          .from(one('.sa-pin'), { y: -40, autoAlpha: 0, ease: 'bounce.out', duration: .9 }, .2)
-          .from(one('.sa-shadow'), { scale: 0, duration: .5 }, .55)
-          .from(one('.sa-person'), { scale: 0, ease: 'back.out(2.4)', duration: .5 }, .5)
-          .fromTo(one('.sa-route'), { strokeDashoffset: 80, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 1, ease: 'power2.inOut' }, .6);
+        // the pin drops onto the map with one soft bounce, its shadow tightening under it; then the customer
+        // appears and the dotted route draws itself from them to the pin
+        story.fromTo(one('.sa-pin'), { y: -46, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .75, ease: 'back.out(1.7)' }, 0)
+          .fromTo(one('.sa-shadow'), { scale: .2, opacity: 0 }, { scale: 1, opacity: .16, duration: .6, ease: 'power2.out' }, .2)
+          .fromTo(one('.sa-park'), { scale: .6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .5 }, .1)
+          .fromTo(one('.sa-person'), { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2)' }, .6)
+          .fromTo(one('.sa-route'), { strokeDashoffset: 80, autoAlpha: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, .75);
       } else if (name === 'ai-search') {
-        story.from(one('.sa-q'), { y: -10, autoAlpha: 0 }, 0)
-          .from(one('.sa-card'), { y: 16, autoAlpha: 0 }, .15)
-          .from(all('.sa-l'), { scaleX: 0, transformOrigin: '0% 50%', duration: .6, stagger: .1 }, .35)
-          .from(one('.sa-chip'), { y: 10, autoAlpha: 0, duration: .6 }, .55)
-          .from(all('.sa-star'), { scale: 0, ease: 'back.out(3)', duration: .4, stagger: .07 }, .75)
-          .from(one('.sa-mag'), { x: 16, autoAlpha: 0, duration: .7 }, .6);
+        // the question bubble pops in, the recommendation fills in below it, the magnifier slides into place
+        story.fromTo(one('.sa-q'), { scale: .55, autoAlpha: 0, transformOrigin: '85% 100%' }, { scale: 1, autoAlpha: 1, duration: .55, ease: 'back.out(1.8)' }, 0)
+          .fromTo(one('.sa-card'), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6 }, .3)
+          .fromTo(all('.sa-l'), { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: .5, stagger: .1 }, .5)
+          .fromTo(one('.sa-chip'), { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5 }, .7)
+          .fromTo(all('.sa-star'), { scale: 0 }, { scale: 1, duration: .35, stagger: .06, ease: 'back.out(2.2)' }, .9)
+          .fromTo(one('.sa-mag'), { x: 34, rotation: 12, autoAlpha: 0 }, { x: 0, rotation: 0, autoAlpha: 1, duration: .8, ease: 'power3.out' }, 1.05);
       } else {
-        story.from(one('.sa-win'), { y: 14, autoAlpha: 0 }, 0)
-          .from([one('.sa-img'), ...all('.sa-tl'), one('.sa-btn')], { autoAlpha: 0, y: 6, duration: .5, stagger: .08 }, .2)
-          .from(all('.sa-box'), { autoAlpha: 0, y: 8, duration: .5, stagger: .07 }, .45)
-          .from(one('.sa-phone'), { y: 30, autoAlpha: 0, duration: .8 }, .5);
+        // the browser window scales into view with its layout settling in, then the phone rises beside it on a
+        // gentle spring
+        story.fromTo(one('.sa-win'), { scale: .86, autoAlpha: 0, transformOrigin: '50% 60%' }, { scale: 1, autoAlpha: 1, duration: .7 }, 0)
+          .fromTo([one('.sa-img'), ...all('.sa-tl'), one('.sa-btn')], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .45, stagger: .07 }, .3)
+          .fromTo(all('.sa-box'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .45, stagger: .07 }, .5)
+          .fromTo(one('.sa-phone'), { y: 46, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: 'elastic.out(1, .75)' }, .75);
       }
       stories.set(card, story);
       if (!pinServices) ScrollTrigger.create({ trigger: card, start: 'top 80%', once: true, onEnter: () => story.play() });
@@ -215,15 +220,15 @@ mm.add(conditions, (ctx) => {
       });
     });
     if (pinServices && scene) {
-      // each card lands fully before the next one starts (a clear gap between them), then all three hold together
-      // for about 280px of scrolling before the page moves on
-      const enter = gsap.timeline({ defaults: { ease: 'power2.out' } });
+      // Cards rise 32px, fade in and grow from 96% to full size, each overlapping the one before a little; each
+      // picture starts once its card is mostly in (about 60% of the way). Then the finished row holds on screen.
+      const enter = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
       cards.forEach((card, k) => {
-        enter.to(card, { yPercent: 0, autoAlpha: 1, duration: .8 }, k * 1.3)
-          .call(() => { stories.get(card)?.play(); }, [], k * 1.3 + .45);
+        enter.to(card, { y: 0, scale: 1, autoAlpha: 1, duration: 1 }, k * .75)
+          .call(() => { stories.get(card)?.play(); }, [], k * .75 + .6);
       });
-      enter.to({}, { duration: 3.6 });
-      ScrollTrigger.create({ trigger: scene, start: () => (fitsScreen() ? 'top top+=72' : 'bottom bottom'), end: '+=880', pin: true, scrub: .6, animation: enter, anticipatePin: 1, invalidateOnRefresh: true });
+      enter.to({}, { duration: 3.2 });
+      ScrollTrigger.create({ trigger: scene, start: () => (fitsScreen() ? 'top top+=72' : 'bottom bottom'), end: '+=880', pin: true, scrub: 1, animation: enter, anticipatePin: 1, invalidateOnRefresh: true });
       // Exit: as Why Appleseed comes up, the services content eases back and fades a little
       gsap.to(q('.svc-body > .wrap', scene), { y: -40, scale: .97, autoAlpha: .35, ease: 'none',
         scrollTrigger: { trigger: '#why', start: 'top bottom', end: 'top 35%', scrub: .6 } });
@@ -240,7 +245,9 @@ mm.add(conditions, (ctx) => {
     const leafL = q('.cyc-leaf--l', stage);
     const leafR = q('.cyc-leaf--r', stage);
     const seed = q('.cyc-seed', stage);
-    const sides = [-1, 1, 1, -1];
+    // round the cycle the left-hand benefits come in from the left and the right-hand ones from the right;
+    // stacked on a phone they all come in from the left
+    const sides = c.tall ? [-1, 1, 1, -1] : [-1, -1, -1, -1];
 
     const build = gsap.timeline({ defaults: { ease: 'none' } });
     build
