@@ -27,7 +27,7 @@
 /* Entrances move with the separate translate, scale and rotate properties, so they never fight the cards' own
    hover transforms and transitions */
 .isc .ent { translate: var(--tx, 0px) var(--ty, 0px); scale: var(--ts, 1); rotate: var(--tr, 0deg); }
-.isc .ent-i { scale: var(--is, 1); }
+.isc .ent-i { scale: var(--is, 1); transform-origin: 50% 0; }
 
 /* Hover: the screenshot settles closer and the arrow runs on */
 .isc .sc .work-card :is(img) { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
@@ -57,3 +57,14 @@
 .isc .sc .samples--4 .sample-card:hover { transform: translateY(-6px); }
 /* the facts' label style would otherwise shrink the wheels' digits */
 .sc .founder-facts b span { font-size: inherit; color: inherit; max-width: none; }
+
+/* Pinned scenes (desktop): the section fills the screen under the navigation while its sequence plays */
+.isc .sc-pinned { height: calc(100vh - var(--navh, 72px)); min-height: 0; display: flex; flex-direction: column; justify-content: safe center;
+  padding-top: clamp(40px, 7vh, 88px); padding-bottom: clamp(40px, 7vh, 88px); overflow: hidden; }
+.isc .sc-pinned > .wrap { width: 100%; }
+.isc .sc-pinned .form-panel--sticky { position: relative; top: auto; }
+.isc .sc-depth { perspective: 1400px; }
+.isc .ent.ent3d { rotate: 1 0 0 var(--rx, 0deg); transform-origin: 50% 100%; }
+.isc .sc-pinned .form-layout { align-items: start; }
+/* drawings driven by the scroll keep their CSS clocks stopped; the script sets each frame */
+.sc-clocked, .sc-clocked * { animation-play-state: paused !important; }

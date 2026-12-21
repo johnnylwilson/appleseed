@@ -68,17 +68,24 @@ const drawArrow = (tl: gsap.core.Timeline, note: Element, at: number, duration =
 // The CSS animations inside an inlined drawing, held at their first frame so the script can drive them
 const svgClock = (svg: SVGSVGElement | null) => {
   if (!svg || !('getAnimations' in svg)) return null;
-  const anims = (svg as unknown as { getAnimations: (o: object) => Animation[] }).getAnimations({ subtree: true })
+  // Looked up afresh each time: pinning moves the drawing into a spacer, which restarts its CSS animations as new ones
+  const get = () => (svg as unknown as { getAnimations: (o: object) => Animation[] }).getAnimations({ subtree: true })
     .filter((a) => { const t = a.effect?.getComputedTiming(); return t && Number.isFinite(t.endTime as number); });
-  if (!anims.length) return null;
-  const total = Math.max(...anims.map((a) => Number(a.effect!.getComputedTiming().endTime)));
-  anims.forEach((a) => { a.pause(); a.currentTime = 0; });
+  // the drawing's own clock is stopped in CSS, so any restarted copy also waits on its first frame for the scroll
+  svg.classList.add('sc-clocked');
+  const first = get();
+  if (!first.length) return null;
+  const total = Math.max(...first.map((a) => Number(a.effect!.getComputedTiming().endTime)));
   const state = { p: 0 };
+  const seek = () => get().forEach((a) => { if (a.playState !== 'paused') a.pause(); a.currentTime = state.p * total; });
+  seek();
+  // a refresh (resize, pin rebuild) can restart the animations: put them back on the current frame
+  ScrollTrigger.addEventListener('refresh', seek);
   return {
     total,
     state,
-    seek: () => anims.forEach((a) => { a.currentTime = state.p * total; }),
-    play: () => anims.forEach((a) => a.play()),
+    seek,
+    play: () => get().forEach((a) => a.play()),
   };
 };
 
@@ -92,6 +99,34 @@ const replayIcon = (img: HTMLImageElement) => {
   img.dataset.orig = src;
   if (!blobs.has(src)) blobs.set(src, fetch(src).then((r) => r.blob()));
   blobs.get(src)!.then((b) => { const old = img.src; img.src = URL.createObjectURL(b); if (old.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(old), 4000); }).catch(() => {});
+};
+
+// Numbers roll up like an odometer, each digit on its own wheel; screen readers get the plain figure.
+// Returns the wheels to animate (yPercent 0 -> -(to/20)*100).
+const odometer = (b: HTMLElement, value: string) => {
+  const odo = document.createElement('span');
+  odo.className = 'odo'; odo.setAttribute('aria-hidden', 'true');
+  const strips: { strip: HTMLElement; to: number; col: number }[] = [];
+  let col = 0;
+  for (const ch of value) {
+    if (/\d/.test(ch)) {
+      const wrap = document.createElement('span'); wrap.className = 'odo-col';
+      const strip = document.createElement('span'); strip.className = 'odo-strip';
+      for (let r = 0; r < 20; r++) { const d = document.createElement('span'); d.textContent = String(r % 10); strip.appendChild(d); }
+      wrap.appendChild(strip); odo.appendChild(wrap);
+      strips.push({ strip, to: 10 + Number(ch), col: col++ });
+    } else {
+      const s = document.createElement('span'); s.className = 'odo-sym'; s.textContent = ch; odo.appendChild(s);
+    }
+  }
+  const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = value;
+  b.replaceChildren(sr, odo);
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+  b.appendChild(probe);
+  qa('.odo-col', odo).forEach((wrap, i) => { probe.textContent = value.replace(/\D/g, '')[i] || '0'; wrap.style.width = `${probe.getBoundingClientRect().width}px`; });
+  probe.remove();
+  return strips;
 };
 
 const mm = gsap.matchMedia();
@@ -211,6 +246,183 @@ mm.add(conditions, (ctx) => {
 
   const sections = qa('.sc:not(.sc-hero)');
 
+  /* P. Pinned scenes (desktop, tall enough screens): two per page. The section holds under the navigation while the
+        scroll plays its sequence, rests on the finished composition, then lets go. Reverse scrolling plays it back. */
+  const pinnedSecs = new Set<Element>();
+  const onPinned: (() => void)[] = [];
+  const PIN = D && matches('(min-height: 640px)');
+  const navH = () => (q('.nav')?.offsetHeight || 72);
+  if (PIN) html.style.setProperty('--navh', `${navH()}px`);
+  // pins are queued and created top to bottom once all are known, so each one's spacing is counted by those below it
+  const pinQueue: (() => void)[] = [];
+  const pinOrder: Element[] = [];
+  const pin = (sec: Element | null, distance: number, build: (tl: gsap.core.Timeline, wrap: HTMLElement) => void, moverSel?: string) => {
+    if (!PIN || !sec) return;
+    pinOrder.push(sec);
+    pinQueue.push(() => makePin(sec, distance, build, moverSel));
+    pinnedSecs.add(sec);
+    sec.classList.add('sc-pinned');
+  };
+  const makePin = (sec: Element, distance: number, build: (tl: gsap.core.Timeline, wrap: HTMLElement) => void, moverSel?: string) => {
+    const wrap = q(':scope > .wrap', sec);
+    if (!wrap) return;
+    const tl = gsap.timeline({ defaults: { ease: 'none' } });
+    build(tl, wrap);
+    // content taller than the screen drifts up as the sequence plays, so the last part is in view at the end
+    const room = () => window.innerHeight - navH();
+    // (only the given part moves, e.g. the steps column while the form beside it stays put)
+    const mover = (moverSel && q(moverSel, sec)) || wrap;
+    const over = () => Math.max(0, mover.offsetHeight + 120 - room());
+    if (over() > 0) tl.fromTo(mover, { y: 0 }, { y: () => -over(), duration: tl.duration(), ease: 'none', immediateRender: false }, 0);
+    tl.to({}, { duration: tl.duration() * .14 }); // rest on the finished composition before letting go
+    ScrollTrigger.create({
+      trigger: sec, start: () => `top top+=${navH()}`, end: () => `+=${distance + over()}`,
+      pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true, animation: tl,
+    });
+    // pinning has just moved the section; put any drawing it holds back on the timeline's current frame
+    onPinned.forEach((fn) => fn()); onPinned.length = 0;
+  };
+  // a step moves from waiting (soft) to active (full), with its icon popping and replaying
+  const activate = (tl: gsap.core.Timeline, at: number, icon: Element | null, text: Element | null, dur = .5) => {
+    if (icon) tl.fromTo(icon, { scale: .6, autoAlpha: .25 }, { scale: 1, autoAlpha: 1, duration: dur, ease: 'back.out(2)' }, at);
+    const img = icon && q<HTMLImageElement>('img.micon', icon);
+    if (img) tl.call(() => replayIcon(img), [], at + dur * .3);
+    // text is never dimmed: it stays fully readable while its step waits, and only nudges in as the step comes on
+    if (text) tl.fromTo(text, { x: -8 }, { x: 0, duration: dur, ease: 'power2.out' }, at + .05);
+  };
+
+  // Results (Local SEO, AI search): the drawing assembles, the chosen business lights up, each note follows its part
+  sections.filter((sec) => q('.stage--harvest', sec)).forEach((sec) => pin(sec, 1000, (tl) => {
+    const stage = q('.stage--harvest', sec)!;
+    const svg = q<SVGSVGElement>('.sc-svg svg', stage);
+    const clock = svgClock(svg);
+    if (clock) onPinned.push(clock.seek);
+    tl.fromTo(q('.art', stage), { y: 60, scale: .92, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: .5, ease: 'power3.out' }, 0);
+    if (clock) tl.to(clock.state, { p: 1, duration: 1.6, onUpdate: clock.seek }, .25);
+    // the highlighted result gets a soft coral halo
+    const hit = svg && q<SVGRectElement>('rect[stroke="#E67A63"]', svg);
+    if (hit) {
+      const halo = hit.cloneNode() as SVGRectElement;
+      halo.setAttribute('fill', 'none'); halo.setAttribute('stroke-width', '9'); halo.setAttribute('opacity', '0');
+      hit.parentNode!.insertBefore(halo, hit);
+      tl.to(halo, { attr: { opacity: .28 }, duration: .3 }, 1.5)
+        .fromTo(hit, { scale: 1 }, { scale: 1.035, svgOrigin: `${+hit.getAttribute('x')! + +hit.getAttribute('width')! / 2} ${+hit.getAttribute('y')! + +hit.getAttribute('height')! / 2}`, duration: .25, ease: 'power2.out', yoyo: true, repeat: 1 }, 1.5);
+    }
+    qa('.co', stage).forEach((n, i) => {
+      const at = .75 + i * .55;
+      tl.fromTo(n, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .35, ease: 'power2.out' }, at);
+      drawArrow(tl, n, at + .1, .4);
+    });
+  }));
+
+  // Process (Local SEO, AI search): each step comes on in turn, its icon pops and the line grows on to the next
+  sections.filter((sec) => q('.growth', sec)).forEach((sec) => {
+    const lis = qa(':scope > li', q('.growth', sec)!);
+    pin(sec, 250 * lis.length, (tl) => {
+      lis.forEach((li, k) => {
+        const at = k * 1;
+        activate(tl, at, q('.node', li), q(':scope > div', li), .55);
+        if (k < lis.length - 1) {
+          const fill = document.createElement('span');
+          fill.className = 'sc-fill'; fill.setAttribute('aria-hidden', 'true');
+          li.appendChild(fill);
+          tl.to(fill, { scaleY: 1, duration: .8, ease: 'power1.inOut' }, at + .25);
+        }
+      });
+      const panel = q('.form-panel', sec);
+      if (panel) tl.fromTo(panel, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'power2.out' }, 0);
+    }, '.form-layout > div:first-child');
+  });
+
+  // From seed to live site (Website design): steps come on one by one and join up; Johnny works alongside and the
+  // numbers beside him roll once the last step lands
+  sections.filter((sec) => q('.numbered', sec)).forEach((sec) => {
+    const lis = qa(':scope > li', q('.numbered', sec)!);
+    pin(sec, 900, (tl) => {
+      const side = q('.how-side', sec);
+      const johnny = side && q('.how-mascot', side);
+      if (johnny) tl.fromTo(johnny, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'power3.out' }, 0);
+      lis.forEach((li, k) => {
+        const at = .2 + k * 1;
+        activate(tl, at, q('.circle', li), q(':scope > div', li), .55);
+        if (johnny && k) tl.to(johnny, { rotation: k % 2 ? -3 : 3, transformOrigin: '50% 100%', duration: .25, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at);
+        if (k < lis.length - 1) {
+          const link = document.createElement('span');
+          link.className = 'sc-link'; link.setAttribute('aria-hidden', 'true');
+          li.appendChild(link);
+          tl.to(link, { scaleY: 1, duration: .7, ease: 'power1.inOut' }, at + .3);
+        }
+      });
+      const facts = side ? qa('.how-facts > li', side) : [];
+      const end = .2 + lis.length;
+      tl.fromTo(facts, { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .4, stagger: .12, ease: 'power2.out' }, end - .6);
+      facts.forEach((li, k) => {
+        const b = q('b', li); const v = b?.textContent || '';
+        if (b && /\d/.test(v)) odometer(b, v).forEach((w) => tl.fromTo(w.strip, { yPercent: 0 }, { yPercent: -(w.to / 20) * 100, duration: .6 + w.col * .1, ease: 'power3.out' }, end - .5 + k * .12));
+      });
+    });
+  });
+
+  // Site previews (concept sites, and each trade's four designs): the cards come forward out of depth one by one,
+  // their pages settling in their frames, then the finished row rests before the section lets go
+  sections.filter((sec) => q('.samples', sec)).forEach((sec) => {
+    const cards = qa(':scope > *', q('.samples', sec)!);
+    pin(sec, 260 * cards.length + 300, (tl) => {
+      q('.samples', sec)!.classList.add('sc-depth');
+      cards.forEach((card, k) => {
+        card.classList.add('ent', 'ent3d');
+        const at = k * .55;
+        tl.fromTo(card, { '--ty': '150px', '--ts': .84, '--rx': '18deg', autoAlpha: 0 },
+          { '--ty': '0px', '--ts': 1, '--rx': '0deg', autoAlpha: 1, duration: 1, ease: 'power3.out' }, at);
+        const img = q('.shot img', card);
+        if (img) { img.classList.add('ent-i'); tl.fromTo(img, { '--is': 1.16 }, { '--is': 1, duration: 1.2, ease: 'power2.out' }, at); }
+      });
+    });
+  });
+
+  // What's included (industry pages): the features come in one at a time, each icon popping as its card lands
+  sections.filter((sec) => sec.id === 'needs').forEach((sec) => {
+    const cards = qa('.cards > *', sec);
+    pin(sec, 170 * cards.length + 250, (tl) => {
+      cards.forEach((card, k) => {
+        card.classList.add('ent');
+        const at = k * .45;
+        tl.fromTo(card, { '--ty': '80px', '--ts': .92, autoAlpha: 0 }, { '--ty': '0px', '--ts': 1, autoAlpha: 1, duration: .8, ease: 'power3.out' }, at);
+        const icon = q('.circle, .ic', card);
+        if (icon) {
+          tl.fromTo(icon, { scale: .4, rotation: -12 }, { scale: 1, rotation: 0, duration: .6, ease: 'back.out(2.2)' }, at + .3);
+          const img = q<HTMLImageElement>('img.micon', icon);
+          if (img) tl.call(() => replayIcon(img), [], at + .4);
+        }
+      });
+    });
+  });
+
+  // Growth that compounds (About): the orchard grows tree by tree and fruits as the section holds; the copy stays as it is
+  sections.filter((sec) => q('.orchard', sec)).forEach((sec) => pin(sec, 1100, (tl) => {
+    const clock = svgClock(q<SVGSVGElement>('.orchard svg', sec));
+    if (clock) onPinned.push(clock.seek);
+    if (clock) tl.to(clock.state, { p: 1, duration: 3, onUpdate: clock.seek }, 0);
+  }));
+
+  // How every project runs (About): the three principles come in turn, each icon drawing itself as its card settles,
+  // while the apple silhouette drifts in behind them
+  sections.filter((sec) => q('.values-wrap', sec)).forEach((sec) => pin(sec, 800, (tl) => {
+    const cards = qa('.values-wrap .cards > *', sec);
+    const apple = q('.values-apple', sec);
+    if (apple && !pinnedSecs.has(sec)) { apple.classList.add('ent'); tl.fromTo(apple, { '--tx': '-80px', '--tr': '-8deg', autoAlpha: 0 }, { '--tx': '0px', '--tr': '0deg', autoAlpha: 1, duration: cards.length * .6 + .4 }, 0); }
+    cards.forEach((card, k) => {
+      card.classList.add('ent');
+      const at = .15 + k * .6;
+      tl.fromTo(card, { '--ty': '90px', '--ts': .9, autoAlpha: 0 }, { '--ty': '0px', '--ts': 1, autoAlpha: 1, duration: .8, ease: 'power3.out' }, at);
+      activate(tl, at + .35, q('.circle', card), null, .5);
+    });
+  }));
+
+  pinQueue.map((make, i) => ({ make, sec: pinOrder[i] }))
+    .sort((x, y) => (x.sec.compareDocumentPosition(y.sec) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+    .forEach((p) => p.make());
+
   /* 2. Stats: the numbers rise in turn (they count up on their own) and Johnny steps in from the side ------------- */
   sections.forEach((sec) => {
     const nums = q('.numbers', sec);
@@ -226,7 +438,7 @@ mm.add(conditions, (ctx) => {
   /* 3. Results drawings build with the scroll, each note arriving with the part it points at --------------------- */
   sections.forEach((sec) => {
     const stage = q('.stage--harvest', sec);
-    if (!stage) return;
+    if (!stage || pinnedSecs.has(sec)) return;
     const clock = svgClock(q<SVGSVGElement>('.sc-svg svg', stage));
     const notes = qa('.co', stage);
     mark(notes);
@@ -245,7 +457,7 @@ mm.add(conditions, (ctx) => {
   /* 4. Orchard (About): trees, leaves and apples come in along the row as the section scrolls by ---------------- */
   sections.forEach((sec) => {
     const orchard = q('.orchard', sec);
-    if (!orchard) return;
+    if (!orchard || pinnedSecs.has(sec)) return;
     const clock = svgClock(q<SVGSVGElement>('svg', orchard));
     if (!clock) return;
     mark([orchard]);
@@ -257,6 +469,7 @@ mm.add(conditions, (ctx) => {
   /* 5. Icon grids: overlapping entrances, each icon popping as its card lands; the finished grid holds ----------- */
   const iconItem = (li: Element) => q('.circle, .ic', li);
   sections.forEach((sec) => {
+    if (pinnedSecs.has(sec)) return;
     qa(':is(.icon-row, .icon-list, .cards)', sec).forEach((grid) => {
       if (grid.closest('.mv')) return;
       const items = qa(':scope > li, :scope > article, :scope > .card', grid);
@@ -272,6 +485,7 @@ mm.add(conditions, (ctx) => {
 
   /* 6. Process: the growth path fills in as each step is reached; numbered steps join up in turn ---------------- */
   sections.forEach((sec) => {
+    if (pinnedSecs.has(sec)) return;
     const growth = q('.growth', sec);
     if (growth) {
       qa(':scope > li', growth).forEach((li, i, all) => {
@@ -364,28 +578,7 @@ mm.add(conditions, (ctx) => {
         const b = q('b', li);
         const value = b?.textContent || '';
         if (!b || !/\d/.test(value)) return;
-        const odo = document.createElement('span');
-        odo.className = 'odo'; odo.setAttribute('aria-hidden', 'true');
-        const strips: { strip: HTMLElement; to: number; col: number }[] = [];
-        let col = 0;
-        for (const ch of value) {
-          if (/\d/.test(ch)) {
-            const wrap = document.createElement('span'); wrap.className = 'odo-col';
-            const strip = document.createElement('span'); strip.className = 'odo-strip';
-            for (let r = 0; r < 20; r++) { const d = document.createElement('span'); d.textContent = String(r % 10); strip.appendChild(d); }
-            wrap.appendChild(strip); odo.appendChild(wrap);
-            strips.push({ strip, to: 10 + Number(ch), col: col++ });
-          } else {
-            const s = document.createElement('span'); s.className = 'odo-sym'; s.textContent = ch; odo.appendChild(s);
-          }
-        }
-        const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = value;
-        b.replaceChildren(sr, odo);
-        const probe = document.createElement('span');
-        probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
-        b.appendChild(probe);
-        qa('.odo-col', odo).forEach((wrap, i) => { probe.textContent = value.replace(/\D/g, '')[i] || '0'; wrap.style.width = `${probe.getBoundingClientRect().width}px`; });
-        probe.remove();
+        const strips = odometer(b, value);
         strips.forEach((s) => tl.fromTo(s.strip, { yPercent: 0 }, { yPercent: -(s.to / 20) * 100, duration: 1.3 + s.col * .2, ease: 'power3.out' }, .5 + k * .16 + s.col * .06));
       });
     }
@@ -415,6 +608,7 @@ mm.add(conditions, (ctx) => {
   /* 10. Site cards (designs, samples, portfolio) and pricing: they rise together with a slight overlap -------- */
   sections.forEach((sec) => {
     qa(':is(.samples, .works)', sec).forEach((grid) => {
+      if (pinnedSecs.has(sec) && grid.classList.contains('samples')) return;
       const cards = qa(':scope > *', grid);
       mark(cards); ent(cards);
       const four = grid.classList.contains('samples--4');
@@ -433,7 +627,7 @@ mm.add(conditions, (ctx) => {
       if (johnny) { mark([johnny]); ent([johnny]); onView(plans, gsap.timeline().fromTo(johnny, { '--ty': '36px', autoAlpha: 0 }, { '--ty': '0px', autoAlpha: 1, duration: 1.2, ease: 'expo.out' }, .45)); }
     }
     const apple = q('.values-apple', sec);
-    if (apple) { mark([apple]); ent([apple]); onView(sec, gsap.timeline().fromTo(apple, { '--tx': '-40px', autoAlpha: 0 }, { '--tx': '0px', autoAlpha: 1, duration: 1.8, ease: 'expo.out' }, .2), 'top 70%'); }
+    if (apple && !pinnedSecs.has(sec)) { mark([apple]); ent([apple]); onView(sec, gsap.timeline().fromTo(apple, { '--tx': '-40px', autoAlpha: 0 }, { '--tx': '0px', autoAlpha: 1, duration: 1.8, ease: 'expo.out' }, .2), 'top 70%'); }
   });
 
   /* 11. What's left in each section (headings, copy, buttons, notes) rises in reading order ------------------- */
@@ -444,7 +638,7 @@ mm.add(conditions, (ctx) => {
     qa('.head', sec).forEach((h) => groups.push(Array.from(h.children)));
     qa('.harvest > div:first-child', sec).forEach((d) => groups.push(Array.from(d.children)));
     qa('.form-layout > div:first-child, .how > div:first-child', sec).forEach((d) => groups.push(qa(':scope > :is(.eyebrow, .h2, .sub)', d)));
-    groups.push(qa('.sec-cta, .plans-note, .work-all, .cta-after, .how-cta, .how-side', sec));
+    groups.push(qa(pinnedSecs.has(sec) ? '.sec-cta, .plans-note, .work-all, .cta-after, .how-cta' : '.sec-cta, .plans-note, .work-all, .cta-after, .how-cta, .how-side', sec));
     groups.forEach((g) => {
       const els = g.filter((e) => !handled.has(e) && !e.closest('.founder'));
       if (els.length) riseGroup(els, els[0], .09);
