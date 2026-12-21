@@ -8,7 +8,15 @@ import '../styles/interior.css';
   // Hold the hero's parts for a moment so they build in rather than flash; lifted by the script, or after 2.5s regardless.
   if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     document.documentElement.classList.add('isc-wait');
+    // the motion icons in these sections are played by the scenes script, each as its card arrives
+    window.__iscIcons = true;
     setTimeout(function () { document.documentElement.classList.remove('isc-wait'); }, 2500);
+    // if the scenes script never starts, show every icon as it is
+    setTimeout(function () {
+      if (document.documentElement.classList.contains('isc')) return;
+      window.__iscIcons = false;
+      document.querySelectorAll('.sc img.replay').forEach(function (i) { i.classList.add('played'); });
+    }, 4000);
   }
 </script>
 <script>

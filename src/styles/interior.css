@@ -24,10 +24,11 @@
 .isc .sc-hero .fan:not(.fan-ready) .fan-card { transition: none; }
 .isc .sc-hero .fan.fan-ready .fan-card { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s ease; }
 
-/* Entrances move with the separate translate, scale and rotate properties, so they never fight the cards' own
-   hover transforms and transitions */
-.isc .ent { translate: var(--tx, 0px) var(--ty, 0px); scale: var(--ts, 1); rotate: var(--tr, 0deg); }
-.isc .ent-i { scale: var(--is, 1); transform-origin: 50% 0; }
+/* Cards moved by the script: their CSS transform transitions would trail behind each frame, so they transition only
+   their shadow and a relative offset, which is what hover now uses (it never touches the transform the script owns) */
+.isc .sc :is(.work-card, .sample-card, .post-card, .trade, a.card) { position: relative; top: 0; transition: box-shadow .25s ease, top .3s cubic-bezier(.2, .7, .2, 1); }
+.isc .sc :is(.work-card, .sample-card, .post-card, .trade, a.card):hover { transform: none; top: -3px; }
+.isc .sc .samples--4 .sample-card:hover { top: -6px; }
 
 /* Hover: the screenshot settles closer and the arrow runs on */
 .isc .sc .work-card :is(img) { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
@@ -47,16 +48,7 @@
 .numbered > li { position: relative; }
 @media (prefers-reduced-motion: reduce) { .sc-fill, .sc-link { display: none; } }
 
-/* Founder numbers roll like an odometer */
-.sc .odo { display: inline-flex; align-items: flex-start; margin: -.1em 0; }
-.sc .odo-col { display: inline-block; height: 1.3em; overflow: hidden; }
-.sc .odo-strip { display: flex; flex-direction: column; }
-.sc .odo-strip > span, .sc .odo-sym { display: block; height: 1.3em; line-height: 1.3; text-align: center; }
 
-/* The four designs lift a little further on hover */
-.isc .sc .samples--4 .sample-card:hover { transform: translateY(-6px); }
-/* the facts' label style would otherwise shrink the wheels' digits */
-.sc .founder-facts b span { font-size: inherit; color: inherit; max-width: none; }
 
 /* Pinned scenes (desktop): the section fills the screen under the navigation while its sequence plays */
 .isc .sc-pinned { height: calc(100vh - var(--navh, 72px)); min-height: 0; display: flex; flex-direction: column; justify-content: safe center;
@@ -70,13 +62,11 @@
 .isc .sc-pinned .sc-window > .cards { padding: 4px 6px 0; }
 .isc .sc-pinned .sc-window:has(> .cards) { margin: -4px -6px 0; }
 .isc .sc-window { flex: 1 1 auto; min-height: 0; overflow: hidden; margin-top: 8px; padding-top: 4px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--mt, 0px), #000 calc(100% - 28px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--mt, 0px), #000 calc(100% - 28px), transparent 100%); }
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 28px), transparent 100%); }
 .isc .sc-window > .growth { margin-top: 24px; }
 .isc .sc-pinned > .wrap { width: 100%; }
 .isc .sc-pinned .form-panel--sticky { position: relative; top: auto; }
-.isc .sc-depth { perspective: 1400px; }
-.isc .ent.ent3d { rotate: 1 0 0 var(--rx, 0deg); transform-origin: 50% 100%; }
 .isc .sc-pinned .form-layout { align-items: start; }
 /* drawings driven by the scroll keep their CSS clocks stopped; the script sets each frame */
 .sc-clocked, .sc-clocked * { animation-play-state: paused !important; }
@@ -86,3 +76,7 @@
   .isc .sc-pinned .form-panel .form { gap: 12px; margin-top: 14px; }
   .isc .sc-pinned .form-panel .field textarea { min-height: 72px; }
 }
+
+/* Buttons on the navy price card: the hover fill is white (navy on navy would vanish), with a navy label */
+.sc#pricing .plan:last-of-type .btn::before { background: #fff; }
+.sc#pricing .plan:last-of-type .btn:hover, .sc#pricing .plan:last-of-type .btn:focus-visible { color: var(--navy); border-color: #fff; }

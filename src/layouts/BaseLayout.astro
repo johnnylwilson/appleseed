@@ -127,7 +127,8 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
           img.src = URL.createObjectURL(b);
         }).catch(done);
       };
-      const replays = document.querySelectorAll<HTMLImageElement>('img.replay');
+      // (icons in the interior pages' choreographed sections are replayed by their own script, in step with their cards)
+      const replays = Array.from(document.querySelectorAll<HTMLImageElement>('img.replay')).filter((i) => !((window as unknown as { __iscIcons?: boolean }).__iscIcons && i.closest('.sc')));
       if ('IntersectionObserver' in window) {
         const pio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const img = e.target as HTMLImageElement; const d = Number(img.dataset.replayDelay || 0); if (d) setTimeout(() => play(img), d); else play(img); pio.unobserve(img); } }), { threshold: 0.35 });
         replays.forEach((i) => pio.observe(i));
