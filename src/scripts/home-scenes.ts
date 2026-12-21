@@ -2,7 +2,7 @@
 // 1 Hero: builds in on arrival, then its layers part as the services section rises over it on the wave.
 // 2 Services: the heading rises and the cards come up one after another with the scroll; each illustration plays its own story; cards tilt toward the
 //   pointer and act out their service on hover.
-// 3 Why: the scroll walks the diagram round its four benefits while a seed sprouts at its centre (not pinned).
+// 3 Why: once in view, the diagram walks round its four benefits on its own while a seed sprouts at its centre.
 // 4 Founder: the photo opens inside its frame, the heading rises line by line, the numbers count.
 // 5 Free preview: pinned on desktop; the ground runs out, then a seed, a small tree and an apple tree grow on it.
 // 6 Finale: the apple tree grows slowly once it is on screen; a moment after it is grown one apple drops.
@@ -252,7 +252,7 @@ mm.add(conditions, (ctx) => {
     // stacked on a phone they all come in from the left
     const sides = c.tall ? [-1, 1, 1, -1] : [-1, -1, -1, -1];
 
-    const build = gsap.timeline({ defaults: { ease: 'none' } });
+    const build = gsap.timeline({ defaults: { ease: 'power2.out' } });
     build
       .from(q('.cyc-bg', stage), { scale: .82, autoAlpha: 0, duration: .6 }, 0)
       .from(q('.cyc-ring', stage), { autoAlpha: 0, scale: .9, transformOrigin: '50% 50%', duration: .5 }, .1)
@@ -297,9 +297,9 @@ mm.add(conditions, (ctx) => {
     if (leafR) build.to(leafR, { scale: 1, svgOrigin: '242 161', duration: .7, ease: 'back.out(1.6)' }, 3.3);
     build.to({}, { duration: .4 }); // a short hold on the finished diagram before the page moves on
 
-    // not pinned: the walk follows the scroll as the diagram passes through the screen, spread over a longer stretch
-    // and with more easing so it moves at a gentle pace
-    ScrollTrigger.create({ trigger: stage, start: 'top 95%', end: 'center 45%', scrub: 1.2, animation: build });
+    // Played in time, not tied to the scroll: once the diagram is well into view the walk runs through on its own
+    build.pause();
+    ScrollTrigger.create({ trigger: stage, start: 'top 75%', once: true, onEnter: () => build.play() });
   }
 
   /* 4. Founder --------------------------------------------------------------------------------------------------- */

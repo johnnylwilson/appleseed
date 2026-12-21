@@ -143,7 +143,8 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
       }
 
       // Stat numbers count up once when they scroll into view (Local SEO and AI search stats)
-      const counts = document.querySelectorAll<HTMLElement>('.numbers b');
+      // (not in the interior pages' choreographed sections: a number changing width as it counts makes its row jump)
+      const counts = Array.from(document.querySelectorAll<HTMLElement>('.numbers b')).filter((b) => !((window as unknown as { __iscIcons?: boolean }).__iscIcons && b.closest('.sc')));
       if (counts.length && 'IntersectionObserver' in window && !reduce) {
         const run = (el: HTMLElement) => {
           const m = (el.dataset.final || '').match(/^(\D*)([\d.,]+)(.*)$/);
