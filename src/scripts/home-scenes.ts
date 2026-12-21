@@ -169,9 +169,13 @@ mm.add(conditions, (ctx) => {
       let loop: gsap.core.Tween | gsap.core.Timeline | null = null;
       const startLoop = () => {
         if (name === 'local-seo') {
-          loop = gsap.timeline({ repeat: -1 })
-            .fromTo(one('.sa-ripple'), { scale: .6, opacity: .7 }, { scale: 2.2, opacity: 0, duration: 1.2, ease: 'power2.out' })
-            .to(one('.sa-route'), { strokeDashoffset: -14, duration: 1.2, ease: 'none' }, 0);
+          // the pin hops: up, a soft landing with a small ripple on the map, a short rest, again
+          loop = gsap.timeline({ repeat: -1, repeatDelay: .55 })
+            .to(one('.sa-pin'), { y: -11, duration: .3, ease: 'power2.out' })
+            .to(one('.sa-shadow'), { scale: .65, opacity: .08, duration: .3, ease: 'power2.out' }, 0)
+            .to(one('.sa-pin'), { y: 0, duration: .32, ease: 'power2.in' })
+            .to(one('.sa-shadow'), { scale: 1, opacity: .16, duration: .32, ease: 'power2.in' }, '<')
+            .fromTo(one('.sa-ripple'), { scale: .6, opacity: .6 }, { scale: 1.9, opacity: 0, duration: .7, ease: 'power2.out' });
         } else if (name === 'ai-search') {
           loop = gsap.to(one('.sa-mag'), { keyframes: [{ x: -8, y: -4 }, { x: -14, y: 4 }, { x: 0, y: 0 }], duration: 2.4, ease: 'sine.inOut', repeat: -1 });
         } else {
@@ -181,12 +185,11 @@ mm.add(conditions, (ctx) => {
       const stopLoop = () => {
         loop?.kill(); loop = null;
         gsap.to(all('.sa-ripple'), { opacity: 0, duration: .2 });
-        gsap.to(all('.sa-mag, .sa-pbtn'), { x: 0, y: 0, scale: 1, duration: .4 });
+        gsap.to(all('.sa-mag, .sa-pbtn, .sa-pin'), { x: 0, y: 0, scale: 1, duration: .4 });
+        gsap.to(all('.sa-shadow'), { scale: 1, opacity: .16, duration: .4 });
       };
       if (name === 'local-seo') {
-        hover.to(one('.sa-pin'), { y: -8, ease: 'back.out(2.2)' }, 0)
-          .to(one('.sa-shadow'), { scale: .7, opacity: .1 }, 0)
-          .to(one('.sa-person'), { x: 8, y: -4 }, 0);
+        hover.to(one('.sa-person'), { x: 8, y: -4 }, 0);
       } else if (name === 'ai-search') {
         hover.to(one('.sa-card'), { y: -4 }, 0)
           .to(one('.sa-chip'), { scale: 1.04, ease: 'back.out(2)' }, .05)
