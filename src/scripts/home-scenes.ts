@@ -34,7 +34,7 @@ mm.add(conditions, (ctx) => {
   requestAnimationFrame(() => document.documentElement.classList.add('scenes-on'));
   if (hero) {
     const words = qa('.display .w > span', hero);
-    gsap.set(qa('.display .w', hero), { display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '.1em', marginBottom: '-.1em' });
+    gsap.set(qa('.display .w', hero), { display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '.24em', marginBottom: '-.24em' });
     const arrive = gsap.timeline({ defaults: { ease: 'expo.out' } });
     arrive
       .from(q('.copy > .eyebrow', hero), { y: 14, autoAlpha: 0, duration: .8 }, 0)
@@ -95,7 +95,7 @@ mm.add(conditions, (ctx) => {
     tl.from(qa('.h2 .line > span', head), { yPercent: 105, ease: 'none', stagger: .1 }, .05)
       .from(q('.sub', head), { y: 24, autoAlpha: 0, ease: 'none' }, .25);
   });
-  gsap.set(qa('.h2 .line'), { display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '.08em', marginBottom: '-.08em' });
+  gsap.set(qa('.h2 .line'), { display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '.24em', marginBottom: '-.24em' });
   gsap.set(qa('.h2 .line > span'), { display: 'inline-block' });
 
   /* 2. Services -------------------------------------------------------------------------------------------------- */
@@ -389,15 +389,16 @@ mm.add(conditions, (ctx) => {
       .to(fruit, { y: 224, x: 46, duration: .12, ease: 'power2.out' }, 1.31)
       .to(fruit, { y: 234, x: 54, duration: .12, ease: 'power2.in' }, 1.43)
       .to(spin, { rotation: 145, duration: .64, ease: 'power1.out' }, .91)
-      .fromTo(impact, { autoAlpha: .6, scale: .6, transformOrigin: '50% 50%' }, { autoAlpha: 0, scale: 1.6, duration: .7, ease: 'power2.out' }, .9);
+      // the ripple widens where the apple lands: its own radii grow, so it can never drift off the ground line
+      .fromTo(impact, { opacity: .6, attr: { rx: 14, ry: 3 } }, { opacity: 0, attr: { rx: 37, ry: 8 }, duration: .7, ease: 'power2.out' }, .9);
     // Growth plays at its own pace once the base of the tree reaches the screen, slowly enough to watch:
     // ground line, trunk, the canopy filling in, the two apples, then a beat later one apple drops.
     const grow = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-    grow.from(q('.at-ground', fin), { scaleX: 0, transformOrigin: '50% 50%', duration: .7, ease: 'power2.inOut' }, 0)
-      .from(q('.at-trunk', fin), { scaleY: 0, scaleX: .4, duration: 1.1 }, .25)
-      .from(qa('.at-c', fin), { scale: 0, duration: .8, stagger: .14, ease: 'back.out(1.5)' }, .95)
-      .from([q('.at-stay', fin), fruit], { scale: 0, transformOrigin: '50% 50%', duration: .5, stagger: .2, ease: 'back.out(2.5)' }, 2.2)
-      .add(() => { drop.play(); }, 4);
+    grow.from(q('.at-ground', fin), { scaleX: 0, transformOrigin: '50% 50%', duration: .5, ease: 'power2.inOut' }, 0)
+      .from(q('.at-trunk', fin), { scaleY: 0, scaleX: .4, duration: .75 }, .15)
+      .from(qa('.at-c', fin), { scale: 0, duration: .6, stagger: .09, ease: 'back.out(1.5)' }, .6)
+      .from([q('.at-stay', fin), fruit], { scale: 0, transformOrigin: '50% 50%', duration: .4, stagger: .15, ease: 'back.out(2.5)' }, 1.45)
+      .add(() => { drop.play(); }, 3.1);
     ScrollTrigger.create({ trigger: q('.finale-tree', fin), start: 'bottom bottom+=40', once: true, onEnter: () => grow.play() });
     // the heading's buttons arrive together, just after the heading
     ScrollTrigger.create({ trigger: q('.cta-pair', fin), start: 'top 92%', once: true, onEnter: () => {
