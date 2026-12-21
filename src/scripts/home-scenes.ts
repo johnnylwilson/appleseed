@@ -215,13 +215,18 @@ mm.add(conditions, (ctx) => {
       });
     });
     if (pinServices && scene) {
+      // each card lands fully before the next one starts (a clear gap between them), then all three hold together
+      // for about 280px of scrolling before the page moves on
       const enter = gsap.timeline({ defaults: { ease: 'power2.out' } });
       cards.forEach((card, k) => {
-        enter.to(card, { yPercent: 0, autoAlpha: 1, duration: 1 }, k * .8)
-          .call(() => { stories.get(card)?.play(); }, [], k * .8 + .55);
+        enter.to(card, { yPercent: 0, autoAlpha: 1, duration: .8 }, k * 1.3)
+          .call(() => { stories.get(card)?.play(); }, [], k * 1.3 + .45);
       });
-      enter.to({}, { duration: 1.1 }); // all three together for a beat before the page moves on
-      ScrollTrigger.create({ trigger: scene, start: () => (fitsScreen() ? 'top top+=72' : 'bottom bottom'), end: '+=520', pin: true, scrub: .6, animation: enter, anticipatePin: 1, invalidateOnRefresh: true });
+      enter.to({}, { duration: 3.6 });
+      ScrollTrigger.create({ trigger: scene, start: () => (fitsScreen() ? 'top top+=72' : 'bottom bottom'), end: '+=880', pin: true, scrub: .6, animation: enter, anticipatePin: 1, invalidateOnRefresh: true });
+      // Exit: as Why Appleseed comes up, the services content eases back and fades a little
+      gsap.to(q('.svc-body > .wrap', scene), { y: -40, scale: .97, autoAlpha: .35, ease: 'none',
+        scrollTrigger: { trigger: '#why', start: 'top bottom', end: 'top 35%', scrub: .6 } });
     }
   }
 
@@ -253,8 +258,14 @@ mm.add(conditions, (ctx) => {
     if (leafR) gsap.set(leafR, { scale: 0, svgOrigin: '242 161' });
 
     // One beat per benefit: the tile lights, the arrow draws, the words arrive
-    callouts.forEach((co, k) => {
-      const at = .9 + k * 1;
+    // On desktop the benefits play round the cycle; stacked on a phone they play top to bottom as they appear
+    const seq = c.tall ? callouts : [...callouts].sort((a, b) => {
+      const ra = a.getBoundingClientRect(); const rb = b.getBoundingClientRect();
+      return Math.abs(ra.top - rb.top) > 4 ? ra.top - rb.top : ra.left - rb.left;
+    });
+    seq.forEach((co, i) => {
+      const k = Number(co.dataset.k);
+      const at = .9 + i * 1;
       const arrowPath = q('.co-arrow path', co);
       if (arrowPath) gsap.set(arrowPath, { attr: { pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } });
       build
@@ -265,12 +276,12 @@ mm.add(conditions, (ctx) => {
         .to(q('b', co), { color: '#397D79', duration: .2 }, at + .05)
         .to(q('b', co), { color: '#222946', duration: .2 }, at + .8);
       if (arrowPath) build.to(arrowPath, { attr: { 'stroke-dashoffset': 0 }, duration: .35 }, at + .2);
-      if (k > 0) build.to(q('rect', tiles[k - 1]), { stroke: '#222946', fill: '#ffffff', duration: .25 }, at);
+      if (i > 0) build.to(q('rect', tiles[Number(seq[i - 1].dataset.k)]), { stroke: '#222946', fill: '#ffffff', duration: .25 }, at);
     });
     // The arc closes the cycle and the sprout finishes growing
     // the dark green runs round the ring steadily for the whole walk, reaching each tile as its benefit arrives
     build.to(arc, { attr: { 'stroke-dashoffset': 0 }, duration: 4.2, ease: 'none' }, .7)
-      .to(q('rect', tiles[3]), { stroke: '#222946', fill: '#ffffff', duration: .25 }, 4.4);
+      .to(q('rect', tiles[Number(seq[seq.length - 1].dataset.k)]), { stroke: '#222946', fill: '#ffffff', duration: .25 }, 4.4);
     if (stem) build.to(stem, { attr: { 'stroke-dashoffset': 0 }, duration: 2.6, ease: 'power1.inOut' }, .9);
     if (leafL) build.to(leafL, { scale: 1, svgOrigin: '239 176', duration: .7, ease: 'back.out(1.6)' }, 2.2);
     if (leafR) build.to(leafR, { scale: 1, svgOrigin: '242 161', duration: .7, ease: 'back.out(1.6)' }, 3.3);
@@ -358,7 +369,8 @@ mm.add(conditions, (ctx) => {
       roll.pause();
       ScrollTrigger.create({ trigger: facts, start: 'top 88%', once: true, onEnter: () => roll.play() });
     }
-    ScrollTrigger.create({ trigger: text, start: 'top 75%', once: true, onEnter: () => tl.play() });
+    // (triggered by the heading: on a phone the text column has no box of its own, its children are laid out around the photo)
+    ScrollTrigger.create({ trigger: q('.h2', text) || text, start: 'top 85%', once: true, onEnter: () => tl.play() });
   }
 
   /* 5. Free preview ---------------------------------------------------------------------------------------------- */

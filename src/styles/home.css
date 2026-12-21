@@ -105,12 +105,21 @@ a.svc-card:hover { transform: none; }
 .fdr-facts li > span:not(.sr-only) { font-size: 14px; color: var(--n70); line-height: 1.4; max-width: 18ch; }
 .fdr-cta { margin-top: 36px; }
 .founder-scene .btn-ghost { border-color: #A9CCC7; }
+/* One column: eyebrow and heading first, then the photo, then the story; the stats stack one under another */
 @media (max-width: 960px) {
-  .fdr { grid-template-columns: 1fr; gap: 64px; max-width: 560px; }
-  .fstack { width: min(340px, 82%); }
-    .fstack { margin-left: 44px; }
+  .fdr { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 560px; }
+  .ftext { display: contents; }
+  .fdr .eyebrow { order: 1; }
+  .fdr .h2 { order: 2; }
+  .fstack { order: 3; width: min(340px, calc(100% - 30px)); margin: 32px 0 12px; }
+  .fdr .body { order: 4; }
+  .fdr-facts { order: 5; grid-template-columns: 1fr; gap: 22px; max-width: none; }
+  .fdr-facts li { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); align-items: center; column-gap: 16px; }
+  .fdr-facts b { font-size: 44px; }
+  .fdr-facts .fact-rule { display: none; }
+  .fdr-facts li > span:not(.sr-only) { font-size: 16px; max-width: none; }
+  .fdr-cta { order: 6; }
 }
-@media (max-width: 520px) { .fdr-facts { gap: 16px; } .fdr-facts span { font-size: 13px; } }
 
 /* Scene 5: Free preview -------------------------------------------------------------------------------------------- */
 .preview-scene { padding: 0; }
@@ -135,6 +144,11 @@ a.svc-card:hover { transform: none; }
   .grow-line { display: none; }
   /* on one column each picture stands on its own short stretch of the ground */
   .step-motif::after { content: ""; position: absolute; left: -40px; right: -40px; bottom: -1.5px; height: 3px; border-radius: 3px; background: #A6A9D5; }
+  /* each picture's box is only as tall as what is drawn, so the seed and the small tree sit close to their cards */
+  .step-motif { display: flex; align-items: flex-end; overflow: visible; }
+  .step-motif .gm { flex: none; }
+  .steps--grow .step[data-k="0"] .step-motif { height: 40px; }
+  .steps--grow .step[data-k="1"] .step-motif { height: 76px; }
 }
 
 /* Scene 6: finale -------------------------------------------------------------------------------------------------- */
