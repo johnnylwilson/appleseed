@@ -85,3 +85,17 @@
    finished picture of each card (no repainting their screenshots and text every frame, and no re-sharpening when a
    move ends) */
 .isc .sc :is(.samples > *, .works > *, .cards > *, .icon-row > li, .icon-list > li, .plans > .plan, .mv > .card) { will-change: transform, opacity; }
+
+/* The hold: a pinned section sticks under the navigation inside its taller holder (native, so it never jumps) */
+.isc .sc-hold > .sc-pinned { position: sticky; top: var(--navh, 72px); }
+.isc .sc .stats-mascot { will-change: transform, opacity; }
+
+/* Leaving the hero (desktop): the hero sticks under the navigation and the next section rises over it on its wave */
+@media (min-width: 1024px) {
+  .isc .sc-takeover { position: relative; }
+  .isc .sc-takeover > .sc-hero { position: sticky; top: var(--navh, 72px); height: calc(100vh - var(--navh, 72px)); z-index: 0;
+    display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+  .isc .sc-takeover > .sc-rise-wave { position: relative; z-index: 1; display: block; margin-top: -64px; transform-origin: 50% 100%; }
+  .isc .sc-takeover > .sc-rise { position: relative; z-index: 1; margin-top: -1px; }
+  .isc .sc-tint { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #E3E4F2; opacity: 0; }
+}

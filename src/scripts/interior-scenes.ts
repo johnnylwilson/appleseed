@@ -10,8 +10,9 @@
 // - Motion icons replay only when their card arrives, and the new copy is decoded before it is swapped in, so an icon
 //   never blinks out.
 // - Scroll-driven drawings (results, orchard) keep their CSS clocks stopped and are set frame by frame.
-// Heroes build in on arrival; below them each section plays once, in time, when it comes into view. Nothing is pinned
-// and nothing is tied to the scroll position. Reduced-motion visitors get the finished page.
+// Heroes build in on arrival. On desktop two sections per page hold under the navigation (CSS sticky, so they never
+// jump) while the scroll plays their sequence; every other section plays once, in time, when it comes into view.
+// Phones get simple entrances with no holds, and reduced-motion visitors get the finished page.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -123,6 +124,9 @@ mm.add(conditions, (ctx) => {
   const rise = (tl: gsap.core.Timeline, els: Element[], at = 0, opts: { y?: number; scale?: number; stagger?: number; dur?: number } = {}) => {
     els = els.filter(Boolean);
     if (!els.length) return;
+    // (set every element's starting frame up front: a staggered tween only renders its first element straight away,
+    // which left the others showing until the group played, then snapped them back to start)
+    gsap.set(els, { y: opts.y ?? Y, scale: opts.scale ?? 1, autoAlpha: 0 });
     tl.fromTo(els, { y: opts.y ?? Y, scale: opts.scale ?? 1, autoAlpha: 0 },
       { y: 0, scale: 1, autoAlpha: 1, duration: opts.dur ?? .9, ease: EASE, stagger: opts.stagger ?? .1, clearProps: 'transform' }, at);
   };
@@ -148,12 +152,14 @@ mm.add(conditions, (ctx) => {
   const hero = q('.sc-hero');
   if (hero) {
     const words = splitWords(q('.display', hero));
+    gsap.set(words, { y: 22, autoAlpha: 0 });
+    gsap.set(qa('.hero-checks li', hero), { y: 12, autoAlpha: 0 });
     const tl = gsap.timeline({ defaults: { ease: EASE } });
     const eyebrow = q('h1 > .eyebrow', hero) || q('.copy > .eyebrow', hero);
     if (eyebrow) tl.from(eyebrow, { y: 12, autoAlpha: 0, duration: .7 }, 0);
-    tl.from(words, { y: 22, autoAlpha: 0, duration: .9, stagger: .06, clearProps: 'transform' }, .08)
+    tl.fromTo(words, { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, stagger: .06, clearProps: 'transform' }, .08)
       .from(q('.sub', hero), { y: 18, autoAlpha: 0, duration: .9, clearProps: 'transform' }, .3)
-      .from(qa('.hero-checks li', hero), { y: 12, autoAlpha: 0, duration: .7, stagger: .07, clearProps: 'transform' }, .42)
+      .fromTo(qa('.hero-checks li', hero), { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .07, clearProps: 'transform' }, .42)
       // the buttons come early and never block a click
       .from(q('.cta', hero), { y: 14, autoAlpha: 0, duration: .7, clearProps: 'transform' }, .36);
 
@@ -204,16 +210,226 @@ mm.add(conditions, (ctx) => {
       if (johnny) tl.from(johnny, { x: -60, autoAlpha: 0, duration: 1.2, clearProps: 'transform' }, .35);
     }
   }
+  // Leaving the hero (desktop, service and industry pages), as on the homepage: the hero holds still under the
+  // navigation while the next section rises over it on its wave; the copy lifts and recedes, the illustration and its
+  // notes part to the sides and fade, and the hero takes a soft tint. Holding is native CSS sticky, so it never jumps.
+  if (hero && D && !hero.classList.contains('sc-about')) {
+    const next = hero.nextElementSibling as HTMLElement | null;
+    const wave = q(':scope > .wave', hero);
+    const nav = q('.nav')?.offsetHeight || 72;
+    const room = window.innerHeight - nav;
+    const fits = hero.offsetHeight - (wave?.offsetHeight || 0) <= room;
+    if (next && next.tagName === 'SECTION' && wave && fits) {
+      html.style.setProperty('--navh', `${nav}px`);
+      const take = document.createElement('div');
+      take.className = 'sc-takeover';
+      hero.parentNode!.insertBefore(take, hero);
+      take.append(hero, wave, next);
+      wave.classList.add('sc-rise-wave');
+      next.classList.add('sc-rise');
+      const tint = document.createElement('div');
+      tint.className = 'sc-tint'; tint.setAttribute('aria-hidden', 'true');
+      hero.appendChild(tint);
+      const copy = q('.copy', hero) || q('.hero-split > div:first-child', hero);
+      const visual = q('.scene', hero) || q('.web-visual', hero) || q('.fan', hero);
+      const notes = qa('.sco', hero);
+      const exit = gsap.timeline({ scrollTrigger: { trigger: take, start: () => `top top+=${nav}`, end: () => `+=${hero.offsetHeight}`, scrub: .6, invalidateOnRefresh: true } });
+      if (copy) exit.to(copy, { y: -120, scale: .94, autoAlpha: 0, ease: 'none' }, 0);
+      if (visual) exit.to(visual, { x: q('.scene', hero) ? 0 : 140, y: 60, scale: .95, autoAlpha: 0, ease: 'none' }, 0);
+      notes.forEach((n) => { const r = n.getBoundingClientRect(); const left = r.left + r.width / 2 < window.innerWidth / 2; exit.to(n, { x: left ? -110 : 110, ease: 'none' }, 0); });
+      exit.to(tint, { opacity: .6, ease: 'none' }, 0)
+        // the wave swells as it climbs, so the rising section reads as one moving surface
+        .fromTo(wave, { scaleY: 1 }, { scaleY: 2.2, ease: 'none' }, 0);
+    }
+  }
+
   // From here GSAP holds every starting frame, so the hero's guard can lift
   requestAnimationFrame(() => html.classList.remove('isc-wait'));
 
   const sections = qa('.sc:not(.sc-hero)');
 
-  // No section is pinned: pinning made sections jump as they locked and released. Every section plays its own
-  // sequence in time once it is in view, and scrolling stays completely natural.
+  /* P. Pinned scenes (desktop) ----------------------------------------------------------------------------------- */
+  // The section holds under the navigation (CSS sticky) while the scroll plays its sequence, rests on the finished
+  // composition, then scrolls on; reverse scrolling plays it back. A section is pinned only if it fits the screen whole. The process
+  // steps are the one exception: they scroll inside a window under their heading while the form beside them, which
+  // must fit whole, stays put. Anything that does not fit keeps natural scrolling.
   const pinnedSecs = new Set<Element>();
+  const PIN = D && matches('(min-height: 640px)');
+  const navH = () => (q('.nav')?.offsetHeight || 72);
+  if (PIN) html.style.setProperty('--navh', `${navH()}px`);
+  const room = () => window.innerHeight - navH();
+  type Build = (tl: gsap.core.Timeline) => void;
+  type PinOpts = { inner?: string; keep?: string };
+  const queue: { sec: Element; make: () => void }[] = [];
+  const clocks: { reread: () => void }[] = [];
+  const pin = (sec: Element, distance: number, build: Build, opts: PinOpts = {}) => {
+    if (!PIN) return;
+    const wrap = q(':scope > .wrap', sec);
+    if (!wrap) return;
+    sec.classList.add('sc-pinned');
+    const cs = getComputedStyle(sec);
+    const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const keep = opts.keep ? q(opts.keep, sec) : null;
+    const fits = wrap.offsetHeight + pad <= room() || (!!opts.inner && !!keep && keep.offsetHeight + pad <= room());
+    if (!fits) { sec.classList.remove('sc-pinned'); return; }
+    pinnedSecs.add(sec);
+    queue.push({ sec, make: () => {
+      const tl = gsap.timeline({ defaults: { ease: 'none' } });
+      build(tl);
+      let over = () => 0;
+      const list = opts.inner ? q(opts.inner, sec) : null;
+      if (list && wrap.offsetHeight + pad > room()) {
+        const win = document.createElement('div');
+        win.className = 'sc-window';
+        list.parentNode!.insertBefore(win, list);
+        win.appendChild(list);
+        (win.parentElement as HTMLElement).classList.add('sc-window-host');
+        over = () => Math.max(0, list.offsetHeight + 40 - win.clientHeight);
+        if (over() > 0) tl.fromTo(list, { y: 0 }, { y: () => -over(), duration: Math.max(.5, tl.duration() - .5), ease: 'power1.inOut', force3D: false, immediateRender: false }, .35);
+      }
+      tl.to({}, { duration: Math.max(.25, tl.duration() * .12) }); // rest on the finished composition before letting go
+      // The hold is native CSS sticky positioning: the section sits in a taller holder and sticks under the navigation
+      // while the holder scrolls past. The browser does the holding itself, in step with the scroll, so the section
+      // can never jump as it locks or lets go (script pinning swaps it to fixed a frame late). The scroll only drives
+      // the animation inside it.
+      const holder = document.createElement('div');
+      holder.className = 'sc-hold';
+      sec.parentNode!.insertBefore(holder, sec);
+      holder.appendChild(sec);
+      const size = () => { holder.style.height = `${(sec as HTMLElement).offsetHeight + distance + over() * .6}px`; };
+      size();
+      ScrollTrigger.addEventListener('refreshInit', size);
+      ScrollTrigger.create({
+        trigger: holder, start: () => `top top+=${navH()}`, end: 'bottom bottom',
+        scrub: .6, invalidateOnRefresh: true, animation: tl,
+      });
+    } });
+  };
+  // a step comes on: its icon (dimmed while it waits, never the text) settles to full and replays
+  const activate = (tl: gsap.core.Timeline, at: number, icon: Element | null, text: Element | null) => {
+    if (icon) {
+      tl.fromTo(icon, { scale: .82, autoAlpha: .4 }, { scale: 1, autoAlpha: 1, duration: .5, ease: 'power2.out', force3D: false }, at);
+      const img = iconOf(icon);
+      if (img) tl.call(() => replayIcon(img), [], at + .1);
+    }
+    if (text) tl.fromTo(text, { x: -6 }, { x: 0, duration: .5, ease: 'power2.out' }, at);
+  };
 
-  /* 2. Stats: the numbers rise in turn (they count up on their own) and Johnny steps in from the side ------------- */
+  // Results (Local SEO, AI search): the drawing assembles, the chosen business lights up, each note follows its part
+  sections.filter((sec) => q('.stage--harvest', sec)).forEach((sec) => pin(sec, 850, (tl) => {
+    const stage = q('.stage--harvest', sec)!;
+    const svg = q<SVGSVGElement>('.sc-svg svg', stage);
+    const clock = svgClock(svg);
+    tl.fromTo(q('.art', stage), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, ease: 'power2.out', force3D: false }, 0);
+    if (clock) { clocks.push(clock); tl.to(clock.state, { p: 1, duration: 1.6, onUpdate: clock.seek }, .2); }
+    const hit = svg && q<SVGRectElement>('rect[stroke="#E67A63"]', svg);
+    if (hit) {
+      // the highlighted result gets a soft coral halo
+      const halo = hit.cloneNode() as SVGRectElement;
+      halo.setAttribute('fill', 'none'); halo.setAttribute('stroke-width', '9'); halo.setAttribute('opacity', '0');
+      hit.parentNode!.insertBefore(halo, hit);
+      tl.to(halo, { attr: { opacity: .28 }, duration: .35 }, 1.4);
+    }
+    qa('.co', stage).forEach((n, i) => {
+      mark([n]);
+      const at = .6 + i * .42;
+      tl.fromTo(n, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .4, ease: 'power2.out' }, at);
+      drawArrow(tl, n, at + .08, .4);
+    });
+  }));
+
+  // (The process steps beside the audit form are not held: the form scrolls with the page as it always did.)
+
+
+  // From seed to live site (Website design): the steps come on one by one and join up; Johnny works alongside
+  sections.filter((sec) => q('.numbered', sec)).forEach((sec) => {
+    const lis = qa(':scope > li', q('.numbered', sec)!);
+    pin(sec, 700, (tl) => {
+      const side = q('.how-side', sec);
+      mascotIn(tl, side && q('.how-mascot', side), 0, '0px 30px');
+      lis.forEach((li, k) => {
+        mark([li]);
+        const at = .15 + k * .7;
+        activate(tl, at, q('.circle', li), q(':scope > div', li));
+        if (k < lis.length - 1) {
+          const link = document.createElement('span');
+          link.className = 'sc-link'; link.setAttribute('aria-hidden', 'true');
+          li.appendChild(link);
+          tl.to(link, { scaleY: 1, duration: .55, ease: 'power1.inOut' }, at + .25);
+        }
+      });
+      const facts = side ? qa('.how-facts > li', side) : [];
+      mark(facts);
+      gsap.set(facts, { y: 12, autoAlpha: 0 });
+      tl.fromTo(facts, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .1, ease: 'power2.out' }, .15 + lis.length * .7 - .35);
+    });
+  });
+
+  // Site previews (concept sites, each trade's four designs): the cards come up one by one,
+  // overlapping, then the finished row rests before the section lets go
+  sections.filter((sec) => q('.samples', sec)).forEach((sec) => {
+    const cards = qa(':scope > *', q('.samples', sec)!);
+    pin(sec, 160 * cards.length + 260, (tl) => {
+      mark(cards);
+      cards.forEach((card, k) => {
+        tl.fromTo(card, { y: 44, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .8, ease: 'power2.out', force3D: false }, k * .35);
+      });
+    });
+  });
+
+  // What's included (industry pages): held only where all six cards fit the screen whole (no cropping, no inner
+  // scrolling); the cards come in one at a time, each icon playing as its card lands. Elsewhere it scrolls normally.
+  sections.filter((sec) => sec.id === 'needs').forEach((sec) => {
+    const cards = qa('.cards > *', sec);
+    pin(sec, 110 * cards.length + 200, (tl) => {
+      mark(cards);
+      cards.forEach((card, k) => {
+        const at = k * .35;
+        tl.fromTo(card, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .8, ease: 'power2.out' }, at);
+        const img = iconOf(card);
+        if (img) tl.call(() => replayIcon(img), [], at + .2);
+      });
+    });
+  });
+
+  // Growth that compounds (About): the orchard grows tree by tree and fruits while the section holds; the copy stays
+  sections.filter((sec) => q('.orchard', sec)).forEach((sec) => pin(sec, 900, (tl) => {
+    const clock = svgClock(q<SVGSVGElement>('.orchard svg', sec));
+    mark([q('.orchard', sec)]);
+    if (clock) { clocks.push(clock); tl.to(clock.state, { p: 1, duration: 3, onUpdate: clock.seek }, 0); }
+  }));
+
+  // How every project runs (About): the three principles come in turn, each icon replaying as its card settles,
+  // while the apple silhouette drifts in behind them
+  sections.filter((sec) => q('.values-wrap', sec)).forEach((sec) => pin(sec, 650, (tl) => {
+    const cards = qa('.values-wrap .cards > *', sec);
+    mark(cards);
+    const apple = q('.values-apple', sec);
+    if (apple) { mark([apple]); tl.fromTo(apple, { x: -40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: cards.length * .45 + .4, ease: 'power1.out' }, 0); }
+    cards.forEach((card, k) => {
+      const at = .1 + k * .4;
+      tl.fromTo(card, { y: 40, scale: .97, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: .75, ease: 'power2.out', force3D: false }, at);
+      const icon = q('.circle', card);
+      const img = icon && iconOf(icon);
+      if (img) tl.call(() => replayIcon(img), [], at + .15);
+    });
+  }));
+
+  // Large screenshots inside pinned sections are loaded and decoded ahead of time (once the page has settled), so the
+  // browser never stops to decode an image while a pinned sequence is playing
+  const warm = () => pinnedSecs.forEach((sec) => qa<HTMLImageElement>('img', sec).forEach((img) => {
+    img.loading = 'eager';
+    if (img.decode) img.decode().catch(() => {});
+  }));
+  if (document.readyState === 'complete') setTimeout(warm, 300);
+  else window.addEventListener('load', () => setTimeout(warm, 300), { once: true });
+
+  // create the pins top to bottom, so each one's spacing is counted by those below it
+  queue.sort((a, b) => (a.sec.compareDocumentPosition(b.sec) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)).forEach((p) => p.make());
+  // pinning moved those sections; put their drawings back on the current frame
+  clocks.forEach((c) => c.reread());
+
+  /* 2. Stats: the numbers rise in turn and Johnny steps in from the side --------------------------------------- */
   sections.forEach((sec) => {
     const nums = q('.numbers', sec);
     if (!nums) return;
@@ -221,8 +437,20 @@ mm.add(conditions, (ctx) => {
     const lis = qa(':scope > li', nums);
     mark(lis);
     rise(tl, lis, 0, { stagger: .12 });
-    mascotIn(tl, q('.stats-mascot', sec), .25, '-40px 0px');
-    onView(nums, tl);
+    // Johnny is a large animated image: it is fetched and decoded before he moves (a lazy image decoding mid-fade
+    // popped in), and he slides on his own compositor layer so the image is never redrawn while it moves
+    const mascot = q<HTMLImageElement>('.stats-mascot', sec);
+    if (mascot) {
+      mark([mascot]);
+      mascot.loading = 'eager';
+      gsap.set(mascot, { x: -36, autoAlpha: 0, force3D: true });
+      tl.to(mascot, { x: 0, autoAlpha: 1, duration: 1.1, ease: EASE, force3D: true }, .2);
+    }
+    tl.pause();
+    ScrollTrigger.create({ trigger: nums, start: 'top 85%', once: true, onEnter: () => {
+      const ready = mascot && mascot.decode ? mascot.decode().catch(() => {}) : Promise.resolve();
+      Promise.race([ready, new Promise((r) => setTimeout(r, 500))]).then(() => tl.play());
+    } });
   });
 
   /* 3. Results and orchard when not pinned (phones, short screens): they play through once in view -------------- */
@@ -356,6 +584,7 @@ mm.add(conditions, (ctx) => {
       const side = i ? 1 : -1;
       tl.fromTo(card, { x: side * 28, y: Y, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 1, ease: EASE, force3D: false, clearProps: 'transform' }, i * .15);
       const ticks = qa('.ticks li', card);
+      gsap.set(ticks, { '--tk': 0, autoAlpha: 0 });
       tl.fromTo(ticks, { '--tk': 0, autoAlpha: 0 }, { '--tk': 1, autoAlpha: 1, duration: .5, ease: 'back.out(1.6)', stagger: .08 }, .4 + i * .15);
     });
     const johnny = q('.mv-johnny', mv);
