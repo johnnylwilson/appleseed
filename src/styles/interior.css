@@ -60,7 +60,19 @@
 
 /* Pinned scenes (desktop): the section fills the screen under the navigation while its sequence plays */
 .isc .sc-pinned { height: calc(100vh - var(--navh, 72px)); min-height: 0; display: flex; flex-direction: column; justify-content: safe center;
-  padding-top: clamp(40px, 7vh, 88px); padding-bottom: clamp(40px, 7vh, 88px); overflow: hidden; }
+  padding-top: clamp(28px, 5.5vh, 80px); padding-bottom: clamp(28px, 5.5vh, 80px); overflow: hidden; }
+/* spacing inside a pinned section follows the screen height, so a grid that fits a tall screen still fits a laptop */
+.isc .sc-pinned .head { margin-bottom: clamp(24px, 4.5vh, 56px); }
+.isc .sc-pinned .cards { gap: clamp(14px, 2.4vh, 24px); }
+.isc .sc-pinned .cards > .card { padding: clamp(20px, 3.2vh, 34px) 30px clamp(18px, 2.8vh, 30px); }
+/* the process steps scroll inside a window under their heading while the form beside them stays whole */
+.isc .sc-pinned .sc-window-host { display: flex; flex-direction: column; max-height: calc(100vh - var(--navh, 72px) - 2 * clamp(28px, 5.5vh, 80px)); }
+.isc .sc-pinned .sc-window > .cards { padding: 4px 6px 0; }
+.isc .sc-pinned .sc-window:has(> .cards) { margin: -4px -6px 0; }
+.isc .sc-window { flex: 1 1 auto; min-height: 0; overflow: hidden; margin-top: 8px; padding-top: 4px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--mt, 0px), #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--mt, 0px), #000 calc(100% - 28px), transparent 100%); }
+.isc .sc-window > .growth { margin-top: 24px; }
 .isc .sc-pinned > .wrap { width: 100%; }
 .isc .sc-pinned .form-panel--sticky { position: relative; top: auto; }
 .isc .sc-depth { perspective: 1400px; }
@@ -68,3 +80,9 @@
 .isc .sc-pinned .form-layout { align-items: start; }
 /* drawings driven by the scroll keep their CSS clocks stopped; the script sets each frame */
 .sc-clocked, .sc-clocked * { animation-play-state: paused !important; }
+/* On laptop-height screens the pinned form tightens its spacing (not its type) so it stays whole beside the steps */
+@media (max-height: 860px) {
+  .isc .sc-pinned .form-panel { padding: 24px 28px; }
+  .isc .sc-pinned .form-panel .form { gap: 12px; margin-top: 14px; }
+  .isc .sc-pinned .form-panel .field textarea { min-height: 72px; }
+}

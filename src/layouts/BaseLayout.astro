@@ -164,7 +164,8 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
           // Homepage scenes run their own scroll-linked motion (src/scripts/home-scenes.ts)
           if (el.closest('.why-scene, .founder-scene, .preview-scene, .finale')) return;
           // Interior pages' choreographed sections (src/scripts/interior-scenes.ts)
-          if (el.closest('.sc')) return;
+          // and sections marked still (class or data-still), which simply stay put
+          if (el.closest('.sc, .still, [data-still]')) return;
           if (el.matches(groups)) Array.from(el.children).forEach((c, i) => { (c as HTMLElement).style.setProperty('--rv-d', `${Math.min(i, 5) * 90}ms`); items.push(c as HTMLElement); });
           else items.push(el);
         });
