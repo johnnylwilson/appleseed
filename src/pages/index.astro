@@ -1,20 +1,27 @@
 ---
-// Homepage: the approved v1 design (December 2026), rebuilt as components.
+// Homepage: the approved v1 design (December 2026), staged as a sequence of scenes (feature/immersive-homepage).
+// Same copy, section order, illustrations and SEO. src/scripts/home-scenes.ts (GSAP + ScrollTrigger) runs the arrival,
+// the scroll-linked transitions and the hover work; src/styles/home.css lays each scene out. Without JavaScript, or
+// with reduced motion, every scene shows complete and still.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { homeSchema, websiteSchema } from '../data/schema';
 import Icon from '../components/Icon.astro';
 import Wave from '../components/Wave.astro';
-import Callouts from '../components/Callouts.astro';
-import Founder from '../components/Founder.astro';
-import FinalCta from '../components/FinalCta.astro';
 import GbpSection from '../components/GbpSection.astro';
+import StorefrontTree from '../components/home/StorefrontTree.astro';
+import ServiceArt from '../components/home/ServiceArt.astro';
+import WhyCycle from '../components/home/WhyCycle.astro';
+import GrowthMotif from '../components/home/GrowthMotif.astro';
+import AppleTree from '../components/home/AppleTree.astro';
 import { seoFor } from '../data/seo';
+import '../styles/home.css';
 
 const seo = seoFor('home');
+const headline = 'Growth for local businesses.'.split(' ');
 const services = [
-  { href: '/local-seo', icon: 'local-seo', t: 'Local SEO', d: 'Show up higher on Google when people nearby search for what you do, so they find you before your competitors.' },
-  { href: '/ai-search', icon: 'ai-search', t: 'AI search', d: 'When someone asks an AI assistant who to hire nearby, I help your business be part of the answer.' },
-  { href: '/website-design', icon: 'web-design', t: 'Web design', d: 'A fast site that explains your work and makes calling you easy. Built to rank from day one, with hosting and SEO updates included.' },
+  { href: '/local-seo', icon: 'local-seo' as const, t: 'Local SEO', d: 'Show up higher on Google when people nearby search for what you do, so they find you before your competitors.' },
+  { href: '/ai-search', icon: 'ai-search' as const, t: 'AI search', d: 'When someone asks an AI assistant who to hire nearby, I help your business be part of the answer.' },
+  { href: '/website-design', icon: 'web-design' as const, t: 'Web design', d: 'A fast site that explains your work and makes calling you easy. Built to rank from day one, with hosting and SEO updates included.' },
 ];
 const why = [
   { t: 'Search-ready.', d: 'Pages built around what your customers actually type.' },
@@ -23,104 +30,160 @@ const why = [
   { t: 'Hands-off.', d: 'Hosting, SEO updates and fresh posts, all handled for you.' },
 ];
 const steps = [
-  { icon: 'chat', t: 'Tell me about you.', d: 'A few details on your business, your towns and the jobs you want more of.' },
-  { icon: 'layout', t: 'Hear back in a day.', d: 'I reply within 24 hours, Monday to Friday, with a preview built for you.' },
-  { icon: 'check', t: 'Decide, no pressure.', d: 'Like what you see? I plant it. Month to month, no contract.' },
+  { stage: 'seed' as const, t: 'Tell me about you.', d: 'A few details on your business, your towns and the jobs you want more of.' },
+  { stage: 'sapling' as const, t: 'Hear back in a day.', d: 'I reply within 24 hours, Monday to Friday, with a preview built for you.' },
+  { stage: 'tree' as const, t: 'Decide, no pressure.', d: 'Like what you see? I plant it. Month to month, no contract.' },
+];
+const facts = [
+  { n: '7+', l: 'years in web design and local SEO' },
+  { n: '200+', l: 'websites launched or rebuilt' },
+  { n: '100%', l: 'of new builds ranking on page one' },
 ];
 ---
 <BaseLayout title={seo.title} description={seo.description} current="home" schema={[homeSchema(), websiteSchema()]}>
-  <section class="hero hero--grid hero--edges hero--home">
+  <!-- Scenes 1 and 2: the hero holds still while the services section rises over it on its wave -->
+  <div class="takeover">
+    <section class="hero hero--grid hero--edges hero--home scene-hero">
+      <div class="hero-tint" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="copy">
+          <h1 class="eyebrow">Lake Mary Marketing Agency</h1>
+          <h2 class="display">{headline.map((w, i) => <Fragment><span class="w"><span>{w}</span></span>{i < headline.length - 1 ? ' ' : ''}</Fragment>)}</h2>
+          <p class="sub">I plant your business where nearby customers search, so more calls, bookings and quote requests come your way.</p>
+          <div class="cta">
+            <a class="btn btn-coral" href="/free-preview">Get my free preview <Icon name="arrow" /></a>
+            <p class="note">Free, no contract. I reply within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+      <div class="edges">
+        <div class="edge edge-l hero-johnny">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-planting-still.webp" />
+            <img src="/brand/mascot/johnny-planting.webp" width="354" height="380" alt="Johnny Appleseed planting a seed" fetchpriority="high" />
+          </picture>
+        </div>
+        <div class="edge edge-r deco hero-street"><StorefrontTree /></div>
+      </div>
+    </section>
+
+    <section class="svc-scene" id="services">
+      <div class="svc-wave" aria-hidden="true"><Wave grad /></div>
+      <div class="svc-body">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Services</p>
+            <h2 class="h2"><span class="line"><span>Three ways to grow.</span></span></h2>
+            <p class="sub">On Google, in AI answers and on a site that gets the phone ringing.</p>
+          </div>
+          <div class="cards svc-cards">
+            {services.map((s) => (
+              <a class="card card--link svc-card" href={s.href} data-svc={s.icon}>
+                <div class="svc-art"><ServiceArt name={s.icon} /></div>
+                <div class="svc-text">
+                  <h3>{s.t}</h3>
+                  <p class="grow">{s.d}</p>
+                  <span class="text-link">Learn more <Icon name="arrow" /></span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scene 3: the growth diagram, pinned on desktop while it walks through the four benefits -->
+  <section class="sec why-scene" id="why">
+    <div class="why-pin">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="h2"><span class="line"><span>Why Appleseed</span></span></h2>
+          <p class="sub">A local marketing agency rooted in Lake Mary that knows your area and the people searching in it.</p>
+        </div>
+        <WhyCycle items={why} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 4: the founder: the photo opens in its frame over a green backing plate -->
+  <div class="founder-wave" aria-hidden="true"><Wave tone="teal" grad rev /></div>
+  <section class="sec sec--toned sec--teal bg-grad-teal-rev bg-apple-teal founder-scene" id="about">
     <div class="wrap">
-      <div class="copy">
-        <h1 class="eyebrow">Lake Mary Marketing Agency</h1>
-        <h2 class="display">Growth for local businesses.</h2>
-        <p class="sub">I plant your business where nearby customers search, so more calls, bookings and quote requests come your way.</p>
-        <div class="cta">
-          <a class="btn btn-coral" href="/free-preview">Get my free preview <Icon name="arrow" /></a>
-          <p class="note">Free, no contract. I reply within 24 hours.</p>
+      <div class="fdr">
+        <div class="fstack">
+          <div class="fplate" aria-hidden="true"></div>
+          <div class="fphoto">
+            <img src="/images/johnny-wilson.jpg" alt="Johnny Wilson, founder of Appleseed" width="710" height="850" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="ftext">
+          <p class="eyebrow">About</p>
+          <h2 class="h2"><span class="line"><span>One person,</span></span> <span class="line"><span>start to finish.</span></span></h2>
+          <p class="body">I'm Johnny Wilson, founder of Appleseed. I build websites and help local businesses show up on Google, and I work with every client directly, from the first conversation on, so you never get handed off.</p>
+          <ul class="fdr-facts">
+            {facts.map((f) => <li><b data-count={f.n}>{f.n}</b><i class="fact-rule" aria-hidden="true"></i><span>{f.l}</span></li>)}
+          </ul>
+          <div class="fdr-cta"><a class="btn btn-ghost" href="/about">More about me <span aria-hidden="true">&rarr;</span></a></div>
         </div>
       </div>
     </div>
-    <div class="edges">
-      <div class="edge edge-l">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-planting-still.webp" />
-          <img src="/brand/mascot/johnny-planting.webp" width="354" height="380" alt="Johnny Appleseed planting a seed" fetchpriority="high" />
-        </picture>
-      </div>
-      <div class="edge edge-r grow deco"><img src="/brand/edge/storefront-tree.svg" width="380" height="320" alt="A small shopfront next to a tree" /></div>
-    </div>
-    <Wave grad />
   </section>
 
-  <!-- Services: periwinkle gradient, straight bottom edge -->
-  <section class="sec sec--tint bg-grad-p50" id="services" style="padding-top:72px">
+  <!-- Scene 5: one ground line; a seed, a small tree and a full apple tree grow on it as the visitor scrolls -->
+  <section class="sec preview-scene" id="preview">
+    <div class="preview-pin">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Free preview</p>
+          <h2 class="h2"><span class="line"><span>See it before you spend a dime.</span></span></h2>
+          <p class="sub">Tell me about your business. I'll reply within 24 hours with a first look at your new site.</p>
+        </div>
+        <div class="grow-track">
+          <span class="grow-line" aria-hidden="true"></span>
+          <ol class="steps steps--grow">
+            {steps.map((s, i) => (
+              <li class="step" data-k={i}>
+                <div class="step-motif"><GrowthMotif stage={s.stage} /></div>
+                <div class="step-card">
+                  <div class="ic ic--num">{i + 1}</div>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 6: the closing call to action, with the grown apple tree beside it; one apple falls once it is in view -->
+  <Wave />
+  <section class="sec closing closing--plain center finale" id="finale">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Services</p>
-        <h2 class="h2">Three ways to grow.</h2>
-        <p class="sub">On Google, in AI answers and on a site that gets the phone ringing.</p>
-      </div>
-      <div class="cards">
-        {services.map((s) => (
-          <a class="card card--link" href={s.href}>
-            <div class="svc"><img class="replay" src={`/brand/icons/${s.icon}-motion.svg`} width="56" height="56" alt={`${s.t} icon`} /></div>
-            <h3>{s.t}</h3>
-            <p class="grow">{s.d}</p>
-            <span class="text-link">Learn more <Icon name="arrow" /></span>
-          </a>
-        ))}
+        <p class="eyebrow">Let's grow</p>
+        <h2 class="h2"><span class="line"><span>Ready to be the one they call?</span></span></h2>
+        <p class="sub">A free preview, a reply within 24 hours and no contract to sign.</p>
+        <div class="cta-pair">
+          <a class="btn btn-coral" href="/free-preview">Get my free preview <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href="/contact">Contact me</a>
+        </div>
       </div>
     </div>
-  </section>
-
-  <section class="sec" id="why">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h2">Why Appleseed</h2>
-        <p class="sub">A local marketing agency rooted in Lake Mary that knows your area and the people searching in it.</p>
-      </div>
-      <Callouts items={why} />
+    <div class="finale-art">
+      <div class="finale-tree"><AppleTree /></div>
     </div>
   </section>
-
-  <!-- About: green gradient, darker on the left behind the photo so the text side stays light; wave on top, straight bottom -->
-  <Wave tone="teal" grad rev />
-  <section class="sec sec--toned sec--teal bg-grad-teal-rev bg-apple-teal" id="about" style="padding-top:64px">
-    <div class="wrap">
-      <Founder title="One person, start to finish." cap={false} button alt="Johnny Wilson, founder of Appleseed">
-        <p class="body">I'm Johnny Wilson, founder of Appleseed. I build websites and help local businesses show up on Google, and I work with every client directly, from the first conversation on, so you never get handed off.</p>
-        <ul class="founder-facts founder-facts--split">
-          <li><b>7+</b><span>years in web design and local SEO</span></li>
-          <li><b>200+</b><span>websites launched or rebuilt</span></li>
-          <li><b>100%</b><span>of new builds ranking on page one</span></li>
-        </ul>
-      </Founder>
-    </div>
-  </section>
-
-  <!-- Free preview: heading centered, the three step cards side by side -->
-  <section class="sec" id="preview">
-    <div class="wrap">
-      <div class="head preview-head">
-        <img class="stack-sapling sprout" src="/brand/edge/sapling.svg" width="260" height="360" alt="A young apple tree" loading="lazy" />
-        <p class="eyebrow">Free preview</p>
-        <h2 class="h2">See it before you spend a dime.</h2>
-        <p class="sub">Tell me about your business. I'll reply within 24 hours with a first look at your new site.</p>
-      </div>
-      <ol class="steps steps--preview">
-        {steps.map((s, i) => (
-          <li class="step">
-            <div class="ic ic--num">{i + 1}</div>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <FinalCta title="Ready to be the one they call?" text="A free preview, a reply within 24 hours and no contract to sign." contact meta={false} flip band={false} />
 
   <GbpSection seoKey="home" heading="Marketing agency in Lake Mary, FL" tone="teal" flat="both" grad />
 </BaseLayout>
+
+<script>
+  import '../scripts/home-scenes';
+</script>
+<!-- Safety net: if the scene script never runs, show the hero anyway -->
+<script is:inline>
+  setTimeout(function () { document.documentElement.classList.add('scenes-on'); }, 2500);
+</script>

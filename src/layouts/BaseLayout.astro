@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/dm-sans';
 import '../styles/global.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -160,6 +161,8 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
         const groups = '.numbers, .icon-row, .faq-grid, .posts, .works, .flow, .growth, .cards, .quotes';
         const items: HTMLElement[] = [];
         document.querySelectorAll<HTMLElement>('main .sec > .wrap > *').forEach((el) => {
+          // Homepage scenes run their own scroll-linked motion (src/scripts/home-scenes.ts)
+          if (el.closest('.why-scene, .founder-scene, .preview-scene, .finale')) return;
           if (el.matches(groups)) Array.from(el.children).forEach((c, i) => { (c as HTMLElement).style.setProperty('--rv-d', `${Math.min(i, 5) * 90}ms`); items.push(c as HTMLElement); });
           else items.push(el);
         });

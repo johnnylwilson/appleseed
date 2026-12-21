@@ -1,0 +1,156 @@
+/* Homepage scenes: layout --------------------------------------------------------------------------------------------
+   Each section is composed for one screen on desktop. The motion lives in src/scripts/home-scenes.ts; this file only
+   sets the compositions and the few states the script starts from. Without the script (or with reduced motion) every
+   scene reads complete. */
+
+/* Until the scene script has set the hero's starting frame, keep its copy and art out of sight (never longer than
+   the safety timer in index.astro), so the arrival never flickers */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.scenes-on) .scene-hero .copy, .js:not(.scenes-on) .scene-hero .edges { opacity: 0; }
+}
+
+/* Scenes 1 + 2: hero, then services rising over it on the wave ---------------------------------------------------- */
+.takeover { position: relative; }
+.scene-hero { z-index: 0; }
+.hero--home .display { font-size: clamp(46px, 6.4vw, 88px); }
+.hero-tint { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #E3E4F2; opacity: 0; }
+.js .hero--home .edge { opacity: 1; transform: none; transition: none; }
+/* the art stands on the crest of the services wave, which overlaps the bottom of the hero */
+@media (min-width: 1200px) { .hero--home .edges { --eb: 30px; } }
+.st { display: block; width: 100%; height: auto; overflow: visible; }
+.hero-street, .hero-johnny { will-change: transform; }
+@media (min-width: 1200px) {
+  .hero--home .edge-l { --ew: clamp(200px, 16.5vw, 250px); left: max(72px, calc((100vw - 1440px) / 2 + 72px)); }
+  .hero--home .edge-r { --ew: clamp(310px, 27vw, 410px); }
+  .hero--home .display { font-size: clamp(46px, min(6.4vw, 10.6vh), 88px); }
+}
+/* Desktop: the hero fills the first screen and holds still while the next scene slides over it */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .scene-hero { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; padding-top: 0; }
+  .scene-hero > .wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: clamp(8px, 3vh, 40px); }
+  .scene-hero .copy { padding-bottom: clamp(170px, 24vh, 270px) !important; }
+}
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .scene-hero { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); }
+}
+@media (max-width: 1199.98px) { .scene-hero .edges { padding-bottom: 40px; } }
+
+.svc-scene { position: relative; z-index: 1; margin-top: -64px; }
+.svc-wave { position: relative; z-index: 1; line-height: 0; transform-origin: 50% 100%; }
+.svc-wave .wave { height: 64px; }
+.svc-body { background: var(--grad-p50); margin-top: -1px; position: relative; }
+.svc-body > .wrap { padding-top: 40px; padding-bottom: 104px; }
+@media (min-width: 1024px) and (min-height: 600px) {
+  .svc-body { min-height: calc(100svh - var(--nav-h) - 64px); display: flex; flex-direction: column; justify-content: center; }
+  .svc-body > .wrap { padding-top: 12px; padding-bottom: 48px; }
+  #services .head { margin-bottom: 36px; }
+}
+#services .head { margin-bottom: 48px; }
+.svc-cards { max-width: 1140px; gap: 28px; perspective: 1400px; }
+.svc-card { position: relative; padding: 18px 18px 30px; isolation: isolate; transform-style: preserve-3d; will-change: transform; }
+.svc-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(57, 125, 121, .07), rgba(57, 125, 121, 0) 70%);
+  transition: opacity var(--dur-md) var(--ease-out); }
+.svc-art { height: clamp(150px, 21vh, 200px); border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: #F3F3FA; }
+.sa-art { display: block; height: clamp(122px, 17vh, 164px); width: auto; max-width: 92%; aspect-ratio: 240 / 160; overflow: visible; }
+.svc-text { padding: 18px 14px 0; display: flex; flex-direction: column; flex: 1; }
+.svc-card h3 { font-size: 28px; }
+.svc-card p.grow { flex: 1; }
+@media (hover: hover) {
+  a.svc-card:hover { box-shadow: 0 0 0 1px rgba(57, 125, 121, .45), 0 10px 22px rgba(57, 125, 121, .14) !important; }
+  .svc-card:hover::before { opacity: 1; }
+}
+/* the tilt and lift are done by the script, so the card's CSS transform transition is dropped (it would lag GSAP) */
+a.svc-card { transition: box-shadow var(--dur-ui-slow) var(--ease-out) !important; }
+a.svc-card:hover { transform: none; }
+
+/* Scene 3: Why ----------------------------------------------------------------------------------------------------- */
+.why-scene { padding: 0; }
+.why-pin { padding: 104px 0; }
+@media (min-width: 1024px) and (min-height: 640px) {
+  .why-pin { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; padding: 48px 0; }
+  .why-scene .head { margin-bottom: 36px; }
+}
+.why-stage { max-width: 940px; }
+.why-stage .art { width: min(540px, 100%); }
+.why-stage .art > .cyc { display: block; width: 100%; height: auto; }
+.cyc-bg, .cyc-core { transform-box: view-box; transform-origin: 240px 180px; }
+.cyc-tile { transform-box: fill-box; transform-origin: center; }
+.why-stage .co b { transition: color var(--dur-ui-slow) var(--ease-ui); }
+@media (min-width: 900px) { .why-stage .co.tl, .why-stage .co.tr { top: 44px; } .why-stage .co.bl, .why-stage .co.br { bottom: 34px; } }
+
+/* Scene 4: Founder ------------------------------------------------------------------------------------------------- */
+.founder-wave { position: relative; z-index: 1; line-height: 0; }
+.founder-scene { padding: 72px 0 120px; overflow: hidden; }
+@media (min-width: 1024px) and (min-height: 640px) {
+  .founder-scene { min-height: calc(100svh - var(--nav-h) - 64px); display: flex; flex-direction: column; justify-content: center; }
+}
+.fdr { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 96px; align-items: center; max-width: 1120px; margin: 0 auto; }
+.fstack { position: relative; }
+.fplate { position: absolute; inset: 32px -30px -30px 32px; border-radius: 28px; background: #A9CCC7; }
+.fdr .fphoto { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--p100); box-shadow: 0 30px 60px rgba(34, 41, 70, .14); }
+.fdr .fphoto img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; transition: scale 900ms var(--ease-out); }
+@media (hover: hover) { .fdr .fphoto:hover img { scale: 1.04; } }
+.fdr .h2 { font-size: clamp(40px, 4.6vw, 62px); line-height: 1.06; max-width: 14ch; }
+.fdr .body { color: var(--navy); font-size: 18px; margin-top: 26px; max-width: 52ch; }
+.fdr-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; padding: 0; margin: 36px 0 0; max-width: 560px; }
+.fdr-facts li { display: flex; flex-direction: column; }
+.fdr-facts b { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 3.6vw, 48px); line-height: 1; }
+.odo { display: inline-flex; align-items: flex-start; }
+.odo-col { display: inline-block; height: 1em; overflow: hidden; }
+.odo-strip { display: flex; flex-direction: column; }
+.odo-strip > span, .odo-sym { display: block; height: 1em; line-height: 1; text-align: center; }
+.odo-sym { margin-left: .04em; }
+.fact-rule { display: block; height: 2px; margin: 14px 0 10px; background: var(--teal); border-radius: 2px; transform-origin: left center; }
+.fdr-facts li > span:not(.sr-only) { font-size: 14px; color: var(--n70); line-height: 1.4; max-width: 18ch; }
+.fdr-cta { margin-top: 36px; }
+.founder-scene .btn-ghost { border-color: #A9CCC7; }
+@media (max-width: 960px) {
+  .fdr { grid-template-columns: 1fr; gap: 64px; max-width: 560px; }
+  .fstack { width: min(340px, 82%); }
+    .fstack { margin-left: 44px; }
+}
+@media (max-width: 520px) { .fdr-facts { gap: 16px; } .fdr-facts span { font-size: 13px; } }
+
+/* Scene 5: Free preview -------------------------------------------------------------------------------------------- */
+.preview-scene { padding: 0; }
+.preview-pin { padding: 104px 0 120px; }
+@media (min-width: 1024px) and (min-height: 640px) {
+  .preview-pin { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; padding: 48px 0 64px; }
+  .preview-scene .head { margin-bottom: 40px; }
+}
+.grow-track { position: relative; max-width: 1120px; margin: 0 auto; }
+.steps--grow { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 28px; }
+.steps--grow .step { background: none; box-shadow: none !important; padding: 0; display: flex; flex-direction: column; align-items: center; }
+.step-motif { height: 150px; width: 160px; position: relative; z-index: 1; }
+.gm { display: block; height: 150px; width: auto; overflow: visible; }
+.step-card { width: 100%; margin-top: 22px; background: #fff; border-radius: var(--card-r); box-shadow: 0 0 0 1px var(--card-line), var(--shadow); padding: 34px 32px 32px; text-align: left; flex: 1; }
+.step-card .ic--num { width: 56px; height: 56px; border-radius: 16px; background: var(--t100); display: grid; place-items: center; font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--teal); margin-bottom: 20px; }
+.step-card h3 { font-size: 26px; line-height: 1.15; }
+.step-card p { font-size: 16px; color: var(--n70); margin-top: 10px; }
+/* the one ground line: everything in the three steps stands on it */
+.grow-line { position: absolute; left: 0; right: 0; top: 148.5px; height: 3px; border-radius: 3px; background: #A6A9D5; pointer-events: none; transform-origin: 0 50%; }
+@media (max-width: 960px) {
+  .steps--grow { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; gap: 48px; }
+  .grow-line { display: none; }
+  /* on one column each picture stands on its own short stretch of the ground */
+  .step-motif::after { content: ""; position: absolute; left: -40px; right: -40px; bottom: -1.5px; height: 3px; border-radius: 3px; background: #A6A9D5; }
+}
+
+/* Scene 6: finale -------------------------------------------------------------------------------------------------- */
+.finale { position: relative; padding: 104px 0 0; }
+.finale .head { margin: 0 auto; max-width: 720px; position: relative; z-index: 2; }
+.finale .h2 { font-size: clamp(38px, 4.8vw, 64px); line-height: 1.05; }
+.finale .cta-pair { margin-top: 34px; }
+.finale-art { position: relative; height: 300px; margin-top: 40px; }
+.finale-tree { position: absolute; left: 50%; bottom: -14px; height: 100%; aspect-ratio: 460 / 520; transform: translateX(-50%); }
+.finale-tree .at { width: 100%; height: 100%; overflow: visible; }
+.at-trunk, .at-c, .at-fruit, .at-stay, .at-impact { transform-box: fill-box; }
+.at-trunk, .at-c { transform-origin: 50% 100%; }
+/* Desktop: the heading and buttons centred in the screen, the tree standing to the right */
+@media (min-width: 1024px) {
+  .finale { min-height: calc(86svh - var(--nav-h) - 64px); display: flex; flex-direction: column; justify-content: center; padding: 88px 0; }
+  .finale-art { position: absolute; inset: 0; height: auto; margin: 0; pointer-events: none; }
+  .finale-tree { left: auto; transform: none; right: max(8px, calc((100% - 1440px) / 2 + 24px)); height: min(50vh, 400px); bottom: -10px; }
+}
+@media (min-width: 1024px) and (max-width: 1365.98px) { .finale-tree { height: min(42vh, 320px); } }

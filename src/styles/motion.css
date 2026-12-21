@@ -1,0 +1,89 @@
+/* Interaction layer (every page) ------------------------------------------------------------------------------------
+   One set of easings and durations. UI feedback is quick, large pieces move slower and settle softly.
+   With prefers-reduced-motion the movement drops out and every state still reads (colour and outline only). */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.5, .64, 1);
+  --ease-ui: cubic-bezier(.2, .7, .3, 1);
+  --dur-ui: 180ms;
+  --dur-ui-slow: 300ms;
+  --dur-md: 600ms;
+}
+
+/* Header: a soft shadow once the page scrolls (no height change, nothing shifts) */
+.nav { transition: border-color var(--dur-ui-slow) var(--ease-ui), box-shadow var(--dur-ui-slow) var(--ease-ui); }
+.nav.scrolled { box-shadow: 0 6px 24px rgba(34, 41, 70, .05); }
+
+/* Nav links: an underline grows from the centre; the current page keeps it */
+.menu > li > a, .menu > li > button { position: relative; transition: background-color var(--dur-ui) var(--ease-ui); }
+@media (min-width: 1080px) {
+  .menu > li > a::after, .menu > li > button::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px;
+    background: var(--teal); transform: scaleX(0); transition: transform var(--dur-ui-slow) var(--ease-out); }
+  .menu > li > a:hover::after, .menu > li > button:hover::after, .dd.open > button::after, .menu > li > a[aria-current="page"]::after { transform: scaleX(1); }
+  .menu > li > button::after { right: 30px; }
+  .menu > li > a:hover, .menu > li > button:hover, .dd.open > button { background: transparent; }
+  /* Dropdowns grow out of their button and their links follow one another */
+  .sub-menu { transform-origin: 24px 0; transform: translateY(-8px) scale(.96); box-shadow: 0 20px 48px rgba(34, 41, 70, .13);
+    transition: opacity var(--dur-ui) var(--ease-ui), transform var(--dur-ui-slow) var(--ease-out), visibility 0s linear var(--dur-ui-slow); }
+  .dd:hover .sub-menu, .sub-menu:focus-within, .dd.open .sub-menu { transform: none; transition: opacity var(--dur-ui) var(--ease-ui), transform var(--dur-ui-slow) var(--ease-out), visibility 0s; }
+  .sub-menu > li { opacity: 0; transform: translateX(-6px); transition: opacity var(--dur-ui) var(--ease-ui), transform var(--dur-ui-slow) var(--ease-out); }
+  .dd:hover .sub-menu > li, .sub-menu:focus-within > li, .dd.open .sub-menu > li { opacity: 1; transform: none; }
+  .sub-menu > li:nth-child(2) { transition-delay: 25ms; } .sub-menu > li:nth-child(3) { transition-delay: 50ms; } .sub-menu > li:nth-child(4) { transition-delay: 75ms; }
+  .sub-menu > li:nth-child(5) { transition-delay: 100ms; } .sub-menu > li:nth-child(n+6) { transition-delay: 125ms; }
+  .sub-menu a { transition: background-color var(--dur-ui) var(--ease-ui), padding-left var(--dur-ui-slow) var(--ease-out); }
+  .sub-menu a:hover { padding-left: 16px; }
+  .sub-menu a .i { transition: transform var(--dur-ui-slow) var(--ease-spring); }
+  .sub-menu a:hover .i { transform: scale(1.15) rotate(-6deg); }
+}
+.menu > li > button .i { transition: transform var(--dur-ui-slow) var(--ease-out); }
+
+/* Mobile menu: slides down, links follow one another; the menu icon turns into the close icon */
+@media (max-width: 1079.98px) {
+  #mainnav { display: block; visibility: hidden; opacity: 0; transform: translateY(-12px);
+    transition: opacity var(--dur-ui) var(--ease-ui), transform var(--dur-ui-slow) var(--ease-out), visibility 0s linear var(--dur-ui-slow); }
+  .nav-open #mainnav { visibility: visible; opacity: 1; transform: none; transition: opacity var(--dur-ui-slow) var(--ease-ui), transform var(--dur-md) var(--ease-out), visibility 0s; }
+  .nav-open .menu > li { animation: menu-in var(--dur-md) var(--ease-out) both; }
+  .nav-open .menu > li:nth-child(2) { animation-delay: 30ms; } .nav-open .menu > li:nth-child(3) { animation-delay: 60ms; }
+  .nav-open .menu > li:nth-child(4) { animation-delay: 90ms; } .nav-open .menu > li:nth-child(5) { animation-delay: 120ms; }
+  .nav-open .menu > li:nth-child(6) { animation-delay: 150ms; } .nav-open .menu > li:nth-child(n+7) { animation-delay: 180ms; }
+  .burger > span { grid-area: 1 / 1; display: grid !important; place-items: center; transition: opacity var(--dur-ui) var(--ease-ui), transform var(--dur-ui-slow) var(--ease-out); }
+  .burger .i-close { opacity: 0; transform: rotate(-90deg) scale(.7); }
+  .nav-open .burger .i-open { opacity: 0; transform: rotate(90deg) scale(.7); }
+  .nav-open .burger .i-close { opacity: 1; transform: none; }
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* Buttons: a fill sweeps in from the left, the label turns white, the arrow runs out and comes back round;
+   a small lift on hover and a press on click */
+.btn { position: relative; isolation: isolate; overflow: hidden;
+  transition: transform var(--dur-ui) var(--ease-ui), box-shadow var(--dur-ui-slow) var(--ease-ui), border-color var(--dur-ui) var(--ease-ui), color var(--dur-ui-slow) var(--ease-ui), background-color var(--dur-ui) var(--ease-ui); }
+.btn::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; background: var(--navy);
+  transform: scaleX(0); transform-origin: right center; transition: transform 420ms var(--ease-out); }
+.btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); transform-origin: left center; }
+.btn-coral:hover, .btn-primary:hover, .btn-ghost:hover, .btn-secondary:hover { color: #fff; border-color: var(--navy); }
+.btn-coral:hover, .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(34, 41, 70, .22); }
+.btn-ghost:hover, .btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(34, 41, 70, .14); }
+.btn-navy::before { background: var(--teal); }
+.btn-navy:hover { background: var(--navy); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(34, 41, 70, .2); }
+.btn:active { transform: translateY(0) scale(.97); box-shadow: none; transition-duration: 90ms; }
+.btn .i:has(> path[d^="M5 12h14"]), .btn > [aria-hidden="true"] { display: inline-block; }
+.btn:hover .i:has(> path[d^="M5 12h14"]), .btn:hover > [aria-hidden="true"] { animation: arrow-run 520ms var(--ease-out); }
+@keyframes arrow-run { 0% { transform: translateX(0); opacity: 1; } 40% { transform: translateX(14px); opacity: 0; } 41% { transform: translateX(-14px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+
+/* Text links: the underline fills with teal from the left, the arrow runs out and back */
+.text-link { border-bottom-color: transparent; background: linear-gradient(var(--teal), var(--teal)) 0 100% / 0 2px no-repeat, linear-gradient(var(--t100), var(--t100)) 0 100% / 100% 2px no-repeat;
+  transition: background-size 420ms var(--ease-out); }
+.text-link:hover, a:hover > .text-link, a:hover .text-link, a:focus-visible .text-link { background-size: 100% 2px, 100% 2px; border-bottom-color: transparent; }
+.text-link .i { display: inline-block; }
+.text-link:hover .i, a:hover .text-link .i { animation: arrow-run 520ms var(--ease-out); }
+
+/* Keyboard focus: the teal ring eases out from the element */
+:focus-visible { transition: outline-offset var(--dur-ui) var(--ease-ui); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav, .sub-menu, .sub-menu > li, .sub-menu a, #mainnav, .burger > span, .btn, .btn::before, .text-link, .menu > li > a::after, .menu > li > button::after { transition: none !important; }
+  .nav-open .menu > li, .btn .i, .btn > [aria-hidden="true"], .text-link .i { animation: none !important; }
+  .btn:hover, .btn:active { transform: none; }
+}

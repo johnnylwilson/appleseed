@@ -1,0 +1,39 @@
+---
+// Why Appleseed: the growth diagram (public/brand/edge/why-cycle.svg, inlined) with a sprout in the centre and the
+// four benefits around it. On desktop the homepage script pins this composition and walks it through
+// the four benefits as the visitor scrolls: the ring slowly fills with dark green from tile to tile, each tile lights up,
+// its arrow draws and its benefit appears, while a seed in the centre sprouts. Without the script it shows complete.
+// The dotted ring of the kit drawing is drawn here as one quiet solid line, with the arc on top.
+interface Props { items: { t: string; d: string }[] }
+const { items } = Astro.props;
+const arrow = (flip: boolean) => `<svg class="co-arrow" viewBox="0 0 48 52" fill="none" aria-hidden="true"><path d="M6 6C10 26 22 38 40 42M40 42L30 34M40 42L29 47"${flip ? ' transform="scale(-1 1) translate(-48 0)"' : ''} stroke="#222946" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// Callouts in reading order round the cycle: top left, top right, bottom right, bottom left
+const [tl, tr, bl, br] = items;
+---
+<div class="stage why-stage">
+  <div class="co tl" data-k="0"><b>{tl.t}</b>{tl.d}<Fragment set:html={arrow(false)} /></div>
+  <div class="co bl" data-k="3"><b>{bl.t}</b>{bl.d}<Fragment set:html={arrow(false)} /></div>
+  <div class="art">
+    <svg class="cyc" viewBox="0 0 480 360" width="480" height="360" fill="none" role="img" aria-label="A cycle of search, local reach, a quick yes and fresh content around a growing sprout">
+      <path class="cyc-bg" d="M74 38C160 16 330 14 410 34C452 46 466 92 462 180C458 270 446 322 402 332C322 350 160 352 84 334C38 322 18 280 20 180C22 92 32 50 74 38Z" fill="#F3F3FA" />
+      <circle class="cyc-ring" cx="240" cy="180" r="118" stroke="#D7E8E6" stroke-width="4" />
+      <circle class="cyc-arc" cx="240" cy="180" r="118" pathLength="1" stroke="#2E6965" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="0" transform="rotate(-135 240 180)" />
+      <circle class="cyc-core" cx="240" cy="180" r="62" fill="#E6E7F4" />
+      <g class="cyc-sprout" stroke="#222946" stroke-linecap="round" stroke-linejoin="round">
+        <path class="cyc-stem" d="M240 206C235 192 236 178 242 160" stroke="#397D79" stroke-width="4" pathLength="1" />
+        <g class="cyc-leaf cyc-leaf--l"><path d="M0 -50C22 -30 22 30 0 50C-22 30 -22 -30 0 -50Z" transform="translate(239 176) rotate(-62) translate(0 -16) scale(.32)" fill="#397D79" stroke-width="7.8" /></g>
+        <g class="cyc-leaf cyc-leaf--r"><path d="M0 -50C22 -30 22 30 0 50C-22 30 -22 -30 0 -50Z" transform="translate(242 161) rotate(48) translate(0 -15) scale(.3)" fill="#397D79" stroke-width="8.3" /></g>
+        <g class="cyc-seed"><path d="M41 -42C44 -16 38 14 18 33C4 46 -18 48 -31 38C-44 27 -38 6 -22 -9C-6 -24 16 -37 41 -42Z" transform="translate(240 214) rotate(-35) scale(.24)" fill="#E67A63" stroke-width="10.4" /></g>
+      </g>
+      <g stroke="#222946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(126.6 66.6)"><g class="cyc-tile" data-k="0"><rect width="60" height="60" rx="14" fill="#fff" /><circle cx="26" cy="26" r="10" /><path d="M33.5 33.5L42 42" /><path d="M21 26h10" stroke="#A6A9D5" stroke-width="3" /></g></g>
+        <g transform="translate(293.4 66.6)"><g class="cyc-tile" data-k="1"><rect width="60" height="60" rx="14" fill="#fff" /><circle cx="30" cy="30" r="15" fill="#D7E8E6" stroke="#397D79" /><path d="M23 30.5l5 5 9.5-10.5" /></g></g>
+        <g transform="translate(293.4 233.4)"><g class="cyc-tile" data-k="2"><rect width="60" height="60" rx="14" fill="#fff" /><rect x="14" y="16" width="32" height="28" rx="5" fill="#E6E7F4" /><path d="M20 25h20" stroke-width="3" /><path d="M20 32h14M20 38h9" stroke="#A6A9D5" stroke-width="3" /></g></g>
+        <g transform="translate(126.6 233.4)"><g class="cyc-tile" data-k="3"><rect width="60" height="60" rx="14" fill="#fff" /><path d="M30 13c-7.2 0-13 5.6-13 12.6C17 35 30 47 30 47s13-12 13-21.4C43 18.6 37.2 13 30 13z" fill="#397D79" /><circle cx="30" cy="26" r="4.6" fill="#fff" stroke="none" /></g></g>
+      </g>
+    </svg>
+
+  </div>
+  <div class="co tr" data-k="1"><b>{tr.t}</b>{tr.d}<Fragment set:html={arrow(true)} /></div>
+  <div class="co br" data-k="2"><b>{br.t}</b>{br.d}<Fragment set:html={arrow(true)} /></div>
+</div>

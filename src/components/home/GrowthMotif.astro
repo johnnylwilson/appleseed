@@ -1,0 +1,44 @@
+---
+// Free preview steps: a seed, a small tree and a full apple tree, in the kit's style (navy outlines, coral seed and
+// apples, teal leaves). Each stands with its base on the bottom edge of its box, so all three sit on the one ground
+// line that runs under the steps. The apple tree is a small copy of the closing scene's tree.
+interface Props { stage: 'seed' | 'sapling' | 'tree' }
+const { stage } = Astro.props;
+const seed = 'M41 -42C44 -16 38 14 18 33C4 46 -18 48 -31 38C-44 27 -38 6 -22 -9C-6 -24 16 -37 41 -42Z';
+const leaf = 'M0 -50C22 -30 22 30 0 50C-22 30 -22 -30 0 -50Z';
+const apple = 'M100 62C80 44 26 40 18 96C10 150 44 206 78 208C90 209 94 202 100 202C106 202 110 209 122 208C156 206 190 150 182 96C174 40 120 44 100 62Z';
+// leaves of the small tree: x, y of the base, angle, size
+const leaves = [[81, 100, 0, .3], [80, 112, -58, .27], [81, 108, 56, .27], [80, 126, -64, .22], [81, 124, 62, .22]];
+---
+<svg class={`gm gm--${stage}`} viewBox="0 0 160 150" width="160" height="150" fill="none" aria-hidden="true">
+  <g stroke="#222946" stroke-linecap="round" stroke-linejoin="round">
+    {stage === 'seed' && (
+      <g class="gm-seed"><path d={seed} transform="translate(80 139) rotate(-28) scale(.24)" fill="#E67A63" stroke-width="10.4" /></g>
+    )}
+    {stage === 'sapling' && (
+      <Fragment>
+        <path class="gm-trunk" d="M80 150C79 134 79 118 81 102" stroke-width="3" />
+        {leaves.map(([x, y, r, k]) => (
+          <g class="gm-leaf" data-o={`${x} ${y}`}><path d={leaf} transform={`translate(${x} ${y}) rotate(${r}) translate(0 ${-50 * k}) scale(${k})`} fill="#397D79" stroke-width={(2.5 / k).toFixed(2)} /></g>
+        ))}
+      </Fragment>
+    )}
+    {stage === 'tree' && (
+      <g transform="translate(80 150) scale(.29) translate(-200 -470)">
+        <path class="gm-trunk" d="M184 470C190 410 188 350 172 300L150 270L164 266L192 300L198 250L210 250L212 302L246 262L258 270L230 306C216 350 214 410 222 470Z" fill="#222946" stroke="none" />
+        <g fill="#397D79" stroke="none">
+          <circle class="gm-c" cx="200" cy="250" r="92" />
+          <circle class="gm-c" cx="104" cy="214" r="84" />
+          <circle class="gm-c" cx="296" cy="214" r="84" />
+          <circle class="gm-c" cx="200" cy="170" r="118" />
+          <circle class="gm-c" cx="148" cy="110" r="78" />
+          <circle class="gm-c" cx="252" cy="110" r="78" />
+          <circle class="gm-c" cx="200" cy="74" r="64" />
+        </g>
+        <g class="gm-apple"><path d={apple} transform="translate(250 150) scale(.26) translate(-100 -125)" fill="#E67A63" stroke="none" /></g>
+        <g class="gm-apple"><path d={apple} transform="translate(120 220) scale(.26) translate(-100 -125)" fill="#E67A63" stroke="none" /></g>
+        <g class="gm-apple"><path d={apple} transform="translate(196 92) scale(.26) translate(-100 -125)" fill="#E67A63" stroke="none" /></g>
+      </g>
+    )}
+  </g>
+</svg>

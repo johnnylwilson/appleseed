@@ -1,0 +1,41 @@
+---
+// Closing scene: the kit's mature apple tree (public/brand/motion/appleseed-apple-tree-once-motion.svg), inlined so the
+// homepage script can grow it as it comes into view (trunk first, then the canopy fills in) and then drop one apple
+// while the other stays on the branch. Without the script it shows finished, both apples on the tree.
+---
+<svg class="at" viewBox="0 0 460 520" width="460" height="520" fill="none" role="img" aria-label="An apple tree with an apple falling from a branch">
+  <path class="at-ground" d="M42 483H418" stroke="#A6A9D5" stroke-width="3" stroke-linecap="round" />
+  <g transform="translate(30 13)">
+    <path class="at-trunk" d="M184 470C190 410 188 350 172 300L150 270L164 266L192 300L198 250L210 250L212 302L246 262L258 270L230 306C216 350 214 410 222 470Z" fill="#222946" />
+    <g class="at-canopy" fill="#397D79">
+      <circle class="at-c" cx="200" cy="250" r="92" />
+      <circle class="at-c" cx="104" cy="214" r="84" />
+      <circle class="at-c" cx="296" cy="214" r="84" />
+      <circle class="at-c" cx="200" cy="170" r="118" />
+      <circle class="at-c" cx="148" cy="110" r="78" />
+      <circle class="at-c" cx="252" cy="110" r="78" />
+      <circle class="at-c" cx="200" cy="74" r="64" />
+    </g>
+  </g>
+  <!-- the apple that stays on the tree -->
+  <g transform="translate(168 186)">
+    <g class="at-stay">
+      <g transform="translate(-20 -23) scale(.20)">
+        <path d="M100 62C80 44 26 40 18 96C10 150 44 206 78 208C90 209 94 202 100 202C106 202 110 209 122 208C156 206 190 150 182 96C174 40 120 44 100 62Z" fill="#E67A63" />
+        <path d="M100 64C100 44 104 30 113 18" stroke="#E67A63" stroke-width="9" stroke-linecap="round" fill="none" />
+        <path fill="#E67A63" transform="translate(136 30) rotate(20) scale(0.4222)" d="M41 -42C44 -16 38 14 18 33C4 46 -18 48 -31 38C-44 27 -38 6 -22 -9C-6 -24 16 -37 41 -42Z" />
+      </g>
+    </g>
+  </g>
+  <!-- the apple that falls -->
+  <g transform="translate(315 225)">
+    <g class="at-fruit"><g class="at-spin">
+      <g transform="translate(-20 -23) scale(.20)">
+        <path d="M100 62C80 44 26 40 18 96C10 150 44 206 78 208C90 209 94 202 100 202C106 202 110 209 122 208C156 206 190 150 182 96C174 40 120 44 100 62Z" fill="#E67A63" />
+        <path d="M100 64C100 44 104 30 113 18" stroke="#E67A63" stroke-width="9" stroke-linecap="round" fill="none" />
+        <path fill="#E67A63" transform="translate(136 30) rotate(20) scale(0.4222)" d="M41 -42C44 -16 38 14 18 33C4 46 -18 48 -31 38C-44 27 -38 6 -22 -9C-6 -24 16 -37 41 -42Z" />
+      </g>
+    </g></g>
+  </g>
+  <ellipse class="at-impact" cx="327" cy="483" rx="23" ry="5" stroke="#A6A9D5" stroke-width="2" opacity="0" />
+</svg>
