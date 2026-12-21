@@ -67,10 +67,6 @@ a.svc-card:hover { transform: none; }
 /* Scene 3: Why ----------------------------------------------------------------------------------------------------- */
 .why-scene { padding: 0; }
 .why-pin { padding: 104px 0; }
-@media (min-width: 1024px) and (min-height: 640px) {
-  .why-pin { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; padding: 48px 0; }
-  .why-scene .head { margin-bottom: 36px; }
-}
 .why-stage { max-width: 940px; }
 .why-stage .art { width: min(540px, 100%); }
 .why-stage .art > .cyc { display: block; width: 100%; height: auto; }

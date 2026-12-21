@@ -2,7 +2,7 @@
 // 1 Hero: builds in on arrival, then its layers part as the services section rises over it on the wave.
 // 2 Services: the heading rises and the cards come up one after another with the scroll; each illustration plays its own story; cards tilt toward the
 //   pointer and act out their service on hover.
-// 3 Why: pinned on desktop; the scroll walks the diagram round its four benefits while a seed sprouts at its centre.
+// 3 Why: the scroll walks the diagram round its four benefits while a seed sprouts at its centre (not pinned).
 // 4 Founder: the photo opens inside its frame, the heading rises line by line, the numbers count.
 // 5 Free preview: pinned on desktop; the ground runs out, then a seed, a small tree and an apple tree grow on it.
 // 6 Finale: the apple tree grows slowly once it is on screen; a moment after it is grown one apple drops.
@@ -297,11 +297,8 @@ mm.add(conditions, (ctx) => {
     if (leafR) build.to(leafR, { scale: 1, svgOrigin: '242 161', duration: .7, ease: 'back.out(1.6)' }, 3.3);
     build.to({}, { duration: .4 }); // a short hold on the finished diagram before the page moves on
 
-    if (c.tall) {
-      ScrollTrigger.create({ trigger: '.why-pin', start: 'top top+=72', end: '+=1100', pin: true, scrub: .7, animation: build, anticipatePin: 1 });
-    } else {
-      ScrollTrigger.create({ trigger: stage, start: 'top 80%', end: 'bottom 40%', scrub: .7, animation: build });
-    }
+    // not pinned: the walk follows the scroll as the diagram passes through the screen
+    ScrollTrigger.create({ trigger: stage, start: 'top 85%', end: 'center 58%', scrub: .7, animation: build });
   }
 
   /* 4. Founder --------------------------------------------------------------------------------------------------- */
