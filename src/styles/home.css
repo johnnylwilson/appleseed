@@ -51,8 +51,8 @@
 .svc-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
   background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(57, 125, 121, .07), rgba(57, 125, 121, 0) 70%);
   transition: opacity var(--dur-md) var(--ease-out); }
-.svc-art { height: clamp(150px, 21vh, 200px); border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: #F3F3FA; }
-.sa-art { display: block; height: clamp(122px, 17vh, 164px); width: auto; max-width: 92%; aspect-ratio: 240 / 160; overflow: visible; }
+.svc-art { height: clamp(124px, 21vh, 200px); border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: #F3F3FA; }
+.sa-art { display: block; height: clamp(104px, 17vh, 164px); width: auto; max-width: 92%; aspect-ratio: 240 / 160; overflow: visible; }
 .svc-text { padding: 18px 14px 0; display: flex; flex-direction: column; flex: 1; }
 .svc-card h3 { font-size: 28px; }
 .svc-card p.grow { flex: 1; }

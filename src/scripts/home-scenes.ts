@@ -107,8 +107,17 @@ mm.add(conditions, (ctx) => {
   /* 2. Services -------------------------------------------------------------------------------------------------- */
   const cards = qa('.svc-card');
   if (cards.length) {
-    // The cards start about half their height lower and faded, and rise into place one after another with the scroll
-    if (c.desktop) {
+    // Desktop: once the services section has risen to the top it holds briefly while the three cards come up one
+    // after another, each illustration playing as its card lands, and all three stay together for a beat before the
+    // page moves on. On a short screen where the whole section can't fit, it holds with the cards in full view instead
+    // (its heading tucked under the header).
+    const scene = q('#services');
+    const pinServices = c.desktop && !!scene;
+    const fitsScreen = () => !!scene && scene.offsetHeight <= window.innerHeight - 72 + 2;
+    const stories = new Map<HTMLElement, gsap.core.Timeline>();
+    if (pinServices) {
+      gsap.set(cards, { yPercent: 45, autoAlpha: .08 });
+    } else if (c.desktop) {
       gsap.timeline({ scrollTrigger: { trigger: '.svc-cards', start: 'top 92%', end: 'top 44%', scrub: .5 } })
         .fromTo(cards, { yPercent: 45, autoAlpha: .08 }, { yPercent: 0, autoAlpha: 1, ease: 'power2.out', duration: 1, stagger: .7 });
     } else {
@@ -146,7 +155,8 @@ mm.add(conditions, (ctx) => {
           .from(all('.sa-box'), { autoAlpha: 0, y: 8, duration: .5, stagger: .07 }, .45)
           .from(one('.sa-phone'), { y: 30, autoAlpha: 0, duration: .8 }, .5);
       }
-      ScrollTrigger.create({ trigger: card, start: 'top 80%', once: true, onEnter: () => story.play() });
+      stories.set(card, story);
+      if (!pinServices) ScrollTrigger.create({ trigger: card, start: 'top 80%', once: true, onEnter: () => story.play() });
 
       // Hover: one clear gesture per service, which settles back on leave
       if (!c.mouse) return;
@@ -204,6 +214,15 @@ mm.add(conditions, (ctx) => {
         card.style.setProperty('--my', `${e.clientY - r.top}px`);
       });
     });
+    if (pinServices && scene) {
+      const enter = gsap.timeline({ defaults: { ease: 'power2.out' } });
+      cards.forEach((card, k) => {
+        enter.to(card, { yPercent: 0, autoAlpha: 1, duration: 1 }, k * .8)
+          .call(() => { stories.get(card)?.play(); }, [], k * .8 + .55);
+      });
+      enter.to({}, { duration: 1.1 }); // all three together for a beat before the page moves on
+      ScrollTrigger.create({ trigger: scene, start: () => (fitsScreen() ? 'top top+=72' : 'bottom bottom'), end: '+=520', pin: true, scrub: .6, animation: enter, anticipatePin: 1, invalidateOnRefresh: true });
+    }
   }
 
   /* 3. Why ------------------------------------------------------------------------------------------------------- */
@@ -258,7 +277,7 @@ mm.add(conditions, (ctx) => {
     build.to({}, { duration: .4 }); // a short hold on the finished diagram before the page moves on
 
     if (c.tall) {
-      ScrollTrigger.create({ trigger: '.why-pin', start: 'top top+=72', end: '+=1700', pin: true, scrub: .7, animation: build, anticipatePin: 1 });
+      ScrollTrigger.create({ trigger: '.why-pin', start: 'top top+=72', end: '+=1100', pin: true, scrub: .7, animation: build, anticipatePin: 1 });
     } else {
       ScrollTrigger.create({ trigger: stage, start: 'top 80%', end: 'bottom 40%', scrub: .7, animation: build });
     }
@@ -373,7 +392,7 @@ mm.add(conditions, (ctx) => {
     });
     grow.to({}, { duration: .4 });
     if (c.tall) {
-      ScrollTrigger.create({ trigger: '.preview-pin', start: 'top top+=72', end: '+=1300', pin: true, scrub: .7, animation: grow, anticipatePin: 1 });
+      ScrollTrigger.create({ trigger: '.preview-pin', start: 'top top+=72', end: '+=850', pin: true, scrub: .7, animation: grow, anticipatePin: 1 });
     } else {
       ScrollTrigger.create({ trigger: track, start: 'top 85%', end: 'bottom 55%', scrub: .7, animation: grow });
     }
