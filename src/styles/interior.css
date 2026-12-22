@@ -140,3 +140,9 @@
   .sc .plans-johnny { right: -196px; bottom: 0; }
   .sc img.plans-johnny--glass { right: -170px; bottom: 0; }
 }
+
+/* Until the scenes script has set each element's starting frame, the choreographed sections wait unseen (see
+   InteriorScenes.astro: lifted by the script, or after 3s regardless) */
+@media (prefers-reduced-motion: no-preference) {
+  .isc-pre .sc:not(.sc-hero) > .wrap, .isc-pre .sc > .stats-mascot { visibility: hidden; }
+}

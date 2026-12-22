@@ -7,16 +7,22 @@ import '../styles/interior.css';
 <script is:inline>
   // Hold the hero's parts for a moment so they build in rather than flash; lifted by the script, or after 2.5s regardless.
   if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    document.documentElement.classList.add('isc-wait');
+    // Choreographed sections stay hidden from the first paint until the scenes script has set every element's starting
+    // frame (isc-pre), so nothing can show in its final place and then jump back to animate in: this matters when the
+    // page opens part-way down (a reload keeps the scroll position) or the script arrives late.
+    document.documentElement.classList.add('isc-wait', 'isc-pre');
     // the motion icons in these sections are played by the scenes script, each as its card arrives
     window.__iscIcons = true;
     setTimeout(function () { document.documentElement.classList.remove('isc-wait'); }, 2500);
-    // if the scenes script never starts, show every icon as it is
+    // If the scenes script hasn't started after 3s, show everything as it is, and tell the script (should it still
+    // arrive) to leave the page alone rather than hide visible content to animate it.
     setTimeout(function () {
       if (document.documentElement.classList.contains('isc')) return;
+      window.__iscLate = true;
       window.__iscIcons = false;
+      document.documentElement.classList.remove('isc-wait', 'isc-pre');
       document.querySelectorAll('.sc img.replay').forEach(function (i) { i.classList.add('played'); });
-    }, 4000);
+    }, 3000);
   }
 </script>
 <script>

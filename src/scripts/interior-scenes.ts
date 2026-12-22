@@ -19,6 +19,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 // Everything moves in 2D: text is never lifted onto a GPU layer, so it can't shift or re-sharpen as a move ends
 gsap.config({ force3D: false });
+// Every from() and fromTo() writes its starting frame the moment it is created. GSAP otherwise defers that first
+// render to the next tick ("lazy"), and ScrollTrigger's setup refresh in between threw it away, so an element waiting
+// for its entrance sat fully visible in its final place, then snapped back to its start when the entrance began.
+gsap.defaults({ lazy: false } as gsap.TweenVars);
 
 const q = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const qa = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(s));
@@ -114,7 +118,9 @@ const mm = gsap.matchMedia();
 
 mm.add(conditions, (ctx) => {
   const motion = (ctx.conditions as Record<keyof typeof conditions, boolean>).motion;
-  if (!motion) { html.classList.remove('isc-wait'); return; }
+  // (arrived after the 3s fallback already showed the page: leave it as it is)
+  const late = !!(window as unknown as { __iscLate?: boolean }).__iscLate;
+  if (!motion || late) { html.classList.remove('isc-wait', 'isc-pre'); return; }
   html.classList.add('isc');
   const D = matches('(min-width: 1024px)');
   VIEW_START = D ? 'top 85%' : 'top 97%';
@@ -715,6 +721,9 @@ mm.add(conditions, (ctx) => {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { replayIcon(e.target as HTMLImageElement); io.unobserve(e.target); } }), { threshold: .35 });
     rest.forEach((i) => io.observe(i));
   }
+
+  // Every starting frame is now set: the choreographed sections can be shown
+  requestAnimationFrame(() => html.classList.remove('isc-pre'));
 
   return () => html.classList.remove('isc');
 });
