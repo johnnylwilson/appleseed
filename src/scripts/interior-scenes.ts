@@ -30,7 +30,9 @@ const conditions = { motion: '(prefers-reduced-motion: no-preference)' };
 const matches = (m: string) => window.matchMedia(m).matches;
 
 // Play a timeline once its trigger comes into view (or straight away if the page opened below it)
-const onView = (trigger: Element | null, tl: gsap.core.Timeline, start = 'top 85%') => {
+// (phones start a section's entrance as soon as it peeks onto the screen, so fast scrolling never shows blank space)
+let VIEW_START = 'top 85%';
+const onView = (trigger: Element | null, tl: gsap.core.Timeline, start = VIEW_START) => {
   if (!trigger) return;
   tl.pause();
   ScrollTrigger.create({ trigger, start, once: true, onEnter: () => tl.play() });
@@ -115,6 +117,8 @@ mm.add(conditions, (ctx) => {
   if (!motion) { html.classList.remove('isc-wait'); return; }
   html.classList.add('isc');
   const D = matches('(min-width: 1024px)');
+  VIEW_START = D ? 'top 85%' : 'top 97%';
+  const SPEED = D ? 1 : .6; // phones: shorter entrances and tighter staggers
   const Y = D ? 30 : 20;
   const handled = new Set<Element>();
   const mark = (els: (Element | null)[]) => els.forEach((e) => e && handled.add(e));
@@ -128,7 +132,7 @@ mm.add(conditions, (ctx) => {
     // which left the others showing until the group played, then snapped them back to start)
     gsap.set(els, { y: opts.y ?? Y, scale: opts.scale ?? 1, autoAlpha: 0 });
     tl.fromTo(els, { y: opts.y ?? Y, scale: opts.scale ?? 1, autoAlpha: 0 },
-      { y: 0, scale: 1, autoAlpha: 1, duration: opts.dur ?? .9, ease: EASE, stagger: opts.stagger ?? .1, clearProps: 'transform' }, at);
+      { y: 0, scale: 1, autoAlpha: 1, duration: (opts.dur ?? .9) * SPEED, ease: EASE, stagger: (opts.stagger ?? .1) * SPEED, clearProps: 'transform' }, at * SPEED);
   };
   const riseOnView = (els: Element[], trigger?: Element | null, opts?: Parameters<typeof rise>[3], start?: string) => {
     els = els.filter(Boolean);
@@ -150,7 +154,8 @@ mm.add(conditions, (ctx) => {
     const lines = qa(sel, card);
     if (!lines.length) return;
     gsap.set(lines, { y: 8, autoAlpha: 0 });
-    tl.to(lines, { y: 0, autoAlpha: 1, duration: .5, ease: EASE, stagger: .06, clearProps: 'transform' }, i * step + .4);
+    // (the lines arrive with their card, a beat behind it, so a card is never left empty while its text trickles in)
+    tl.to(lines, { y: 0, autoAlpha: 1, duration: .4 * SPEED, ease: EASE, stagger: .025 * SPEED, clearProps: 'transform' }, (i * step + .12) * SPEED);
   });
   // icons a timeline plays; any other icon in these sections simply plays when it comes into view
   const owned = new Set<Element>();
@@ -160,16 +165,19 @@ mm.add(conditions, (ctx) => {
   const hero = q('.sc-hero');
   if (hero) {
     const words = splitWords(q('.display', hero));
-    gsap.set(words, { y: 22, autoAlpha: 0 });
-    gsap.set(qa('.hero-checks li', hero), { y: 12, autoAlpha: 0 });
-    const tl = gsap.timeline({ defaults: { ease: EASE } });
+    // (each part is animated only where the hero has it: the checklist is on the Local SEO and AI search heroes only,
+    // and tweening a missing element is what raised GSAP's "target not found" warnings)
+    const checks = qa('.hero-checks li', hero);
+    const sub = q('.sub', hero);
+    const cta = q('.cta', hero);
     const eyebrow = q('h1 > .eyebrow', hero) || q('.copy > .eyebrow', hero);
+    const tl = gsap.timeline({ defaults: { ease: EASE } });
     if (eyebrow) tl.from(eyebrow, { y: 12, autoAlpha: 0, duration: .7 }, 0);
-    tl.fromTo(words, { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, stagger: .06, clearProps: 'transform' }, .08)
-      .from(q('.sub', hero), { y: 18, autoAlpha: 0, duration: .9, clearProps: 'transform' }, .3)
-      .fromTo(qa('.hero-checks li', hero), { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .07, clearProps: 'transform' }, .42)
-      // the buttons come early and never block a click
-      .from(q('.cta', hero), { y: 14, autoAlpha: 0, duration: .7, clearProps: 'transform' }, .36);
+    if (words.length) { gsap.set(words, { y: 22, autoAlpha: 0 }); tl.to(words, { y: 0, autoAlpha: 1, duration: .9, stagger: .06, clearProps: 'transform' }, .08); }
+    if (sub) tl.from(sub, { y: 18, autoAlpha: 0, duration: .9, clearProps: 'transform' }, .3);
+    if (checks.length) { gsap.set(checks, { y: 12, autoAlpha: 0 }); tl.to(checks, { y: 0, autoAlpha: 1, duration: .7, stagger: .07, clearProps: 'transform' }, .42); }
+    // the buttons come early and never block a click
+    if (cta) tl.from(cta, { y: 14, autoAlpha: 0, duration: .7, clearProps: 'transform' }, .36);
 
     // Local SEO and AI search: the street scene rises and settles, then its notes write themselves in
     const scene = q('.scene', hero);
@@ -567,7 +575,7 @@ mm.add(conditions, (ctx) => {
     mark([...parts, ...lis]);
     const tl = gsap.timeline();
     rise(tl, parts, 0, { stagger: .08 });
-    rise(tl, lis, .4, { y: 14, stagger: .12, dur: .7 });
+    rise(tl, lis, .25, { y: 14, stagger: .08, dur: .6 });
     onView(q('.h2', text) || text, tl, 'top 85%');
   });
 
@@ -580,10 +588,10 @@ mm.add(conditions, (ctx) => {
     const tl = gsap.timeline();
     cards.forEach((card, i) => {
       const side = i ? 1 : -1;
-      tl.fromTo(card, { x: side * 28, y: Y, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 1, ease: EASE, force3D: false, clearProps: 'transform' }, i * .15);
+      tl.fromTo(card, { x: side * 28, y: Y, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: .85 * SPEED, ease: EASE, force3D: false, clearProps: 'transform' }, i * .12 * SPEED);
       const ticks = qa('.ticks li', card);
       gsap.set(ticks, { '--tk': 0, autoAlpha: 0 });
-      tl.fromTo(ticks, { '--tk': 0, autoAlpha: 0 }, { '--tk': 1, autoAlpha: 1, duration: .5, ease: 'back.out(1.6)', stagger: .08 }, .4 + i * .15);
+      tl.fromTo(ticks, { '--tk': 0, autoAlpha: 0 }, { '--tk': 1, autoAlpha: 1, duration: .4 * SPEED, ease: 'back.out(1.6)', stagger: .035 * SPEED }, (.18 + i * .1) * SPEED);
     });
     const johnny = q('.mv-johnny', mv);
     if (johnny) { mark([johnny]); tl.fromTo(johnny, { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: EASE, clearProps: 'transform' }, .8); }
@@ -622,6 +630,19 @@ mm.add(conditions, (ctx) => {
     qa('.form-layout > div:first-child, .how > div:first-child', sec).forEach((d) => groups.push(qa(':scope > :is(.eyebrow, .h2, .sub)', d)));
     groups.push(qa('.sec-cta, .plans-note, .work-all, .cta-after, .how-cta', sec));
     if (!pinnedSecs.has(sec)) groups.push(qa('.how-side', sec));
+    if (pinnedSecs.has(sec)) {
+      // A held section's heading and copy follow the scroll on the way in, finishing just before the hold begins, so
+      // however fast someone scrolls they can never lag behind the illustration that the same scroll drives
+      const els = groups.flat().filter((e) => !handled.has(e) && !e.closest('.founder'));
+      if (!els.length) return;
+      mark(els);
+      const holder = sec.parentElement!;
+      gsap.fromTo(els, { y: 24, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, ease: 'power1.out', stagger: .04,
+        scrollTrigger: { trigger: holder, start: 'top 95%', end: () => `top top+=${(q('.nav')?.offsetHeight || 72) + 140}`, scrub: .3, invalidateOnRefresh: true },
+      });
+      return;
+    }
     groups.forEach((g) => riseOnView(g.filter((e) => !handled.has(e) && !e.closest('.founder')), undefined, { stagger: .08 }));
   });
 
@@ -644,7 +665,7 @@ mm.add(conditions, (ctx) => {
       tl.to(col, { x: 0, autoAlpha: 1, duration: .9, ease: EASE, clearProps: 'transform' }, i * .15);
       const items = qa('li', col);
       gsap.set(items, { y: 8, autoAlpha: 0 });
-      tl.to(items, { y: 0, autoAlpha: 1, duration: .5, ease: EASE, stagger: .08, clearProps: 'transform' }, .45 + i * .15);
+      tl.to(items, { y: 0, autoAlpha: 1, duration: .4 * SPEED, ease: EASE, stagger: .04 * SPEED, clearProps: 'transform' }, (.2 + i * .1) * SPEED);
     });
     onView(cmp, tl);
   });
@@ -652,10 +673,10 @@ mm.add(conditions, (ctx) => {
   qa('.sc .trades').forEach((grid) => {
     const tiles = qa(':scope > li', grid);
     const tl = gsap.timeline();
-    rise(tl, tiles, 0, { y: 16, stagger: .05, dur: .7 });
+    rise(tl, tiles, 0, { y: 16, stagger: .025, dur: .6 });
     const icons = tiles.map((t) => q('.ic', t)).filter(Boolean) as Element[];
     gsap.set(icons, { scale: .7 });
-    tl.to(icons, { scale: 1, duration: .5, ease: 'back.out(1.5)', stagger: .05 }, .15);
+    tl.to(icons, { scale: 1, duration: .5, ease: 'back.out(1.5)', stagger: .025 * SPEED }, .1);
     onView(grid, tl);
   });
 

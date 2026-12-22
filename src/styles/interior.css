@@ -128,3 +128,15 @@
 .sc#pricing .plan .btn-coral { color: var(--navy); }
 .sc#pricing .plan .btn-coral:hover, .sc#pricing .plan .btn-coral:focus-visible { color: #fff; }
 .sc#pricing .plan:last-of-type .btn-coral:hover, .sc#pricing .plan:last-of-type .btn-coral:focus-visible { color: var(--navy); }
+
+/* Industry design cards: the preview link always sits on the card's bottom line, whether the title takes one line or
+   two, so the four links line up across the row */
+.sc .samples--4 .sample-card { display: flex; flex-direction: column; }
+.sc .samples--4 .sample-body { flex: 1 1 auto; }
+.sc .samples--4 .sample-body .text-link { margin-top: auto; }
+
+/* Pricing Johnny stands beside the custom card, feet on its bottom line, instead of overlapping its border */
+@media (min-width: 1260px) {
+  .sc .plans-johnny { right: -196px; bottom: 0; }
+  .sc img.plans-johnny--glass { right: -170px; bottom: 0; }
+}
