@@ -252,54 +252,51 @@ mm.add(conditions, (ctx) => {
     // stacked on a phone they all come in from the left
     const sides = c.tall ? [-1, 1, 1, -1] : [-1, -1, -1, -1];
 
-    const build = gsap.timeline({ defaults: { ease: 'power2.out' } });
-    build
-      .from(q('.cyc-bg', stage), { scale: .82, autoAlpha: 0, duration: .6 }, 0)
-      .from(q('.cyc-ring', stage), { autoAlpha: 0, scale: .9, transformOrigin: '50% 50%', duration: .5 }, .1)
-      .from(q('.cyc-core', stage), { scale: 0, duration: .5 }, .2)
-      .from(tiles, { scale: .3, autoAlpha: 0, duration: .4, stagger: .08 }, .3)
-      .fromTo(arc, { attr: { 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 1 }, duration: .01 }, 0)
-      .from(seed, { scale: 0, svgOrigin: '240 214', ease: 'back.out(2)', duration: .4 }, .35);
+    // (every starting frame is set up front, so nothing shows in its final place before the diagram plays)
+    gsap.set(q('.cyc-bg', stage), { scale: .82, autoAlpha: 0 });
+    gsap.set(q('.cyc-ring', stage), { autoAlpha: 0, scale: .9, transformOrigin: '50% 50%' });
+    gsap.set(q('.cyc-core', stage), { scale: 0 });
+    gsap.set(tiles, { scale: .6, autoAlpha: 0 });
+    gsap.set(seed, { scale: 0, svgOrigin: '240 214' });
+    gsap.set(arc, { attr: { 'stroke-dashoffset': 1 } });
     // (dash lengths are animated as SVG attributes: GSAP rounds the CSS versions to whole pixels, which would make
     // these 0-to-1 paths jump instead of draw)
     if (stem) gsap.set(stem, { attr: { 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } });
     // leaves open from where they meet the stem (svgOrigin is in the diagram's own coordinates)
     if (leafL) gsap.set(leafL, { scale: 0, svgOrigin: '239 176' });
     if (leafR) gsap.set(leafR, { scale: 0, svgOrigin: '242 161' });
-
-    // One beat per benefit: the tile lights, the arrow draws, the words arrive
-    // On desktop the benefits play round the cycle; stacked on a phone they play top to bottom as they appear
-    const seq = c.tall ? callouts : [...callouts].sort((a, b) => {
-      const ra = a.getBoundingClientRect(); const rb = b.getBoundingClientRect();
-      return Math.abs(ra.top - rb.top) > 4 ? ra.top - rb.top : ra.left - rb.left;
+    const arrows = callouts.map((co) => q('.co-arrow path', co)).filter(Boolean) as Element[];
+    gsap.set(arrows, { attr: { pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } });
+    // each benefit waits just off to its own side, behind a reveal that opens from the diagram outwards
+    callouts.forEach((co) => {
+      const side = sides[Number(co.dataset.k)];
+      gsap.set(co, { autoAlpha: 0, x: side * 32, clipPath: side < 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' });
     });
-    seq.forEach((co, i) => {
-      const k = Number(co.dataset.k);
-      const at = .9 + i * 1;
-      const arrowPath = q('.co-arrow path', co);
-      if (arrowPath) gsap.set(arrowPath, { attr: { pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } });
-      build
-        .to(tiles[k], { scale: 1.16, duration: .25 }, at)
-        .to(q('rect', tiles[k]), { stroke: '#397D79', fill: '#F7FBFA', duration: .25 }, at)
-        .to(tiles[k], { scale: 1, duration: .3 }, at + .45)
-        .fromTo(co, { autoAlpha: 0, x: sides[k] * -40, clipPath: sides[k] < 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { autoAlpha: 1, x: 0, clipPath: 'inset(0 0% 0 0%)', duration: .5 }, at + .05)
-        .to(q('b', co), { color: '#397D79', duration: .2 }, at + .05)
-        .to(q('b', co), { color: '#222946', duration: .2 }, at + .8);
-      if (arrowPath) build.to(arrowPath, { attr: { 'stroke-dashoffset': 0 }, duration: .35 }, at + .2);
-      if (i > 0) build.to(q('rect', tiles[Number(seq[i - 1].dataset.k)]), { stroke: '#222946', fill: '#ffffff', duration: .25 }, at);
-    });
-    // The arc closes the cycle and the sprout finishes growing
-    // the dark green runs round the ring steadily for the whole walk, reaching each tile as its benefit arrives
-    build.to(arc, { attr: { 'stroke-dashoffset': 0 }, duration: 4.2, ease: 'none' }, .7)
-      .to(q('rect', tiles[Number(seq[seq.length - 1].dataset.k)]), { stroke: '#222946', fill: '#ffffff', duration: .25 }, 4.4);
-    if (stem) build.to(stem, { attr: { 'stroke-dashoffset': 0 }, duration: 2.6, ease: 'power1.inOut' }, .9);
-    if (leafL) build.to(leafL, { scale: 1, svgOrigin: '239 176', duration: .7, ease: 'back.out(1.6)' }, 2.2);
-    if (leafR) build.to(leafR, { scale: 1, svgOrigin: '242 161', duration: .7, ease: 'back.out(1.6)' }, 3.3);
-    build.to({}, { duration: .4 }); // a short hold on the finished diagram before the page moves on
+    const rects = tiles.map((t) => q('rect', t)).filter(Boolean) as Element[];
+    const labels = callouts.map((co) => q('b', co)).filter(Boolean) as Element[];
 
-    // Played in time, not tied to the scroll: once the diagram is well into view the walk runs through on its own
+    // The diagram builds, then all four benefits arrive together: each fades and slides in from its own side while
+    // its tile lights green and its arrow draws, and the sprout grows in the centre as the ring closes
+    const build = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    build
+      .to(q('.cyc-bg', stage), { scale: 1, autoAlpha: 1, duration: .5 }, 0)
+      .to(q('.cyc-ring', stage), { autoAlpha: 1, scale: 1, duration: .45 }, .05)
+      .to(q('.cyc-core', stage), { scale: 1, duration: .45 }, .1)
+      .to(tiles, { scale: 1, autoAlpha: 1, duration: .45, ease: 'back.out(1.6)' }, .15)
+      .to(seed, { scale: 1, svgOrigin: '240 214', ease: 'back.out(2)', duration: .4 }, .2)
+      .to(arc, { attr: { 'stroke-dashoffset': 0 }, duration: 1.1, ease: 'power1.inOut' }, .3)
+      .to(rects, { stroke: '#397D79', fill: '#F7FBFA', duration: .3 }, .45)
+      .to(callouts, { autoAlpha: 1, x: 0, clipPath: 'inset(0 0% 0 0%)', duration: .8, ease: 'power3.out' }, .45)
+      .to(labels, { color: '#397D79', duration: .25 }, .45)
+      .to(arrows, { attr: { 'stroke-dashoffset': 0 }, duration: .5, ease: 'power2.inOut' }, .6)
+      .to(rects, { stroke: '#222946', fill: '#ffffff', duration: .4 }, 1.35)
+      .to(labels, { color: '#222946', duration: .4 }, 1.35);
+    if (stem) build.to(stem, { attr: { 'stroke-dashoffset': 0 }, duration: 1, ease: 'power1.inOut' }, .4);
+    if (leafL) build.to(leafL, { scale: 1, svgOrigin: '239 176', duration: .6, ease: 'back.out(1.6)' }, 1.0);
+    if (leafR) build.to(leafR, { scale: 1, svgOrigin: '242 161', duration: .6, ease: 'back.out(1.6)' }, 1.15);
+
+    // Played in time, not tied to the scroll, once the diagram is well into view (about 1.8 seconds in all)
     build.pause();
-    build.timeScale(2.8); // about two seconds from first tile to finished sprout
     ScrollTrigger.create({ trigger: stage, start: 'top 75%', once: true, onEnter: () => build.play() });
   }
 
