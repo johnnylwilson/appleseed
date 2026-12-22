@@ -1067,7 +1067,7 @@ servicePages['ai-search'] = {
   pricing: {
     title: 'What AI search costs',
     paras: ['AI search work is scoped to your business: how many services and towns you cover, and how much needs fixing. It often pairs with local SEO, and your quote covers only what your business needs.'],
-    card: { title: 'How pricing works', steps: ['A look at what AI tools say about you today', 'A plan for the pages and details AI tools read', 'A written quote before anything beginsarts'] },
+    card: { title: 'How pricing works', steps: ['A look at what AI tools say about you today', 'A plan for the pages and details AI tools read', 'A written quote before anything begins'] },
   },
   testimonial: 'david',
   faqTitle: 'Good to know',

@@ -81,10 +81,10 @@
 .sc#pricing .plan:last-of-type .btn::before { background: #fff; }
 .sc#pricing .plan:last-of-type .btn:hover, .sc#pricing .plan:last-of-type .btn:focus-visible { color: var(--navy); border-color: #fff; }
 
-/* Cards that move as a group keep their own compositor layer for the whole visit, so the browser only slides a
-   finished picture of each card (no repainting their screenshots and text every frame, and no re-sharpening when a
-   move ends) */
-.isc .sc :is(.samples > *, .works > *, .cards > *, .icon-row > li, .icon-list > li, .plans > .plan, .mv > .card) { will-change: transform, opacity; }
+/* Screenshot cards keep their own compositor layer for the whole visit, so the browser only slides a finished picture
+   of each card (no repainting their screenshots every frame) */
+.isc .sc :is(.samples > *, .works > *) { will-change: transform, opacity; }
+/* (text cards stay off their own layer, which would soften their type) */
 
 /* The hold: a pinned section sticks under the navigation inside its taller holder (native, so it never jumps) */
 .isc .sc-hold > .sc-pinned { position: sticky; top: var(--navh, 72px); }
@@ -122,3 +122,9 @@
 
 /* Services (Local SEO, AI search): more room under the grid before the review section */
 .sec:has(> .wrap > :is(.icon-row, .icon-list)) { padding-bottom: clamp(128px, 12vw, 168px); }
+
+/* Price cards: the button labels are navy (the coral fill stays); on hover the fill sweeps navy with a white label,
+   or white with a navy label on the navy card */
+.sc#pricing .plan .btn-coral { color: var(--navy); }
+.sc#pricing .plan .btn-coral:hover, .sc#pricing .plan .btn-coral:focus-visible { color: #fff; }
+.sc#pricing .plan:last-of-type .btn-coral:hover, .sc#pricing .plan:last-of-type .btn-coral:focus-visible { color: var(--navy); }

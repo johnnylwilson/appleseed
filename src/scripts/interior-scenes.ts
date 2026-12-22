@@ -144,6 +144,14 @@ mm.add(conditions, (ctx) => {
     mark([el]);
     tl.fromTo(el, { translate: from, autoAlpha: 0 }, { translate: '0px 0px', autoAlpha: 1, duration: 1.1, ease: EASE }, at);
   };
+  // Inside a card, its list follows once the card has landed: each line rises a few pixels and fades in, in order
+  // (card, then icon, then title, then its lines: the same order in every grid)
+  const listIn = (tl: gsap.core.Timeline, cards: Element[], sel: string, step: number) => cards.forEach((card, i) => {
+    const lines = qa(sel, card);
+    if (!lines.length) return;
+    gsap.set(lines, { y: 8, autoAlpha: 0 });
+    tl.to(lines, { y: 0, autoAlpha: 1, duration: .5, ease: EASE, stagger: .06, clearProps: 'transform' }, i * step + .4);
+  });
   // icons a timeline plays; any other icon in these sections simply plays when it comes into view
   const owned = new Set<Element>();
   const iconOf = (el: Element) => { const img = q<HTMLImageElement>('img.micon', el); if (img) owned.add(img); return img; };
@@ -472,6 +480,7 @@ mm.add(conditions, (ctx) => {
       const tl = gsap.timeline();
       rise(tl, items, 0, { stagger: .1, scale: .98 });
       items.forEach((it, i) => { const img = iconOf(it); if (img) tl.call(() => replayIcon(img), [], i * .1 + .1); });
+      listIn(tl, items, '.card-list > li', .1);
       onView(grid, tl);
     });
   });
@@ -485,6 +494,9 @@ mm.add(conditions, (ctx) => {
         mark([li]);
         const tl = gsap.timeline();
         rise(tl, [li], 0, { dur: .8 });
+        // the step's drawing (seed to tree) settles in as its step arrives
+        const node = q('.node', li);
+        if (node) { gsap.set(node, { scale: .7 }); tl.to(node, { scale: 1, duration: .6, ease: 'back.out(1.5)' }, .15); }
         const img = iconOf(li);
         if (img) tl.call(() => replayIcon(img), [], .1);
         if (i < all.length - 1) {
@@ -590,6 +602,7 @@ mm.add(conditions, (ctx) => {
       const cards = qa(':scope > .plan', plans);
       mark(cards);
       rise(tl, cards, 0, { stagger: .12 });
+      listIn(tl, cards, ':scope > ul > li', .12);
       const johnny = q('.plans-johnny', plans);
       // (the website-design Johnny is a mirrored image, so he moves with translate)
       if (johnny) mascotIn(tl, johnny, .4);
@@ -610,6 +623,40 @@ mm.add(conditions, (ctx) => {
     groups.push(qa('.sec-cta, .plans-note, .work-all, .cta-after, .how-cta', sec));
     if (!pinnedSecs.has(sec)) groups.push(qa('.how-side', sec));
     groups.forEach((g) => riseOnView(g.filter((e) => !handled.has(e) && !e.closest('.founder')), undefined, { stagger: .08 }));
+  });
+
+  /* 12. Sections that were plain blocks, each given a motion that fits what it says --------------------------- */
+  // A client review: the stars light one after another, then the quote and the name settle in
+  qa('.sc .quote').forEach((fig) => {
+    const stars = qa('.stars svg', fig);
+    const tl = gsap.timeline();
+    gsap.set(stars, { scale: .5, autoAlpha: 0, transformOrigin: '50% 50%' });
+    tl.to(stars, { scale: 1, autoAlpha: 1, duration: .45, ease: 'back.out(1.6)', stagger: .07 }, 0);
+    rise(tl, [q('blockquote', fig)!, q('cite', fig)!], .3, { y: 18, stagger: .15 });
+    onView(fig, tl);
+  });
+  // The usual way against the Appleseed way: the two columns come in from either side, then their points in turn
+  qa('.sc .compare').forEach((cmp) => {
+    const cols = qa(':scope > .compare-col', cmp);
+    const tl = gsap.timeline();
+    cols.forEach((col, i) => {
+      gsap.set(col, { x: i ? 30 : -30, autoAlpha: 0 });
+      tl.to(col, { x: 0, autoAlpha: 1, duration: .9, ease: EASE, clearProps: 'transform' }, i * .15);
+      const items = qa('li', col);
+      gsap.set(items, { y: 8, autoAlpha: 0 });
+      tl.to(items, { y: 0, autoAlpha: 1, duration: .5, ease: EASE, stagger: .08, clearProps: 'transform' }, .45 + i * .15);
+    });
+    onView(cmp, tl);
+  });
+  // The trade tiles fill in across the grid, each icon settling as its tile arrives
+  qa('.sc .trades').forEach((grid) => {
+    const tiles = qa(':scope > li', grid);
+    const tl = gsap.timeline();
+    rise(tl, tiles, 0, { y: 16, stagger: .05, dur: .7 });
+    const icons = tiles.map((t) => q('.ic', t)).filter(Boolean) as Element[];
+    gsap.set(icons, { scale: .7 });
+    tl.to(icons, { scale: 1, duration: .5, ease: 'back.out(1.5)', stagger: .05 }, .15);
+    onView(grid, tl);
   });
 
   /* 11. Closing call to action: as on the homepage, the tree grows once half of it is on screen (about a second:
