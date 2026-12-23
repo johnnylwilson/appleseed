@@ -25,7 +25,8 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 - No redundant headers: skip the small eyebrow when it says the same thing as the heading under it.
 - Keep headings short and simple (e.g. "Google ready from day one").
 - SEO / Google rankings is the lead selling point: put it first in any list of benefits.
-- Never say clients' own photos will be added. Johnny doesn't add client photos.
+- Client photos: only for custom builds, and optional ("if you send them", added at launch). Never for template
+  sites, and never framed as an ongoing edit in the monthly plan.
 - No captions under section headings unless they serve an SEO purpose.
 - Only the Local SEO page has free audit calls to action; everything else points to the free preview.
 - Blog posts: one category each (Local SEO, Web Design or AI Search); each service page shows only its own posts.
@@ -92,7 +93,7 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 - LinkedIn: https://www.linkedin.com/company/appleseed-agency/ (site.linkedin; footer and schema sameAs).
 - Analytics: Google Tag Manager GTM-MX84FPZK in BaseLayout's head; its domains are allowed in vercel.json's CSP.
 - The GBP map embed is site.gbpMapEmbed; the map card stretches to the height of the text column beside it.
-- The photo rule (no client photos) is for the templates only, not for copy on the Appleseed site itself.
+- The no-client-photos rule is for template sites; custom builds can include the client's photos if they send them.
 
 ## Process
 - Never push to the live site without Johnny's OK. Change only what he asks for.

@@ -195,7 +195,7 @@ export const industryPages: Record<string, any> = {
         { icon: 'map', m: 'i-pin', t: 'Town pages for your area', d: 'A page for each town near your office gives you a better shot at the searches homeowners make with a city name in them.' },
         { icon: 'star', m: 'i-star', t: 'Reviews and license number', d: 'Your Google reviews and state license number appear on the pages where homeowners weigh whether to call you or the next company.' },
         { icon: 'phone', m: 'i-chat', t: 'Calls in one tap', d: 'Tap-to-call buttons and a short service request form, so a homeowner sitting in a warm house can reach you quickly.' },
-        { icon: 'edit', m: 'i-edit', t: 'I write the pages', d: 'Before writing, I look into what homeowners search when their system acts up, then write every page around your services and service area.' },
+        { icon: 'edit', m: 'i-edit', t: 'Every page written for HVAC', d: 'Before writing, I look into what homeowners search when their system acts up, then write every page around your services and service area.' },
       ],
     },
     designs: {
@@ -338,6 +338,7 @@ export const industryPages: Record<string, any> = {
       ],
     },
     designer: {
+      eyebrow: 'About Johnny',
       title: 'Meet your pool site designer',
       text: 'I\'m Johnny Wilson, the owner of Appleseed in Lake Mary. From the first preview through launch and every monthly update after, I\'m the person working on your pool company\'s site, so questions come straight to me.',
       facts: [{ n: '100%', d: 'of new sites placed on page one' }, { n: '200+', d: 'sites created or refreshed' }, { n: '7+', d: 'years in this field' }],
@@ -399,6 +400,7 @@ export const industryPages: Record<string, any> = {
       ],
     },
     designer: {
+      eyebrow: 'About me',
       title: 'Your designer from day one',
       text: 'Appleseed is a one-person studio in Lake Mary, and that person is me, Johnny Wilson. I plan, write and build your pest control site, and after launch I\'m still the one making your monthly updates.',
       facts: [{ n: '100%', d: 'of my new sites made page one' }, { n: '200+', d: 'sites I have built or improved' }, { n: '7+', d: 'years of building sites' }],
@@ -500,7 +502,7 @@ export const industryPages: Record<string, any> = {
         { icon: 'map', m: 'i-pin', t: 'The towns you inspect in', d: 'Each town in your coverage area gets a page, which helps you appear for inspection searches that include a city.' },
         { icon: 'star', m: 'i-star', t: 'Credentials and reviews', d: 'There\'s a place for your inspector license number and your Google reviews, right where agents and buyers compare inspectors.' },
         { icon: 'phone', m: 'i-chat', t: 'Requests with the details you need', d: 'Visitors can enter the address, the inspection they need and any contract deadline, with a call button nearby for urgent bookings.' },
-        { icon: 'edit', m: 'i-edit', t: 'Pages I write for you', d: 'I research how people search before a purchase, a listing or an insurance renewal, then write each page to match the inspections you offer and the towns you serve.' },
+        { icon: 'edit', m: 'i-edit', t: 'Customized inspection pages', d: 'I research how people search before a purchase, a listing or an insurance renewal, then write each page to match the inspections you offer and the towns you serve.' },
       ],
     },
     designs: {
@@ -622,7 +624,7 @@ export const industryPages: Record<string, any> = {
         { icon: 'map', m: 'i-pin', t: 'Pages for your service towns', d: 'Each town your trucks cover gets its own page, helping you show up when people search for septic help by city name.' },
         { icon: 'star', m: 'i-star', t: 'Registration and reviews', d: 'Your septic contractor registration number can appear in the footer and next to your Google reviews, where homeowners size up septic companies.' },
         { icon: 'phone', m: 'i-chat', t: 'Useful details on every request', d: 'The form asks for the address, the service needed and any home sale date, and a call button sits nearby for problems that can\'t wait.' },
-        { icon: 'edit', m: 'i-edit', t: 'Septic pages I write', d: 'I look at how homeowners search when a drain backs up or a buyer wants an inspection, then write every page to fit your services and the towns you reach.' },
+        { icon: 'edit', m: 'i-edit', t: 'Tailored septic copy', d: 'I look at how homeowners search when a drain backs up or a buyer wants an inspection, then write every page to fit your services and the towns you reach.' },
       ],
     },
     designs: {
@@ -683,7 +685,7 @@ export const industryPages: Record<string, any> = {
         { icon: 'map', m: 'i-pin', t: 'Your service area, town by town', d: 'Every town you work in is given a page, so you can surface when homeowners include a city in an enclosure search.' },
         { icon: 'star', m: 'i-star', t: 'License number and reviews', d: 'Your contractor license number can show in the footer and alongside your Google reviews, where homeowners compare enclosure companies.' },
         { icon: 'phone', m: 'i-chat', t: 'Requests with the job details', d: 'Visitors can share the address, the kind of work and a note about the cage or lanai, and anyone who would rather talk can tap the call button beside it.' },
-        { icon: 'edit', m: 'i-edit', t: 'Enclosure copy I write', d: 'I research how Florida homeowners search for pool cage and lanai work, then build every page around your enclosure services and your service area.' },
+        { icon: 'edit', m: 'i-edit', t: 'Enclosure pages tailored to you', d: 'I research how Florida homeowners search for pool cage and lanai work, then build every page around your enclosure services and your service area.' },
       ],
     },
     designs: {
@@ -706,7 +708,7 @@ export const industryPages: Record<string, any> = {
     designer: {
       title: 'Who makes your enclosure site',
       text: 'I\'m Johnny Wilson. From Lake Mary, I handle the design, copy and launch of each enclosure site Appleseed builds, then make its monthly updates myself, so you never have to wonder who is working on it.',
-      facts: [{ n: '100%', d: 'of recent builds on page one' }, { n: '200+', d: 'sites live for clients' }, { n: '7+', d: 'years in web design' }],
+      facts: [{ n: '100%', d: 'of new websites on page one' }, { n: '200+', d: 'sites live for clients' }, { n: '7+', d: 'years in web design' }],
     },
     faqTitle: 'Enclosure website questions',
     faqLede: ['Prefer to ask about an enclosure company site by phone? Call', 'and leave a message if I miss you.'],
@@ -799,7 +801,7 @@ export const servicePages: Record<string, any> = {
     ],
     bio: {
       title: 'Personal care for your rankings',
-      text: 'Every plan draws on my own local search work, so yours is built on what reliably helps local businesses show up in Google Maps and search. That means pages matched to the towns you serve, a site that stays quick and easy for Google to read, and a close eye on where you rank and how many people visit. I do the work myself, from the kickoff audit until your updates go live, and I\'ll walk you through every change.',
+      text: 'Every plan draws on my own local search work, so yours is built on what reliably helps local businesses show up in Google Maps and search. That means pages matched to the towns you serve, a site that stays quick and easy for Google to read, and a close eye on where you rank and how many people visit. I do the work myself, from the kickoff audit until your updates go live.',
       facts: [{ n: '7+', d: 'years in local search' }, { n: '100%', d: 'of new sites ranking on page one' }, { n: '200+', d: 'sites tuned for search' }],
     },
     pricing: {
@@ -880,7 +882,7 @@ export const servicePages: Record<string, any> = {
     designer: {
       eyebrow: 'Your designer',
       title: 'Meet the person building your site',
-      text: 'Every Appleseed website is designed, written and built by one person, from the free preview to launch day and the monthly updates that follow. When you want something changed, you ask me directly and the change gets made, with no hand-offs along the way.',
+      text: 'Every Appleseed website is designed, written and built by one person, from the free preview to launch day and the monthly updates that follow. You deal with me directly, with no hand-offs to anyone else.',
       facts: [{ n: '200+', d: 'sites I have designed' }, { n: '7+', d: 'years of design work' }, { n: '100%', d: "of new sites made Google's first page" }],
     },
     pricing: {
@@ -888,7 +890,7 @@ export const servicePages: Record<string, any> = {
       title: ['Simple pricing,', 'month to month'],
       intro: 'One launch fee to build and publish your site, then a monthly plan that covers all the care above.',
       tiers: [
-        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'One of four proven designs, set up for your industry and your business.', items: ['Your logo, colors, fonts and copy', 'Up to 3 services', 'Up to 3 service areas', 'Up to 2 office locations', 'Local SEO built in: page titles, schema and a page for each service', 'Your own photos added anytime you send them'] },
+        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'One of four proven designs, set up for your industry and your business.', items: ['Your logo, colors, fonts and copy', 'Up to 3 services', 'Up to 3 service areas', 'Up to 2 office locations', 'Local SEO built in: page titles, schema and a page for each service', 'Your own photos added at launch, if you send them'] },
         { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design made from scratch around your brand, sized to fit your business.', items: ['A one-of-a-kind design', 'As many services, offices and service areas as you need', 'Local SEO optimization for every service and area page', 'A preview of key pages first', 'Your quote arrives with the preview'] },
       ],
       note: 'Launch fees are paid once. Monthly plans can be canceled anytime.',
@@ -899,7 +901,7 @@ export const servicePages: Record<string, any> = {
       { q: 'Do I really pay nothing until I see the preview?', a: 'Right. The preview is free. If you like it and want it live, you pay the launch fee and your monthly plan begins. If it isn\'t a fit, you don\'t owe anything.' },
       { q: 'What is the difference between a template site and a custom site?', a: 'A template site starts from one of four designs already built for your industry, then gets your logo, colors, fonts and copy. A custom site is designed from scratch around your brand, on every page. Its preview covers your most important pages, and the quote covers the rest.' },
       { q: 'I already have a website. Can you replace it?', a: 'Yes. Your domain carries over, and your old page addresses are redirected to the matching new pages, so visitors and Google land in the right place.' },
-      { q: 'Do I need to write the content or supply photos?', a: 'No. I write the copy, and you can ask for changes. If you have photos of your team or your work, send them over and I\'ll add them.' },
+      { q: 'Do I need to write the content or supply photos?', a: 'No. I write the copy, and you can ask for changes. Photos are optional: for a custom site, you can send photos of your team or your work and I\'ll add them.' },
       { q: 'Will my new website help me show up on Google?', a: 'Every site is built with search in mind: one focused page per service, fast load times and clean code. Your plan also adds two blog posts and SEO updates every month. For a deeper push in Google Maps and local results, see my <a href="/local-seo">local SEO</a> service.' },
       { q: 'What happens if I cancel?', a: 'Plans run month to month. If you leave, I transfer the website to you, and your domain is always registered to you.' },
     ],
@@ -916,7 +918,7 @@ export const areas = [
     city: 'Heathrow',
     description: 'Appleseed is a marketing agency serving Heathrow, FL, with local SEO and web design for businesses along the International Parkway corridor.',
     lede: 'Heathrow is right next door to my home base in Lake Mary, so I know how busy the International Parkway corridor gets. I help Heathrow contractors, professional offices and other local businesses show up when nearby customers search, and make it easy for those customers to get in touch.',
-    servicesTitle: 'Ways I can help Heathrow businesses get found',
+    servicesTitle: 'Getting Heathrow businesses found',
     services: {
       'local-seo': 'Heathrow and Lake Mary searches often overlap on Google Maps. I work on your profile, service pages and reviews so they point clearly to Heathrow, which helps you stand out to the customers closest to you.',
       'ai-search': 'Heathrow residents and offices are starting to ask AI assistants for local recommendations. I tidy up the information those tools pull from, so your business is easier for them to find and describe.',
@@ -964,7 +966,7 @@ export const areas = [
     city: 'Sanford',
     description: 'Appleseed is a marketing agency for Sanford, FL businesses, offering local SEO and web design to help customers across Seminole County find you.',
     lede: "From the shops and restaurants downtown to the service businesses along State Road 46, Sanford has a lot of companies competing for the same local customers. I help Sanford businesses show up when those customers search on Google and make it easy for them to get in touch.",
-    servicesTitle: 'How I help Sanford businesses grow online',
+    servicesTitle: 'Helping Sanford businesses grow online',
     services: {
       'local-seo': 'Sanford customers search for everything from downtown restaurants to home services near the lake. I tune your Google profile and pages so you show up for the searches tied to your part of town.',
       'ai-search': 'More people in Sanford now ask an AI assistant which local business to call. I work on the details those tools read, so your business has a better chance of being one of the names they mention.',
@@ -1053,7 +1055,7 @@ servicePages['ai-search'] = {
   processTitle: 'How the AI search work runs',
   processIntro: 'It starts with what AI tools say about you today. From there, the sources they read get cleaned up and filled in, and the answers get checked again over time.',
   steps: [
-    { t: 'See what AI tools say now', d: 'The questions your customers ask go into ChatGPT, Gemini and Google, and the answers get recorded:', list: ['Whether your business comes up for your services and towns', 'What the tools say about your services and service area', 'Which competitors get named instead', 'Where the answers pull their facts from'], after: 'You get an honest snapshot of where you stand.' },
+    { t: 'See what AI tools say now', d: 'The questions your customers ask go into ChatGPT, Gemini and Google, and the answers get recorded:', list: ['Whether your business comes up for your services and towns', 'What the tools say about your services and service area', 'Which competitors get named instead', 'Where the answers pull their facts from'], after: 'That gives you a snapshot of where you stand today.' },
     { t: 'Pick the questions that matter', d: 'Together we list the services, towns and customer questions worth showing up for, and you get a clear plan and estimate.' },
     { t: 'Fix the sources', d: 'Business details get corrected across your site, profile and listings, and missing structured data gets added.' },
     { t: 'Add answers to your site', d: 'New and updated pages answer real customer questions in a clear way that AI tools can quote.' },
@@ -1061,7 +1063,7 @@ servicePages['ai-search'] = {
   ],
   bio: {
     title: 'Search experience behind the answers',
-    text: 'My AI search work grows out of the local SEO I have done for small businesses. The same care goes into how AI tools describe your business: accurate details, helpful pages and regular checks on the answers. You work with me directly from the first snapshot to every follow-up, and each change gets explained along the way.',
+    text: 'My AI search work grows out of the local SEO I have done for small businesses. It covers how AI tools describe your business: accurate details, helpful pages and regular checks on the answers. You work with me directly, from the first snapshot through each monthly check.',
     facts: [{ n: '200+', d: 'sites shaped for search' }, { n: '100%', d: 'of new sites seen on page one' }, { n: '7+', d: 'years following search' }],
   },
   pricing: {

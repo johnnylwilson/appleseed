@@ -48,7 +48,7 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
         {[...p.designs.items.filter((x: { template: string }) => x.template !== hero.template), hero].map((x: { name: string; template: string; img: string; w: number; h: number }, i: number) => (
           <a class={`fan-card fan-card--${i + 1}`} href={`${p.path}/${x.template}`} aria-label={`Preview the ${x.name} design`}>
             <span class="browser-bar"><i></i><i></i><i></i></span>
-            <span class="fan-shot"><img src={x.img} width={x.w} height={x.h} alt={`The ${x.name} homepage, a sample ${trade} website`} fetchpriority={i === 3 ? 'high' : undefined} loading={i === 3 ? undefined : 'lazy'} /></span>
+            <span class="fan-shot"><img src={x.img} width={x.w} height={x.h} alt={`The ${x.name} homepage, a sample ${trade} website`} fetchpriority={i === 3 ? 'high' : undefined} /></span>
           </a>
         ))}
       </div>
@@ -135,7 +135,7 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
   <!-- The designer on the homepage's green gradient, darker behind the photo -->
   <section class="sec sec--toned sec--teal bg-grad-teal-rev bg-apple-teal sc" id="designer" style="padding-top:104px">
     <div class="wrap">
-      <Founder title={p.designer.title} eyebrow="Your designer" alt={`Johnny Wilson, who designs and builds Appleseed ${trade} websites`}>
+      <Founder title={p.designer.title} eyebrow={p.designer.eyebrow ?? 'Your designer'} alt={`Johnny Wilson, who designs and builds Appleseed ${trade} websites`}>
         <p class="body">{p.designer.text}</p>
         <ul class="founder-facts founder-facts--split">{p.designer.facts.map((f: { n: string; d: string }) => <li><b>{f.n}</b><span>{f.d}</span></li>)}</ul>
       </Founder>

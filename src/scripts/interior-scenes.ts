@@ -207,8 +207,8 @@ mm.add(conditions, (ctx) => {
       });
     }
 
-    // Industry pages: the trade's lead design arrives first, then the other three fan out from behind it into their
-    // layered positions; their own CSS (rotation, hover) takes over again once they land
+    // Industry pages: the trade's lead design arrives first, then the other three fan out from behind it right after
+    // (starting 0.15s later, moving at once) into their layered positions; their own CSS (rotation, hover) takes over again once they land
     const fan = q('.fan', hero);
     if (fan) {
       const cards = qa('.fan-card', fan);
@@ -220,7 +220,7 @@ mm.add(conditions, (ctx) => {
         const w = fan.offsetWidth;
         cards.slice(0, -1).forEach((card, i) => {
           tl.fromTo(card, { x: (27 - i * 9) / 100 * w, y: 132 - i * 44, rotation: rot[3], autoAlpha: 0 },
-            { x: 0, y: 0, rotation: rot[i], autoAlpha: 1, duration: 1.1, ease: 'power3.inOut' }, .75 + (2 - i) * .1);
+            { x: 0, y: 0, rotation: rot[i], autoAlpha: 1, duration: .95, ease: 'power3.out' }, .4 + (2 - i) * .06);
         });
       }
       tl.eventCallback('onComplete', () => { gsap.set(cards, { clearProps: 'transform' }); fan.classList.add('fan-ready'); });

@@ -28,7 +28,7 @@ Older posts eventually drop out of view, so a profile that hasn't posted in mont
 
 ## Do posts actually improve rankings?
 
-The honest answer is: not much, if at all. Local SEO practitioners have tested this, and the common finding is that adding posts didn't produce a measurable lift in map pack rankings. Google's own guidance on local rankings focuses on relevance, distance, and prominence, and doesn't call out posts as a factor.
+Not much, if at all. Local SEO practitioners have tested this, and the common finding is that adding posts didn't produce a measurable lift in map pack rankings. Google's own guidance on local rankings focuses on relevance, distance, and prominence, and doesn't call out posts as a factor.
 
 That doesn't make them useless. It just means they're not the lever to pull first if you're not showing up at all. Your categories, services, reviews, and website pages will do more for where you rank.
 

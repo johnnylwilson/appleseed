@@ -66,6 +66,10 @@
 .btn-ghost:hover, .btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(34, 41, 70, .14); }
 .btn-navy::before { background: var(--teal); }
 .btn-navy:hover { background: var(--navy); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(34, 41, 70, .2); }
+/* On navy backgrounds the navy fill would vanish: the hover fill is white and the label navy. Covers every navy
+   surface (navy sections and gradients, the blog closing box, the contact side panel, the footer). */
+:is(.sec--navy, .bg-grad-navy-rev, .article-cta, .contact-side, .site-footer) .btn:not(.btn-navy)::before { background: #fff; }
+:is(.sec--navy, .bg-grad-navy-rev, .article-cta, .contact-side, .site-footer) .btn:not(.btn-navy):is(:hover, :focus-visible) { color: var(--navy); border-color: #fff; }
 .btn:active { transform: translateY(0) scale(.97); box-shadow: none; transition-duration: 90ms; }
 .btn .i:has(> path[d^="M5 12h14"]), .btn > [aria-hidden="true"] { display: inline-block; }
 .btn:hover .i:has(> path[d^="M5 12h14"]), .btn:hover > [aria-hidden="true"] { animation: arrow-run 520ms var(--ease-out); }
