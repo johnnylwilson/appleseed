@@ -192,7 +192,8 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
       fit(); window.addEventListener('resize', fit);
 
       // Lead forms: send to the form's action URL (Formspree) without leaving the page.
-      document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
+      // Also called by the industry pages' preview dialog, whose form is added to the page only when it opens.
+      const bindLeadForm = (form: HTMLFormElement) => {
         const endpoint = form.getAttribute('action');
         const ok = form.querySelector<HTMLElement>('.form-success');
         const err = form.querySelector<HTMLElement>('.form-error');
@@ -218,7 +219,9 @@ const ogImage = Astro.site ? new URL(image ?? '/images/og-image.png', Astro.site
             if (btn) { btn.disabled = false; btn.textContent = label; }
           }
         });
-      });
+      };
+      (window as unknown as { bindLeadForm: typeof bindLeadForm }).bindLeadForm = bindLeadForm;
+      document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach(bindLeadForm);
     </script>
   </body>
 </html>

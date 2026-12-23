@@ -29,7 +29,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 
   <!-- Every post in one grid on the green gradient; a wave down into the white call to action -->
   <Sec tone="teal" grad flat="top" id="posts">
-    <div class="wrap"><div class="posts">{posts.map((p) => <PostCard post={p} />)}</div></div>
+    <div class="wrap"><div class="posts">{posts.map((p) => <PostCard post={p} excerpt />)}</div></div>
   </Sec>
 
   <FinalCta title="Have a question these posts didn't answer?" text="Reach out and ask, or request a free preview to see what a new website could do for your business." contact meta={false} afterTint white />

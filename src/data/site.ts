@@ -7,6 +7,8 @@ export const site = {
   phone: '(407) 529-8737',
   phoneHref: '+14075298737',
   hours: 'Monday to Friday, 9 AM to 5 PM',
+  // The same hours, worded a few ways; the GBP section on each page uses one of them so the line isn't identical sitewide
+  hoursVariants: ['Monday to Friday, 9 AM to 5 PM', 'Mon to Fri, 9:00 AM to 5:00 PM', 'Monday through Friday, 9AM - 5PM', 'Weekdays, 9 AM to 5 PM', 'Mon through Fri, 9 a.m. to 5 p.m.'],
   city: 'Lake Mary, FL',
   // Where the audit and contact forms send submissions (Formspree emails them to you).
   formEndpoint: 'https://formspree.io/f/mnpdjryd',
@@ -723,6 +725,55 @@ export const industryPages: Record<string, any> = {
     finalTitle: 'View your enclosure site first',
     finalText: 'Select a design or request custom work. By tomorrow a working screen enclosure website with your details is ready to open, and you only launch it if it suits you.',
   },
+};
+
+// Plan features on each industry page's pricing cards: the same plans and limits as the web design page
+// (3 services, 3 service areas, 2 offices on a template site), worded for each trade.
+export const planLists: Record<string, [string[], string[]]> = {
+  roofing: [
+    ['Your logo, colors and roofing copy', 'Three roofing services, each with a page', 'Three towns in your service area', 'One or two office locations', 'Search setup: titles, schema and roof service pages', 'AI-ready business details for tools like ChatGPT'],
+    ['A roofing design no one else has', 'Every roof type, office and town you cover', 'Local SEO on each service and town page', 'Structured data so AI tools read your roofing work', 'Key pages to preview before you commit', 'A quote sent along with the preview', 'Photos of your crews and roofs, if you send them'],
+  ],
+  landscaping: [
+    ['Your brand colors, logo and written copy', 'Pages for up to 3 landscaping services', 'Up to 3 neighborhoods or towns', 'Room for one or two offices', 'Page titles and schema set up for lawn and landscape searches', 'Business details AI tools can read clearly'],
+    ['A one-off look for your landscaping brand', 'No cap on services, towns or offices', 'SEO tuned on every service and area page', 'Schema on every page for AI search', 'A first look at the key pages', 'Pricing for the full build with your preview', 'Your project photos added at launch, if you send them'],
+  ],
+  hvac: [
+    ['HVAC copy plus your logo, colors and fonts', 'Up to 3 heating and cooling services', 'Up to 3 cities in your service area', 'A maximum of two offices', 'Built-in SEO with a page per HVAC service', 'Ready for AI answers about your HVAC work'],
+    ['A custom design for your HVAC brand', 'As many systems, towns and offices as you serve', 'Every service and area page optimized for local search', 'Structured data on each page for AI tools', 'Your key pages previewed up front', 'The quote comes with your preview', 'Install and team photos, if you send them'],
+  ],
+  plumbing: [
+    ['Plumbing copy with your logo and colors', 'Three plumbing services, one page each', 'Three service-area towns', 'Up to two plumbing offices', 'Titles, schema and service pages for Google', 'Clear details for AI search tools'],
+    ['A plumbing design made from scratch', 'Room for every service, office and town', 'Local SEO across all service and town pages', 'AI-friendly structured data throughout', 'Key pages ready to review first', 'A full-build quote with the preview', 'Photos of your work added at launch, if you send them'],
+  ],
+  pool: [
+    ['Your logo, colors and pool service copy', 'Up to 3 pool services', 'Up to 3 route towns', 'One or two locations', 'SEO basics: titles, schema and service pages', 'Business details set up for AI search'],
+    ['A design made only for your pool company', 'Every pool service, office and town you list', 'Optimized pages for each service and town', 'Schema that helps AI tools describe you', 'A preview of the main pages first', 'Your quote, delivered with the preview', 'Pool and crew photos, if you send them'],
+  ],
+  'pest-control': [
+    ['Pest control copy in your colors and fonts', 'Three treatments with full pages', 'Three towns in your territory', 'Up to two branches', 'Local SEO setup for each treatment page', 'Facts AI tools can pick up easily'],
+    ['An original pest control design', 'Any number of treatments, branches and towns', 'SEO work on every treatment and town page', 'Structured data for AI answers on each page', 'Main pages previewed before the full build', 'A quote that arrives with your preview', 'Technician and truck photos, if you send them'],
+  ],
+  electricians: [
+    ['Your logo, colors and electrical copy', 'Up to 3 electrical services', 'Up to 3 nearby cities', 'One or two shop locations', 'Search-ready titles, schema and service pages', 'Clear details for AI assistants'],
+    ['A design built for your electrical company alone', 'Pages for every service, city and office', 'Local SEO on each service and city page', 'AI-readable schema on all pages', 'Key pages to click through first', 'The full quote, sent with your preview', 'Project photos added at launch, if you send them'],
+  ],
+  'home-inspectors': [
+    ['Inspection copy with your logo and fonts', 'Three report types with pages', 'Three towns you inspect in', 'Up to two offices', 'Page titles, schema and report pages for Google', 'Business details ready for AI search'],
+    ['A one-of-a-kind inspection design', 'Every report type, add-on, office and town', 'SEO for each inspection and town page', 'Schema across the site for AI tools', 'A preview of the key pages first', 'A quote for the full site with the preview', 'Inspection photos, if you send them'],
+  ],
+  'land-surveyors': [
+    ['Your logo, colors and surveying copy', 'Up to 3 survey types, each with a page', 'Up to 3 counties or towns', 'One or two survey offices', 'SEO built in for each survey page', 'Firm details AI tools can trust'],
+    ['A layout drawn for your firm alone', 'Every survey type, office and county', 'Local SEO on all survey and area pages', 'Structured data for AI search on every page', 'Preview the key pages before the rest', 'Your quote comes along with the preview', 'Field and crew photos, if you send them'],
+  ],
+  septic: [
+    ['Septic copy plus your logo and colors', 'Up to 3 septic services', 'Up to 3 service towns', 'Two offices at most', 'Built-in SEO for each septic service page', 'Details set up for AI search answers'],
+    ['A septic design made from scratch', 'All your services, offices and towns', 'Optimized local pages for every service and area', 'Schema on each page so AI tools read it', 'Main pages to preview first', 'Full pricing sent with the preview', 'Truck and job photos, if you send them'],
+  ],
+  'screen-enclosures': [
+    ['Your brand, logo and enclosure copy', 'Three enclosure services with pages', 'Three towns you work in', 'Up to two locations', 'Titles, schema and a page per enclosure service', 'AI-ready details about your company'],
+    ['A design for your enclosure company only', 'Every service, office and town on its own page', 'Local SEO on each enclosure and town page', 'Structured data for AI tools, page by page', 'Key pages first, then the full build', 'A quote that comes with the preview', 'Before-and-after photos, if you send them'],
+  ],
 };
 
 // The free preview dialog on each industry page (the hero's Free preview button and the custom pricing card open it).

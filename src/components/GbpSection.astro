@@ -23,13 +23,18 @@ const { seoKey, heading: custom, tint = false, open = false, tone, below, flat, 
 const keep = ['AI', 'SEO', 'HVAC', 'Lake', 'Mary', 'FL', 'Google'];
 const sentence = (t: string) => t.split(' ').map((w, i) => (i === 0 || keep.includes(w.replace(/[^A-Za-z]/g, '')) ? w : w.toLowerCase())).join(' ');
 const heading = custom ?? `${sentence(pageSeo[seoKey].focus)} in ${LOCATION}`;
+// One of the hours wordings, picked from the section's heading (each page always gets the same one; seed 30 spreads
+// the current 19 headings 4, 4, 4, 3, 4 across the five wordings)
+const hv = site.hoursVariants;
+const pick = [...heading].reduce((acc, ch) => (Math.imul(acc, 31) + ch.charCodeAt(0)) >>> 0, 30) % hv.length;
+const hours = hv[pick] ?? site.hours;
 ---
 <Sec tint={tint} tone={tone} open={open} below={below} flat={flat} above={above} grad={grad}>
   <div class="wrap location">
     <div>
       <h2 id="gbp-heading" class="h2"><a href="/contact">{heading}</a></h2>
       <dl class="gbp-facts">
-        <dt>Hours</dt><dd>{site.hours}</dd>
+        <dt>Hours</dt><dd>{hours}</dd>
       </dl>
       <!-- One button: beside the hours on desktop, moved under the map on phones and tablets (CSS order) -->
       <a class="btn btn-ghost loc-btn-side" href="/contact">Contact me</a>

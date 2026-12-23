@@ -15,7 +15,7 @@ import FinalCta from '../../components/FinalCta.astro';
 import GbpSection from '../../components/GbpSection.astro';
 import Founder from '../../components/Founder.astro';
 import PreviewForm from '../../components/PreviewForm.astro';
-import { industryPages, industries, previewDialogs, servicePages } from '../../data/site';
+import { industryPages, industries, previewDialogs, planLists, servicePages } from '../../data/site';
 import { industrySchemas } from '../../data/schema';
 import { seoFor } from '../../data/seo';
 
@@ -33,8 +33,8 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
 // The free preview opens in a dialog on the page (the two choices, then the custom form) instead of going to
 // /free-preview. The custom pricing card opens the form directly, without the back link.
 const pv = previewDialogs[slug];
-// The full plan features, the same lists as the web design page's pricing cards
-const planItems: string[][] = servicePages['website-design'].pricing.tiers.map((t: { items: string[] }) => t.items);
+// The full plan features, worded for this trade (the web design page's lists if a trade has none)
+const planItems: string[][] = planLists[slug] ?? servicePages['website-design'].pricing.tiers.map((t: { items: string[] }) => t.items);
 const dialog = !!pv;
 import InteriorScenes from '../../components/InteriorScenes.astro';
 ---
@@ -158,6 +158,9 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
   <GbpSection seoKey={p.key} heading={p.gbpHeading} flat="bottom" />
   {dialog && (
     <dialog class="pv-dialog" id="pv-dialog" aria-labelledby="pv-title">
+      <!-- Added to the page on first open, so the dialog's labels and form aren't part of the page text Google reads.
+           Every button that opens it is still a real link to /free-preview. -->
+      <template id="pv-tpl">
       <button class="pv-close" type="button" aria-label="Close" data-pv-close>&times;</button>
       <div class="pv-state" data-pv-state="choose">
         <h2 class="h2" id="pv-title">Your free {pv.noun} preview</h2>
@@ -183,6 +186,7 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
         <h2 class="h2" id="pv-custom-title">{pv.formTitle}</h2>
         <div class="form-panel"><PreviewForm industry={pv.industry} /></div>
       </div>
+      </template>
     </dialog>
   )}
   {dialog && (
@@ -190,10 +194,26 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
       const dlg = document.getElementById('pv-dialog') as HTMLDialogElement | null;
       if (dlg && typeof dlg.showModal === 'function') {
         const html = document.documentElement;
-        const back = dlg.querySelector<HTMLElement>('[data-pv-back]');
+        let built = false;
+        // First open: copy the template into the dialog, wire its buttons and set up its form like the page's others
+        const build = () => {
+          if (built) return;
+          built = true;
+          const tpl = dlg.querySelector<HTMLTemplateElement>('#pv-tpl');
+          if (tpl) dlg.appendChild(tpl.content.cloneNode(true));
+          dlg.querySelector('[data-pv-close]')?.addEventListener('click', () => dlg.close());
+          dlg.querySelector('[data-pv-custom]')?.addEventListener('click', () => show('custom'));
+          dlg.querySelector('[data-pv-back]')?.addEventListener('click', () => show('choose'));
+          // Browsing closes the dialog; the link's own #designs jump then lands with the four designs showing
+          dlg.querySelector('[data-pv-browse]')?.addEventListener('click', () => { html.classList.remove('pv-lock'); dlg.close(); });
+          const form = dlg.querySelector<HTMLFormElement>('form[data-lead-form]');
+          const bind = (window as unknown as { bindLeadForm?: (f: HTMLFormElement) => void }).bindLeadForm;
+          if (form && bind) bind(form);
+        };
         // custom-direct: the custom form on its own (from the custom pricing card), with no way back to the choices
         const show = (mode: string) => {
           const state = mode === 'custom-direct' ? 'custom' : mode;
+          const back = dlg.querySelector<HTMLElement>('[data-pv-back]');
           if (back) back.hidden = mode === 'custom-direct';
           dlg.querySelectorAll<HTMLElement>('[data-pv-state]').forEach((el) => { el.hidden = el.dataset.pvState !== state; });
           dlg.setAttribute('aria-labelledby', state === 'custom' ? 'pv-custom-title' : 'pv-title');
@@ -204,6 +224,7 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
           // the mobile menu's Free preview button: close the menu behind the dialog
           const burger = document.querySelector<HTMLButtonElement>('.burger');
           if (burger?.getAttribute('aria-expanded') === 'true') burger.click();
+          build();
           show(state);
           if (!dlg.open) { dlg.showModal(); html.classList.add('pv-lock'); }
         };
@@ -214,11 +235,6 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
           e.preventDefault();
           open(a.dataset.pvOpen || 'choose');
         }));
-        dlg.querySelector('[data-pv-close]')?.addEventListener('click', () => dlg.close());
-        dlg.querySelector('[data-pv-custom]')?.addEventListener('click', () => show('custom'));
-        dlg.querySelector('[data-pv-back]')?.addEventListener('click', () => show('choose'));
-        // Browsing closes the dialog; the link's own #designs jump then lands with the four designs showing
-        dlg.querySelector('[data-pv-browse]')?.addEventListener('click', () => { html.classList.remove('pv-lock'); dlg.close(); });
         // A click on the dimmed backdrop (outside the panel) closes it
         dlg.addEventListener('click', (e) => {
           if (e.target !== dlg) return;

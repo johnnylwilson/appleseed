@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+// The excerpt shows only on the blog index (each one appears once); service pages and related posts show the title alone
 interface Props { post: CollectionEntry<'blog'>; excerpt?: boolean }
-const { post, excerpt = true } = Astro.props;
+const { post, excerpt = false } = Astro.props;
 ---
 <a class="post-card" href={`/blog/${post.id}`}>
   <span class="tag">{post.data.service}</span>
