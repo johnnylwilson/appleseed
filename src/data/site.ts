@@ -927,8 +927,8 @@ export const servicePages: Record<string, any> = {
       title: ['Website design', 'pricing'],
       intro: 'One launch fee to build and publish your site.',
       tiers: [
-        { name: 'Template site', launch: '$279', blurb: 'One of four proven designs, set up for your industry and your business.', items: ['Your logo, colors, fonts and copy', 'Up to 3 services', 'Up to 3 service areas', 'Up to 2 office locations', 'Local SEO built in: page titles, schema and a page for each service'] },
-        { name: 'Custom site', launch: '$679+', blurb: 'A design made from scratch around your brand, sized to fit your business.', items: ['A one-of-a-kind design', 'As many services, offices and service areas as you need', 'Local SEO optimization for every service and area page', 'A preview of key pages first', 'Your quote arrives with the preview', 'Your own photos added at launch, if you send them'] },
+        { name: 'Template site', launch: '$279', blurb: 'One of four proven designs, set up for your industry and your business.', items: ['Your logo, colors, fonts and copy', 'Up to 3 services', 'Up to 3 service areas', 'Up to 2 office locations', 'Local SEO built in: page titles, schema and a page for each service', 'Ready for AI search, with clear business details'] },
+        { name: 'Custom site', launch: '$679+', blurb: 'A design made from scratch around your brand, sized to fit your business.', items: ['A one-of-a-kind design', 'As many services, offices and service areas as you need', 'Local SEO optimization for every service and area page', 'Ready for AI search, with structured data on every page', 'A preview of key pages first', 'Your quote arrives with the preview', 'Your own photos added at launch, if you send them'] },
       ],
       note: 'The build is paid once. Management after that is optional and can be canceled anytime.',
     },

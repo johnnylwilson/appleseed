@@ -15,7 +15,7 @@ import FinalCta from '../../components/FinalCta.astro';
 import GbpSection from '../../components/GbpSection.astro';
 import Founder from '../../components/Founder.astro';
 import PreviewForm from '../../components/PreviewForm.astro';
-import { industryPages, industries, previewDialogs } from '../../data/site';
+import { industryPages, industries, previewDialogs, servicePages } from '../../data/site';
 import { industrySchemas } from '../../data/schema';
 import { seoFor } from '../../data/seo';
 
@@ -33,6 +33,8 @@ const stepIcons = ['i-chat', 'i-pages', 'i-check'];
 // The free preview opens in a dialog on the page (the two choices, then the custom form) instead of going to
 // /free-preview. The custom pricing card opens the form directly, without the back link.
 const pv = previewDialogs[slug];
+// The full plan features, the same lists as the web design page's pricing cards
+const planItems: string[][] = servicePages['website-design'].pricing.tiers.map((t: { items: string[] }) => t.items);
 const dialog = !!pv;
 import InteriorScenes from '../../components/InteriorScenes.astro';
 ---
@@ -127,14 +129,14 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
           <article class="plan">
             <h3>{t.name}</h3>
             <p class="plan-price"><b>{t.launch}</b><span>launch</span></p>
-            <p class="plan-blurb" style="flex:1">{t.blurb}</p>
+            <p class="plan-blurb">{t.blurb}</p>
+            <ul>{(planItems[i] ?? []).map((x) => <li><Icon name="check" />{x}</li>)}</ul>
             {dialog
               ? (i === 0 ? <a class="btn btn-coral" href="#designs">See templates</a> : <a class="btn btn-coral" href="/free-preview#custom" data-pv-open="custom-direct">Get my free preview</a>)
               : <a class="btn btn-coral" href="/free-preview">Get my free preview</a>}
           </article>
         ))}
       </div>
-      <p class="plans-note"><a class="text-link" href="/website-design#pricing">Compare both plans in full <span aria-hidden="true">&rarr;</span></a></p>
     </div>
   </section>
 
