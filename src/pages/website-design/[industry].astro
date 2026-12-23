@@ -171,7 +171,7 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
           </article>
           <article class="choice">
             <span class="circle circle--sm"><MotionIcon name="i-edit" delay={140} /></span>
-            <h3>Ask for a custom design</h3>
+            <h3>Get a custom site</h3>
             <p>{pv.custom}</p>
             <p class="choice-price"><b>From $679</b> launch</p>
             <button class="btn btn-ghost" type="button" data-pv-custom>Request a custom preview</button>
@@ -201,11 +201,16 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
           if (state === 'custom') setTimeout(() => dlg.querySelector<HTMLInputElement>('input[name="name"]')?.focus(), 30);
         };
         const open = (state: string) => {
+          // the mobile menu's Free preview button: close the menu behind the dialog
+          const burger = document.querySelector<HTMLButtonElement>('.burger');
+          if (burger?.getAttribute('aria-expanded') === 'true') burger.click();
           show(state);
           if (!dlg.open) { dlg.showModal(); html.classList.add('pv-lock'); }
         };
         dlg.addEventListener('close', () => html.classList.remove('pv-lock'));
-        document.querySelectorAll<HTMLAnchorElement>('[data-pv-open]').forEach((a) => a.addEventListener('click', (e) => {
+        // Every free preview button on the page opens the dialog (header, hero, steps, closing call to action);
+        // the custom pricing card opens the custom form directly
+        document.querySelectorAll<HTMLAnchorElement>('[data-pv-open], a[href="/free-preview"]').forEach((a) => a.addEventListener('click', (e) => {
           e.preventDefault();
           open(a.dataset.pvOpen || 'choose');
         }));
