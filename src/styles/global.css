@@ -1442,4 +1442,5 @@ html.pv-lock { overflow: hidden; }
 
 /* Free audit: the title centered above both columns */
 .hero--audit .audit-head { text-align: center; max-width: 960px; margin: 0 auto 40px; }
+.hero--audit .audit-head .display { max-width: none; margin-left: auto; margin-right: auto; }
 .hero--audit .form-layout > div > .sub:first-child { margin-top: 0; }

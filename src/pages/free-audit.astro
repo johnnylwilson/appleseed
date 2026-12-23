@@ -19,11 +19,11 @@ const checks = [
 <BaseLayout title={seo.title} description={seo.description} current="free-audit" schema={pageSchema('ContactPage', '/free-audit', 'free-audit')}>
   <section class="hero hero--grid hero--audit">
     <div class="wrap audit-head">
-      <h1 class="display">A free audit of your website</h1>
+      <h1 class="display">Get your free search audit</h1>
     </div>
     <div class="wrap form-layout">
       <div>
-        <p class="sub">Send me your site and I'll check how your business shows up on Google and in AI search answers. You'll hear what I found and what I'd fix first.</p>
+        <p class="sub">Send me your site and I'll check how your business shows up on Google and in AI search answers. You'll see what I found with a list of recommendations.</p>
         <h2 class="list-title">What the audit covers</h2>
         <ul class="audit-checks">
           {checks.map((c, i) => <li><span class="circle circle--xs"><MotionIcon name={c.m} delay={i * 140} /></span><div><b>{c.t}</b><span>{c.d}</span></div></li>)}
