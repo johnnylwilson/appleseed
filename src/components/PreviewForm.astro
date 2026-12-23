@@ -6,9 +6,11 @@ import { site } from '../data/site';
 interface Props {
   // Set on the template pages: the design the visitor is requesting
   template?: { name: string; number: number };
+  // Prefills the industry field (the land surveyors preview dialog)
+  industry?: string;
 }
 
-const { template } = Astro.props;
+const { template, industry } = Astro.props;
 const id = template ? 'template' : 'custom';
 const formName = template ? `Template preview request: Template ${template.number}, ${template.name}` : 'Custom site preview request';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
@@ -31,7 +33,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
   </div>
   <div class="row">
     <div class="field"><label for={`${id}-site`}>Current website <span class="opt">(optional)</span></label><input id={`${id}-site`} name="current_website" inputmode="url" placeholder="yourbusiness.com" /></div>
-    <div class="field"><label for={`${id}-industry`}>Industry</label><input id={`${id}-industry`} name="industry" placeholder="e.g. Roofing" required /></div>
+    <div class="field"><label for={`${id}-industry`}>Industry</label><input id={`${id}-industry`} name="industry" placeholder="e.g. Roofing" value={industry} required /></div>
   </div>
 
   <fieldset class="field-group">

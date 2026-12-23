@@ -535,11 +535,14 @@ mm.add(conditions, (ctx) => {
         if (node) { gsap.set(node, { scale: .7 }); tl.to(node, { scale: 1, duration: .6, ease: 'back.out(1.5)' }, .15); }
         const img = iconOf(li);
         if (img) tl.call(() => replayIcon(img), [], .1);
+        // The line to the next step follows the scroll: it grows while this step passes the same point on screen,
+        // so each line picks up where the one above finished (several short steps can be in view at once, and
+        // play-once timelines would fill their lines together)
         if (i < all.length - 1) {
           const fill = document.createElement('span');
           fill.className = 'sc-fill'; fill.setAttribute('aria-hidden', 'true');
           li.appendChild(fill);
-          tl.to(fill, { scaleY: 1, duration: 1, ease: 'power1.inOut' }, .4);
+          gsap.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 62%', end: 'bottom 62%', scrub: .4 } });
         }
         onView(li, tl, 'top 82%');
       });

@@ -4,7 +4,7 @@ These Client Policies apply to the website and marketing services that Appleseed
 
 ## 1. How Our Services Work
 
-We build a free preview of your website first. You review it with no obligation and pay nothing unless you choose to launch it. Launched websites come with a monthly plan that covers hosting, maintenance and the ongoing work described on our website. Local SEO projects are scoped and quoted separately.
+We build a free preview of your website first. You review it with no obligation and pay nothing unless you choose to launch it. After launch, you can manage the website yourself, or you can add optional monthly management, which covers hosting, maintenance and the ongoing work described on our website. After handoff, you can hire us for changes as needed, quoted separately. Local SEO projects are scoped and quoted separately.
 
 ## 2. Eligibility and Authority
 
@@ -12,13 +12,13 @@ You must be at least 18 years old to use our services. If you accept these polic
 
 ## 3. Fees, Payment and Billing
 
-**3.1 Pricing.** Website plans have a one-time launch fee and a monthly fee. The monthly fee covers the services listed for your plan. Edits to your site, redesigns, new features and larger projects are not included and are quoted separately.
+**3.1 Pricing.** Websites have a one-time launch fee. Monthly management is optional, and its monthly fee covers the services listed for your plan. Edits to your site, redesigns, new features, content management setups and larger projects are not included and are quoted separately.
 
-**3.2 Recurring charges.** By starting a monthly plan, you authorize us to bill the monthly fee each month until the plan is cancelled.
+**3.2 Recurring charges.** Recurring charges apply only to clients who choose monthly management. By starting a monthly management plan, you authorize us to bill the monthly fee each month until the plan is cancelled. A website you manage yourself has no recurring charges.
 
 **3.3 Launch fees are not refundable.** Launch fees cover building and publishing your website after you approve the preview. They are not refundable once paid, except where the law requires a refund.
 
-**3.4 Monthly fees.** Monthly fees are billed in advance. Fees for a month that has already been billed are not refunded, in full or in part.
+**3.4 Monthly fees.** Monthly management fees are billed in advance. Fees for a month that has already been billed are not refunded, in full or in part.
 
 **3.5 Late or failed payments.** If a payment is late or fails, we will let you know and give you a reasonable chance to bring the account current. If it stays unpaid after that notice, we may pause hosting and maintenance until the balance is paid. Continued nonpayment may end your plan, and the website may be taken offline. We may recover reasonable collection costs where the law allows.
 
@@ -28,13 +28,15 @@ You must be at least 18 years old to use our services. If you accept these polic
 
 ## 4. Cancellation and Offboarding
 
-**4.1 Month to month.** Monthly plans have no long-term contract and no early-termination fee.
+**4.1 Month to month.** Monthly management plans have no long-term contract and no early-termination fee. Sections 4.1 to 4.3 apply to clients on monthly management.
 
-**4.2 Cancelling.** You can cancel at any time by email or by phone. No minimum notice is required. A cancellation takes effect at the end of the current billing month. That remaining time covers the work of transferring your website, domain and other assets to you. Amounts already billed or owed stay due, and no further monthly charges are made after the cancellation takes effect.
+**4.2 Cancelling.** You can cancel monthly management at any time by email or by phone. No minimum notice is required. A cancellation takes effect at the end of the current billing month. That remaining time covers the work of transferring your website, domain and other assets to you. Amounts already billed or owed stay due, and no further monthly charges are made after the cancellation takes effect.
 
 **4.3 What happens when you cancel.** When your account is paid in full, we transfer your website to you. Your domain is registered in your name and stays yours. After the transfer, we no longer host or maintain the site, so you will need your own hosting and upkeep.
 
-**4.4 Third-party services.** Accounts connected to your website, such as your domain registrar, business email or Google Business Profile, are governed by those providers' terms. After cancellation, keeping them active and paid is your responsibility.
+**4.4 Third-party services.** Accounts connected to your website, such as your domain registrar, business email or Google Business Profile, are governed by those providers' terms. After cancellation or handoff, keeping them active and paid is your responsibility.
+
+**4.5 Handoff when you manage your own website.** If you choose to manage your website yourself, once the launch fee is paid in full we hand over the site files and publish the live site on your hosting account. From then on, hosting and upkeep are your responsibility, and any changes you ask us to make are quoted separately. Ownership of the website follows section 9.
 
 ## 5. Your Responsibilities
 

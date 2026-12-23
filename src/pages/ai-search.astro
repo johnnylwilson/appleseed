@@ -127,7 +127,7 @@ const answerSvg = inlineSvg(answerRaw, 'aia', 'Illustration of a question answer
       <div class="form-panel form-panel--sticky">
         <h2>{s.formTitle}</h2>
         <p class="sub"><Icon name="clock" />Takes less than a minute</p>
-        <AuditForm id={`${slug}-ask`} formName="AI search question (AI search page)" cta="Send my question" messagePlaceholder="Tell me about your business and the questions your customers ask." />
+        <AuditForm id={`${slug}-audit`} formName={`${s.audit} (${s.name} page)`} cta="Get my free AI audit" messagePlaceholder="Tell me about your business and the questions your customers ask." />
       </div>
     </div>
   </Sec>
@@ -159,7 +159,7 @@ const answerSvg = inlineSvg(answerRaw, 'aia', 'Illustration of a question answer
 
   <Faq title={s.faqTitle} items={s.faqs} lede={s.faqLede} />
 
-  <FinalCta title={s.finalTitle} text={s.finalText} contact meta={false} band={false} grow />
+  <FinalCta title={s.finalTitle} text={s.finalText} audit="Get my free AI audit" auditHref={s.ctaHref} contact meta={false} band={false} grow />
 
   {related.length > 0 && (
     <Sec>

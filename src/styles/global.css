@@ -355,7 +355,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 .plan-monthly { color: var(--n70); font-size: 15px; margin-top: 4px; }
 .plan-monthly b { color: var(--navy); }
 .plan-blurb { margin-top: 14px; color: var(--n70); font-size: 16px; }
-.plan ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; font-size: 15px; flex: 1; }
+.plan ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; font-size: 15px; flex: 1; align-content: start; }
 .plan li { display: flex; gap: 10px; align-items: flex-start; }
 .plan li .i { width: 18px; height: 18px; color: var(--teal); margin-top: 3px; }
 .plan .btn { margin-top: 24px; align-self: flex-start; }
@@ -837,6 +837,8 @@ a.tag:hover { background: #c6dfdc; }
 
 /* Straight edges: a coloured section can end (or start) on a straight line instead of a wave */
 .sec--waved.sec--flat-top { padding-top: 104px; }
+.sec--waved.sec--flat-top.sec--top0 { padding-top: 8px; }
+#trades.sec--waved { padding-bottom: 96px; }
 .sec--waved.sec--flat-bottom { padding-bottom: 104px; }
 
 /* Hero scene fades up on arrival, then its notes appear */
@@ -1417,3 +1419,27 @@ a.tpl-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--card
 .notfound-links a:hover { border-color: var(--teal); }
 .notfound-johnny { display: block; width: 190px; margin: 40px auto 0; }
 .notfound-johnny img { width: 100%; height: auto; display: block; }
+
+/* Land surveyors free preview dialog: the two choices from /free-preview, then the custom form in the same panel */
+html.pv-lock { overflow: hidden; }
+.pv-dialog { width: min(980px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 48px 44px 44px; border: 0; border-radius: var(--card-r); background: var(--p50); color: var(--navy); overflow: auto; overscroll-behavior: contain; }
+.pv-dialog::backdrop { background: rgba(34, 41, 70, .62); }
+.pv-dialog .h2 { text-align: center; margin-bottom: 28px; }
+.pv-dialog .choice { box-shadow: 0 0 0 1px var(--card-line); }
+.pv-dialog .choice h3 { font-size: 26px; margin-top: 4px; }
+.pv-dialog .choice .circle { margin-bottom: 16px; }
+.pv-close { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--navy); font-size: 30px; line-height: 1; cursor: pointer; }
+.pv-close:hover, .pv-close:focus-visible { background: var(--p100); }
+.pv-back { background: none; border: 0; padding: 0; font: inherit; font-size: 15px; cursor: pointer; display: inline-flex; gap: 6px; margin-bottom: 14px; }
+.pv-dialog [data-pv-state="custom"] { max-width: 640px; margin: 0 auto; }
+.pv-dialog [data-pv-state="custom"] .h2 { margin-bottom: 22px; }
+.pv-dialog .form-panel { box-shadow: 0 0 0 1px var(--card-line); }
+@media (max-width: 640px) {
+  .pv-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); padding: 52px 20px 24px; }
+  .pv-dialog .form-panel { padding: 24px 18px; }
+}
+.pv-dialog .choice .circle { background: var(--p50); }
+
+/* Free audit: the title centered above both columns */
+.hero--audit .audit-head { text-align: center; max-width: 960px; margin: 0 auto 40px; }
+.hero--audit .form-layout > div > .sub:first-child { margin-top: 0; }

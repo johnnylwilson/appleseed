@@ -322,8 +322,8 @@ export function areaSchema(area: { slug: string; city: string; description: stri
 // plus its FAQs and the Home > Web Design > page trail.
 // Trade pages (/website-design/<trade>): a two-node @graph (the business, as on the service pages, and the Product it
 // sells: that trade's website), plus the page's FAQ. One product with two offers, the plans in the page's pricing
-// section. Each offer's price is the launch fee ("$679+" is a starting price, so it also gets minPrice); the monthly
-// plan is a second, per-month price. Images are the trade's four design screenshots.
+// section. Each offer's price is the launch fee ("$679+" is a starting price, so it also gets minPrice). Monthly
+// management is optional and not listed. Images are the trade's four design screenshots.
 export function industrySchemas(slug: string) {
   const p = industryPages[slug];
   const seo = pageSeo[p.key];
@@ -344,7 +344,7 @@ export function industrySchemas(slug: string) {
           brand: { '@type': 'Brand', name: 'Appleseed' },
           category: 'Website design',
           audience: { '@type': 'BusinessAudience', name: p.audience ?? `${p.trade} companies` },
-          offers: p.pricing.tiers.map((t: { name: string; launch: string; monthly: string; blurb: string }) => {
+          offers: p.pricing.tiers.map((t: { name: string; launch: string; blurb: string }) => {
             const launch = num(t.launch);
             const from = t.launch.includes('+');
             return {
@@ -355,10 +355,7 @@ export function industrySchemas(slug: string) {
               price: launch,
               priceCurrency: 'USD',
               availability: 'https://schema.org/InStock',
-              priceSpecification: [
-                { '@type': 'PriceSpecification', name: 'Launch fee', priceCurrency: 'USD', ...(from ? { minPrice: launch } : { price: launch }) },
-                { '@type': 'UnitPriceSpecification', name: 'Monthly plan', priceCurrency: 'USD', price: num(t.monthly), unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
-              ],
+              priceSpecification: { '@type': 'PriceSpecification', name: 'Launch fee', priceCurrency: 'USD', ...(from ? { minPrice: launch } : { price: launch }) },
               seller: { '@id': BUSINESS_ID },
             };
           }),

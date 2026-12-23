@@ -1,8 +1,8 @@
 ---
 // Web design: new websites built from a template or custom design, with a free preview first.
 // Same section order as before, restyled: a split hero with notes around a live sample, the comparison on navy,
-// the steps beside Johnny, monthly care on a green sweep, the concept sites (unchanged), trades, the designer with the
-// apple band, pricing, a review, portfolio, FAQs, the call to action, posts and the GBP section last.
+// the steps beside Johnny, the concept sites and trades on green, the designer with the
+// apple band, pricing, optional monthly management on a green sweep, a review, portfolio, FAQs, the call to action, posts and the GBP section last.
 // Copy lives in servicePages['website-design'] (src/data/site.ts). The FAQs there also feed the FAQ schema.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -89,20 +89,8 @@ import InteriorScenes from '../components/InteriorScenes.astro';
     </div>
   </section>
 
-  <!-- Monthly care: six grouped lists on teal -->
-  <Sec tone="teal" flat="both" id="monthly" class="bg-sweep-teal sc">
-    <div class="wrap">
-      <div class="head">{s.monthly.eyebrow && <p class="eyebrow">{s.monthly.eyebrow}</p>}<h2 class="h2">{s.monthly.title[0]} {s.monthly.title[1]}</h2><p class="sub">{s.monthly.intro}</p></div>
-      <div class="cards care-cards">
-        {s.monthly.cards.map((c: { m: string; t: string; items: string[] }, i: number) => (
-          <article class="card"><span class="circle circle--sm"><MotionIcon name={c.m} delay={(i % 3) * 140} /></span><h3>{c.t}</h3><ul class="card-list">{c.items.map((x) => <li>{x}</li>)}</ul></article>
-        ))}
-      </div>
-    </div>
-  </Sec>
-
   <!-- Concept sites: unchanged -->
-  <Sec id="samples" class="sc">
+  <Sec id="samples" tone="teal" open class="sc">
     <div class="wrap">
       <div class="head"><p class="eyebrow">{s.samples.eyebrow}</p><h2 class="h2">{s.samples.title[0]} {s.samples.title[1]}</h2></div>
       <div class="samples">
@@ -116,7 +104,7 @@ import InteriorScenes from '../components/InteriorScenes.astro';
     </div>
   </Sec>
 
-  <Sec id="trades" class="sec--top0 sc">
+  <Sec id="trades" tone="teal" flat="top" open class="sec--top0 sc">
     <div class="wrap">
       <div class="head"><p class="eyebrow">{s.trades.eyebrow}</p><h2 class="h2">{s.trades.title[0]} {s.trades.title[1]}</h2></div>
       <ul class="trades">
@@ -126,7 +114,7 @@ import InteriorScenes from '../components/InteriorScenes.astro';
   </Sec>
 
   <!-- The designer, with the page's one apple silhouette band behind -->
-  <Sec tint flat="bottom" id="designer" class="bg-apple sc">
+  <Sec tint flat="both" id="designer" class="bg-apple sc">
     <div class="wrap">
       <Founder title={s.designer.title} eyebrow={s.designer.eyebrow} alt="Johnny Wilson, the web designer behind Appleseed">
         <p class="body">{s.designer.text}</p>
@@ -137,21 +125,32 @@ import InteriorScenes from '../components/InteriorScenes.astro';
 
   <Sec id="pricing" class="sc">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">{s.pricing.eyebrow}</p><h2 class="h2">{s.pricing.title[0]} {s.pricing.title[1]}</h2><p class="sub">{s.pricing.intro}</p></div>
+      <div class="head">{s.pricing.eyebrow && <p class="eyebrow">{s.pricing.eyebrow}</p>}<h2 class="h2">{s.pricing.title[0]} {s.pricing.title[1]}</h2><p class="sub">{s.pricing.intro}</p></div>
       <div class="plans plans--mascot">
         <img class="plans-johnny plans-johnny--glass" src="/brand/mascot/johnny-magnifying-glass.webp" width="255" height="420" alt="Johnny, the Appleseed mascot, looking through a magnifying glass" loading="lazy" />
-        {s.pricing.tiers.map((p: { name: string; launch: string; monthly: string; blurb: string; items: string[] }) => (
+        {s.pricing.tiers.map((p: { name: string; launch: string; blurb: string; items: string[] }) => (
           <article class="plan">
             <h3>{p.name}</h3>
             <p class="plan-price"><b>{p.launch}</b><span>launch</span></p>
-            <p class="plan-monthly">then <b>{p.monthly}</b> per month</p>
             <p class="plan-blurb">{p.blurb}</p>
             <ul>{p.items.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
             <a class="btn btn-coral" href={s.ctaHref}>Get my free preview</a>
           </article>
         ))}
       </div>
-      <p class="plans-note">{s.pricing.note} <a class="text-link" href="#monthly">See what every plan includes</a></p>
+      <p class="plans-note">{s.pricing.note}</p>
+    </div>
+  </Sec>
+
+  <!-- Optional monthly management: six grouped lists on teal, after the pricing it adds to -->
+  <Sec tone="teal" flat="both" id="monthly" class="bg-sweep-teal sc">
+    <div class="wrap">
+      <div class="head">{s.monthly.eyebrow && <p class="eyebrow">{s.monthly.eyebrow}</p>}<h2 class="h2">{s.monthly.title[0]} {s.monthly.title[1]}</h2><p class="sub">{s.monthly.intro}</p></div>
+      <div class="cards care-cards">
+        {s.monthly.cards.map((c: { m: string; t: string; items: string[] }, i: number) => (
+          <article class="card"><span class="circle circle--sm"><MotionIcon name={c.m} delay={(i % 3) * 140} /></span><h3>{c.t}</h3><ul class="card-list">{c.items.map((x) => <li>{x}</li>)}</ul></article>
+        ))}
+      </div>
     </div>
   </Sec>
 
