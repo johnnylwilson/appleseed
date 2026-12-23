@@ -1,7 +1,7 @@
 ---
 // Where the Local SEO and AI search audit buttons land: an audit request for an existing website.
-// One hero: the title centered on top, then the caption, what the audit covers (animated icons) and Johnny with his magnifying glass
-// on the left, the form on the right.
+// One hero: the title, caption, what the audit covers (animated icons) and a call line
+// on the left, the form on the right (no mascot here, at Johnny's request).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { pageSchema } from '../data/schema';
 import AuditForm from '../components/AuditForm.astro';
@@ -11,25 +11,22 @@ import { seoFor } from '../data/seo';
 
 const seo = seoFor('free-audit');
 const checks = [
-  { m: 'i-pin', t: 'Google and AI search', d: 'Where you appear in Google and in AI answers today for the services and towns you care about.' },
+  { m: 'i-pin', t: 'Google and AI search', d: 'Where you appear in Google and AI today for your services and cities.' },
   { m: 'i-gbp', t: 'Your Google Business Profile', d: 'Categories, services, hours and reviews, plus anything holding the listing back.' },
   { m: 'i-pages', t: 'Your website', d: 'Service pages, content, speed, phone use and how easily Google can read it.' },
 ];
 ---
 <BaseLayout title={seo.title} description={seo.description} current="free-audit" schema={pageSchema('ContactPage', '/free-audit', 'free-audit')}>
   <section class="hero hero--grid hero--audit">
-    <div class="wrap audit-head">
-      <h1 class="display">Get your free search audit</h1>
-    </div>
     <div class="wrap form-layout">
       <div>
+        <h1 class="display">Get your free<br /> search audit</h1>
         <p class="sub">Send me your site and I'll check how your business shows up on Google and in AI search answers. You'll see what I found with a list of recommendations.</p>
         <h2 class="list-title">What the audit covers</h2>
         <ul class="audit-checks">
           {checks.map((c, i) => <li><span class="circle circle--xs"><MotionIcon name={c.m} delay={i * 140} /></span><div><b>{c.t}</b><span>{c.d}</span></div></li>)}
         </ul>
         <div class="audit-call">
-          <img src="/brand/mascot/johnny-magnifying-glass.webp" width="255" height="420" alt="Johnny, the Appleseed mascot, looking through a magnifying glass" />
           <p>Rather talk it through? Call <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p>
         </div>
       </div>
