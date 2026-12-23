@@ -283,6 +283,7 @@ mm.add(conditions, (ctx) => {
   type Build = (tl: gsap.core.Timeline) => void;
   type PinOpts = { inner?: string; keep?: string };
   const queue: { sec: Element; make: () => void }[] = [];
+  const pinTriggers = new Map<Element, ScrollTrigger>();
   const clocks: { reread: () => void }[] = [];
   const pin = (sec: Element, distance: number, build: Build, opts: PinOpts = {}) => {
     if (!PIN) return;
@@ -321,10 +322,10 @@ mm.add(conditions, (ctx) => {
       const size = () => { holder.style.height = `${(sec as HTMLElement).offsetHeight + distance + over() * .6}px`; };
       size();
       ScrollTrigger.addEventListener('refreshInit', size);
-      ScrollTrigger.create({
+      pinTriggers.set(sec, ScrollTrigger.create({
         trigger: holder, start: () => `top top+=${navH()}`, end: 'bottom bottom',
         scrub: .6, invalidateOnRefresh: true, animation: tl,
-      });
+      }));
     } });
   };
   // a step comes on: its icon (dimmed while it waits, never the text) settles to full and replays
@@ -436,6 +437,27 @@ mm.add(conditions, (ctx) => {
   queue.sort((a, b) => (a.sec.compareDocumentPosition(b.sec) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)).forEach((p) => p.make());
   // pinning moved those sections; put their drawings back on the current frame
   clocks.forEach((c) => c.reread());
+
+  // A link to a pinned section (the trade hero's "See the designs") lands where its composition is complete, with
+  // every card showing, instead of at the top of the hold before anything has come in
+  const landing = (id: string) => {
+    const el = id ? document.getElementById(id) : null;
+    const sec = el && [...pinTriggers.keys()].find((k) => k === el || k.contains(el));
+    const st = sec && pinTriggers.get(sec);
+    return st ? st.start + (st.end - st.start) * .9 : null;
+  };
+  if (pinTriggers.size) {
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.('a[href^="#"]');
+      const y = a && landing(decodeURIComponent(a.getAttribute('href')!.slice(1)));
+      if (y == null) return;
+      e.preventDefault();
+      history.pushState(null, '', a!.getAttribute('href')!);
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+    const first = landing(decodeURIComponent(location.hash.slice(1)));
+    if (first != null) window.addEventListener('load', () => setTimeout(() => window.scrollTo({ top: landing(location.hash.slice(1))!, behavior: 'auto' }), 50), { once: true });
+  }
 
   /* 2. Stats: the numbers rise in turn and Johnny steps in from the side --------------------------------------- */
   sections.forEach((sec) => {
