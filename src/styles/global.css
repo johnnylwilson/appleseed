@@ -423,7 +423,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 .post-card:hover { transform: translateY(-2px); }
 .post-card h3 { font-size: 23px; line-height: 1.2; }
 .post-card p { color: var(--n70); font-size: 15px; flex: 1; }
-.post-card .meta { margin-top: 6px; }
+.post-card .meta { margin-top: auto; padding-top: 14px; }
 .post-slot { display: block; }
 .tag { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); background: var(--t100); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
 a.tag:hover { background: #c6dfdc; }
