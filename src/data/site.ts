@@ -624,7 +624,7 @@ export const industryPages: Record<string, any> = {
         { icon: 'map', m: 'i-pin', t: 'Pages for your service towns', d: 'Each town your trucks cover gets its own page, helping you show up when people search for septic help by city name.' },
         { icon: 'star', m: 'i-star', t: 'Registration and reviews', d: 'Your septic contractor registration number can appear in the footer and next to your Google reviews, where homeowners size up septic companies.' },
         { icon: 'phone', m: 'i-chat', t: 'Useful details on every request', d: 'The form asks for the address, the service needed and any home sale date, and a call button sits nearby for problems that can\'t wait.' },
-        { icon: 'edit', m: 'i-edit', t: 'Tailored septic copy', d: 'I look at how homeowners search when a drain backs up or a buyer wants an inspection, then write every page to fit your services and the towns you reach.' },
+        { icon: 'edit', m: 'i-edit', t: 'Custom-written septic copy', d: 'I look at how homeowners search when a drain backs up or a buyer wants an inspection, then write every page to fit your services and the towns you reach.' },
       ],
     },
     designs: {
