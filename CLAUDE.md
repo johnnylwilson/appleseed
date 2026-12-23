@@ -15,6 +15,11 @@ Read this before changing copy or pages. These are decisions Johnny has already 
   and healthcare. Say "local businesses"; mention home services as one example where it helps.
 - Don't write "plain language", "plain English", "everyday words", "straight answers", "no jargon" or similar. It reads
   as templated AI copy. Just describe the work.
+- Same for recycled filler: "data, not guesswork", "transparent", "keeping you informed at every step", "I commit
+  to...", "not quick fixes", "honest reports", "real results". Say what the service actually includes instead.
+- Every claim about the service must match what the service pages say (monthly report contents, free audit,
+  estimate before work starts, tracking in analytics). Don't invent features such as a plan that "adjusts as results
+  come in".
 - No em dashes, no promises, no jargon, not salesy, first person. Use "my", never "our". Keep "I" and "my" light
   in body copy and out of headings entirely ("SEO services", not "My SEO services").
 - No redundant headers: skip the small eyebrow when it says the same thing as the heading under it.
