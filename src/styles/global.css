@@ -1440,3 +1440,4 @@ html.pv-lock { overflow: hidden; }
 }
 .pv-dialog .choice .circle { background: var(--p50); }
 
+.pv-back[hidden] { display: none; }

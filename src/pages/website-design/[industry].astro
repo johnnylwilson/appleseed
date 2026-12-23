@@ -15,7 +15,7 @@ import FinalCta from '../../components/FinalCta.astro';
 import GbpSection from '../../components/GbpSection.astro';
 import Founder from '../../components/Founder.astro';
 import PreviewForm from '../../components/PreviewForm.astro';
-import { industryPages, industries } from '../../data/site';
+import { industryPages, industries, previewDialogs } from '../../data/site';
 import { industrySchemas } from '../../data/schema';
 import { seoFor } from '../../data/seo';
 
@@ -30,9 +30,10 @@ const heroKey = industries.find((i) => i.slug === slug)?.hero;
 const hero = p.designs.items.find((x: { template: string }) => x.template === heroKey) ?? p.designs.items[0];
 const trade = p.tradeLower ?? p.trade.toLowerCase();
 const stepIcons = ['i-chat', 'i-pages', 'i-check'];
-// Land surveyors: the free preview opens in a dialog on the page (the two choices, then the custom form) instead of
-// going to /free-preview. Other trades keep the link.
-const dialog = slug === 'land-surveyors';
+// The free preview opens in a dialog on the page (the two choices, then the custom form) instead of going to
+// /free-preview. The custom pricing card opens the form directly, without the back link.
+const pv = previewDialogs[slug];
+const dialog = !!pv;
 import InteriorScenes from '../../components/InteriorScenes.astro';
 ---
 <BaseLayout title={seo.title} description={seo.description} current={p.key} schema={industrySchemas(slug)}>
@@ -128,7 +129,7 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
             <p class="plan-price"><b>{t.launch}</b><span>launch</span></p>
             <p class="plan-blurb" style="flex:1">{t.blurb}</p>
             {dialog
-              ? (i === 0 ? <a class="btn btn-coral" href="#designs">Get my free preview</a> : <a class="btn btn-coral" href="/free-preview#custom" data-pv-open="custom">Get my free preview</a>)
+              ? (i === 0 ? <a class="btn btn-coral" href="#designs">See templates</a> : <a class="btn btn-coral" href="/free-preview#custom" data-pv-open="custom-direct">Get my free preview</a>)
               : <a class="btn btn-coral" href="/free-preview">Get my free preview</a>}
           </article>
         ))}
@@ -157,19 +158,19 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
     <dialog class="pv-dialog" id="pv-dialog" aria-labelledby="pv-title">
       <button class="pv-close" type="button" aria-label="Close" data-pv-close>&times;</button>
       <div class="pv-state" data-pv-state="choose">
-        <h2 class="h2" id="pv-title">Your free surveying preview</h2>
+        <h2 class="h2" id="pv-title">Your free {pv.noun} preview</h2>
         <div class="choices">
           <article class="choice">
             <span class="circle circle--sm"><MotionIcon name="i-pages" /></span>
-            <h3>Start from a surveying design</h3>
-            <p>Pick one of the four designs on this page. I fill it in with your survey types, counties and branding, then send you a link to click through.</p>
+            <h3>Start from a {pv.noun} design</h3>
+            <p>{pv.tpl}</p>
             <p class="choice-price"><b>$279</b> launch</p>
-            <a class="btn btn-coral" href="#designs" data-pv-browse>Browse surveyor templates <Icon name="arrow" /></a>
+            <a class="btn btn-coral" href="#designs" data-pv-browse>{pv.browse} <Icon name="arrow" /></a>
           </article>
           <article class="choice">
             <span class="circle circle--sm"><MotionIcon name="i-edit" delay={140} /></span>
             <h3>Ask for a custom design</h3>
-            <p>Tell me about your firm, the surveys you handle and your offices, and I'll design key pages around your brand for you to review first.</p>
+            <p>{pv.custom}</p>
             <p class="choice-price"><b>From $679</b> launch</p>
             <button class="btn btn-ghost" type="button" data-pv-custom>Request a custom preview</button>
           </article>
@@ -177,8 +178,8 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
       </div>
       <div class="pv-state" data-pv-state="custom" hidden>
         <button class="text-link pv-back" type="button" data-pv-back><span aria-hidden="true">&larr;</span> Back to both options</button>
-        <h2 class="h2" id="pv-custom-title">A custom site for your surveying firm</h2>
-        <div class="form-panel"><PreviewForm industry="Land Surveying" /></div>
+        <h2 class="h2" id="pv-custom-title">{pv.formTitle}</h2>
+        <div class="form-panel"><PreviewForm industry={pv.industry} /></div>
       </div>
     </dialog>
   )}
@@ -187,7 +188,11 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
       const dlg = document.getElementById('pv-dialog') as HTMLDialogElement | null;
       if (dlg && typeof dlg.showModal === 'function') {
         const html = document.documentElement;
-        const show = (state: string) => {
+        const back = dlg.querySelector<HTMLElement>('[data-pv-back]');
+        // custom-direct: the custom form on its own (from the custom pricing card), with no way back to the choices
+        const show = (mode: string) => {
+          const state = mode === 'custom-direct' ? 'custom' : mode;
+          if (back) back.hidden = mode === 'custom-direct';
           dlg.querySelectorAll<HTMLElement>('[data-pv-state]').forEach((el) => { el.hidden = el.dataset.pvState !== state; });
           dlg.setAttribute('aria-labelledby', state === 'custom' ? 'pv-custom-title' : 'pv-title');
           dlg.scrollTop = 0;

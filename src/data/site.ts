@@ -725,6 +725,44 @@ export const industryPages: Record<string, any> = {
   },
 };
 
+// The free preview dialog on each industry page (the hero's Free preview button and the custom pricing card open it).
+// Written for each trade; the custom card heading is shared on purpose.
+export const previewDialogs: Record<string, { noun: string; tpl: string; browse: string; custom: string; formTitle: string; industry: string }> = {
+  roofing: { noun: 'roofing', browse: 'Browse roofing templates', industry: 'Roofing', formTitle: 'A custom site for your roofing company',
+    tpl: 'Pick one of the four designs on this page. I fill it in with your roof types, the towns you work in and your branding, then email you a working link.',
+    custom: 'Tell me about your crews, your roofing services and any offices you run, and I\'ll design key pages around your brand for you to look through first.' },
+  landscaping: { noun: 'landscaping', browse: 'Browse landscaping templates', industry: 'Landscaping', formTitle: 'A custom site for your landscaping company',
+    tpl: 'Choose one of the four designs above. Your lawn and landscape services, neighborhoods and colors go in, and a link to the working site lands in your inbox.',
+    custom: 'Describe your landscaping work, from maintenance routes to installs, and I\'ll put together key pages in a design made for your company.' },
+  hvac: { noun: 'HVAC', browse: 'Browse HVAC templates', industry: 'HVAC', formTitle: 'A custom site for your HVAC company',
+    tpl: 'Go with any of the four designs here. I set it up with your heating and cooling services, service area and logo, then send the link.',
+    custom: 'Share how your HVAC business runs, the systems you install and where your trucks go, and I\'ll design key pages for you to click through.' },
+  plumbing: { noun: 'plumbing', browse: 'Browse plumbing templates', industry: 'Plumbing', formTitle: 'A custom site for your plumbing company',
+    tpl: 'Pick a design from the four on this page and I\'ll add your plumbing services, towns and branding before sending you a working version.',
+    custom: 'Let me know which plumbing jobs you want more of and where you work, and I\'ll design the main pages around your brand first.' },
+  pool: { noun: 'pool', browse: 'Browse pool templates', industry: 'Pool service', formTitle: 'A custom site for your pool company',
+    tpl: 'Choose one of the four pool designs. Your cleaning, repair and route towns go in with your logo, and you get a link to the working site.',
+    custom: 'Tell me about your pool company, from weekly service to equipment repair, and I\'ll design key pages in a look made for your brand.' },
+  'pest-control': { noun: 'pest control', browse: 'Browse pest control templates', industry: 'Pest control', formTitle: 'A custom site for your pest control company',
+    tpl: 'Select any of the four designs above. I add the pests you treat, your territory and your branding, then send over a working link.',
+    custom: 'Walk me through your treatments, branches and service plans, and I\'ll design the key pages of a site built around your brand.' },
+  electricians: { noun: 'electrical', browse: 'Browse electrician templates', industry: 'Electrical', formTitle: 'A custom site for your electrical company',
+    tpl: 'Pick one of the four electrician designs. Your services, cities and logo go in, and a working link is sent to your inbox.',
+    custom: 'Fill me in on the electrical work you do, from panels to EV chargers, and the offices you run, and I\'ll design key pages for your brand.' },
+  'home-inspectors': { noun: 'home inspection', browse: 'Browse inspector templates', industry: 'Home inspection', formTitle: 'A custom site for your inspection company',
+    tpl: 'Go with any of the four inspection designs. I set it up with your report types, the towns you inspect in and your branding, then send the link.',
+    custom: 'Tell me about your inspection services, add-ons like radon or mold, and your offices, and I\'ll design key pages around your brand.' },
+  'land-surveyors': { noun: 'surveying', browse: 'Browse surveyor templates', industry: 'Land Surveying', formTitle: 'A custom site for your surveying firm',
+    tpl: 'Pick one of the four designs on this page. I fill it in with your survey types, counties and branding, then send you a link to click through.',
+    custom: 'Tell me about your firm, the surveys you handle and your offices, and I\'ll design key pages around your brand for you to review first.' },
+  septic: { noun: 'septic', browse: 'Browse septic templates', industry: 'Septic', formTitle: 'A custom site for your septic company',
+    tpl: 'Choose from the four septic designs. Your pumping, inspection and repair services go in with your towns and logo, and a working link follows.',
+    custom: 'Describe your septic services and the areas your trucks cover, and I\'ll design the main pages in a style made for your business.' },
+  'screen-enclosures': { noun: 'enclosure', browse: 'Browse enclosure templates', industry: 'Screen enclosures', formTitle: 'A custom site for your enclosure company',
+    tpl: 'Pick any of the four enclosure designs. I add your rescreening, repair and build services, your towns and your branding, then send a link.',
+    custom: 'Tell me about the enclosure work you do and the offices you run, and I\'ll design key pages around your brand for you to review.' },
+};
+
 // Template designs shown on /templates. Each design is demoed as a different industry on the template site;
 // a client's site uses the design with their own industry, branding and copy.
 export const templateDesigns = [
