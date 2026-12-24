@@ -33,6 +33,8 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 - Blog posts: one category each (Local SEO, Web Design or AI Search); each service page shows only its own posts.
   Vary the closing-box link wording to the service page within reason; an occasional repeat is fine once the
   natural variations run out.
+- The closing-box link always goes to the service page that matches the post's or project's category (Local SEO ->
+  /local-seo, Web Design -> /website-design, AI Search -> /ai-search), so each service page's blog silo stays intact.
 - The link to the service page in a closing box (blog posts, portfolio results) is contextual: a phrase inside a
   sentence that makes a real point, never an add-on line written just to hold the link ("To learn more about...",
   "If you'd like help, see my...", "You can see how I... on my ... page").
