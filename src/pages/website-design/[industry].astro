@@ -36,6 +36,8 @@ const pv = previewDialogs[slug];
 // The full plan features, worded for this trade (the web design page's lists if a trade has none)
 const planItems: string[][] = planLists[slug] ?? servicePages['website-design'].pricing.tiers.map((t: { items: string[] }) => t.items);
 const dialog = !!pv;
+// "an HVAC design", "an electrical design", "a roofing design"
+const article = pv && /^(HVAC|[aeiou])/i.test(pv.noun) ? 'an' : 'a';
 import InteriorScenes from '../../components/InteriorScenes.astro';
 ---
 <BaseLayout title={seo.title} description={seo.description} current={p.key} schema={industrySchemas(slug)}>
@@ -167,7 +169,7 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
         <div class="choices">
           <article class="choice">
             <span class="circle circle--sm"><MotionIcon name="i-pages" /></span>
-            <h3>Start from a {pv.noun} design</h3>
+            <h3>Start from {article} {pv.noun} design</h3>
             <p>{pv.tpl}</p>
             <p class="choice-price"><b>$279</b> launch</p>
             <a class="btn btn-coral" href="#designs" data-pv-browse>{pv.browse} <Icon name="arrow" /></a>
@@ -177,7 +179,7 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
             <h3>Get a custom site</h3>
             <p>{pv.custom}</p>
             <p class="choice-price"><b>From $679</b> launch</p>
-            <button class="btn btn-ghost" type="button" data-pv-custom>Request a custom preview</button>
+            <button class="btn btn-ghost" type="button" data-pv-custom>Get a custom preview</button>
           </article>
         </div>
       </div>
@@ -201,6 +203,8 @@ import InteriorScenes from '../../components/InteriorScenes.astro';
           built = true;
           const tpl = dlg.querySelector<HTMLTemplateElement>('#pv-tpl');
           if (tpl) dlg.appendChild(tpl.content.cloneNode(true));
+          // the page's icon observer ran before these existed: show them (each plays its drawing as it loads)
+          dlg.querySelectorAll('img.replay').forEach((i) => i.classList.add('played'));
           dlg.querySelector('[data-pv-close]')?.addEventListener('click', () => dlg.close());
           dlg.querySelector('[data-pv-custom]')?.addEventListener('click', () => show('custom'));
           dlg.querySelector('[data-pv-back]')?.addEventListener('click', () => show('choose'));

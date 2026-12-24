@@ -878,7 +878,7 @@ export const servicePages: Record<string, any> = {
       { icon: 'star', m: 'i-star', t: 'Reviews and listings', d: 'A simple routine for earning reviews, plus matching business details across the directories that count.' },
       { icon: 'chart', m: 'i-chart', t: 'Ranking and traffic tracking', d: 'Rankings and website visits measured in analytics, so you can see what each update did.' },
     ],
-    formTitle: 'Request your free SEO audit',
+    formTitle: 'Get your free SEO audit',
     processTitle: 'How your local SEO takes root',
     processIntro: 'I follow the same clear path every time. First you see where you stand, then I improve how your business shows up in Google Maps and local search. Most projects take 30 to 60 days from the audit to published updates.',
     steps: [
@@ -1139,7 +1139,7 @@ servicePages['ai-search'] = {
     { icon: 'star', m: 'i-star', t: 'Reviews and mentions', d: 'A steady routine for reviews, plus listings on the sites AI tools tend to cite.' },
     { icon: 'map', m: 'i-pin', t: 'Service area pages', d: 'A page for each town you serve, so AI tools and Google connect your services to the right places.' },
   ],
-  formTitle: 'Request your free AI audit',
+  formTitle: 'Get your free AI audit',
   processTitle: 'How the AI search work runs',
   processIntro: 'The path is close to local SEO, geared toward AI answers: a free audit first, then search upgrades for your services and service areas, and pages that answer what your customers ask.',
   steps: [

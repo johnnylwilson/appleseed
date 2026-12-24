@@ -20,7 +20,7 @@ interface Props {
   messagePlaceholder?: string;
 }
 
-const { id, formName, cta = 'Request my free audit', split = false, withServices = false, website = true, note = true, business = false, websiteRequired = false, gbp = false, messageLabel = 'Message', messagePlaceholder = 'Tell me about your business and the towns you serve.' } = Astro.props;
+const { id, formName, cta = 'Get my free audit', split = false, withServices = false, website = true, note = true, business = false, websiteRequired = false, gbp = false, messageLabel = 'Message', messagePlaceholder = 'Tell me about your business and the towns you serve.' } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
 const serviceOptions = ['Local SEO', 'AI search', 'Web design', 'Not sure yet'];
 ---
