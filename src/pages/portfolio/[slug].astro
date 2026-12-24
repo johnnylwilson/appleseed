@@ -7,6 +7,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Sec from '../../components/Sec.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import CtaPair from '../../components/CtaPair.astro';
+import { inlineMarkdown } from '../../lib/markdown';
 import { services } from '../../data/site';
 import { metaTitle } from '../../data/seo';
 import { projectSchema } from '../../data/schema';
@@ -50,8 +52,9 @@ const more = items.filter((i) => i.id !== entry.id && i.data.category === d.cate
       </picture>
     </div>
   </section>
-  <section class="wrap project-shots">
-    {hasBody && <div class="prose"><Content /></div>}
+  <!-- Screenshots first, then the write-up (projects that have one) and its results in the navy closing box,
+       like a blog post's. Projects without a write-up keep the closing call to action at the bottom. -->
+  <section class:list={['wrap project-shots', { 'project-shots--written': hasBody }]}>
     {d.images.map((im, i) => (
       <figure class="project-shot" style="margin:0">
         {im.label && <figcaption>{im.label}</figcaption>}
@@ -61,10 +64,22 @@ const more = items.filter((i) => i.id !== entry.id && i.data.category === d.cate
         </div>
       </figure>
     ))}
+    {hasBody && <div class="prose"><Content /></div>}
+    {hasBody && d.cta && (
+      <aside class="article-cta">
+        <h2>{d.cta.title}</h2>
+        <Fragment set:html={inlineMarkdown(d.cta.text)} />
+        <CtaPair />
+        <picture class="article-johnny">
+          <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-celebrating.webp" />
+          <img src="/brand/mascot/johnny-celebrating-motion.webp" width="260" height="417" alt="Johnny, the Appleseed mascot, celebrating with a fist pump" loading="lazy" />
+        </picture>
+      </aside>
+    )}
   </section>
 
   {more.length > 0 && (
-    <Sec tone="teal" grad flat="top" class="project-more">
+    <Sec tone="teal" grad flat={hasBody ? 'both' : 'top'} class="project-more">
       <div class="wrap">
         <div class="head"><h2 class="h2">More {d.category === 'Web Design' ? 'web design' : d.category} work</h2></div>
         <div class:list={["works", { "works--center": more.length < 3 }]}>{more.map((item) => <WorkCard item={item} />)}</div>
@@ -72,5 +87,5 @@ const more = items.filter((i) => i.id !== entry.id && i.data.category === d.cate
     </Sec>
   )}
 
-  <FinalCta title={d.cta?.title ?? "Want work like this for your business?"} text={d.cta?.text ?? "Request a free preview and see a working version of your next website within 24 hours."} contact meta={false} afterTint={more.length > 0} white={more.length > 0} />
+  {!hasBody && <FinalCta title={d.cta?.title ?? "Want work like this for your business?"} text={d.cta?.text ?? "Request a free preview and see a working version of your next website within 24 hours."} contact meta={false} afterTint={more.length > 0} white={more.length > 0} />}
 </BaseLayout>
