@@ -1447,3 +1447,5 @@ html.pv-lock { overflow: hidden; }
 /* Room for the back link above the custom form's title (not when the form opens on its own, without the link) */
 .pv-dialog [data-pv-state="custom"]:has(.pv-back:not([hidden])) { padding-top: 34px; }
 @media (max-width: 640px) { .pv-dialog [data-pv-state="custom"]:has(.pv-back:not([hidden])) { padding-top: 26px; } }
+/* Phone numbers never break across lines */
+a[href^="tel:"] { white-space: nowrap; }
