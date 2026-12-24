@@ -31,8 +31,10 @@ A group practice with offices in Denver, Lakewood, Westminster and Sterling need
 
 ## Design
 
-I built the site from scratch on WordPress around a soft, earthy palette: sage green navigation, warm taupe accents and plenty of open space. The home page opens with a full-width photo and a short, direct headline, and a slim bar across the top lists every office city and the phone number. Specialty pages, bios and blog posts carry the same look, so the whole site reads as one brand.
+I built the site from scratch on WordPress around a soft, earthy palette: sage green navigation, warm taupe accents and plenty of open space. The home page opens with a full-width photo and a short, direct headline, and a slim bar across the top lists every office city and the phone number. Service pages, bios and blog posts carry the same look, so the whole site reads as one brand.
 
 ## Local SEO
 
-Six specialty pages form the core of the site, each with its own page title, description, structured data, a short contact form near the top and a section of related blog posts. Each office has its own contact page with a Google map and directions, and the address matches the Google Business Profile everywhere it appears. Old pages were redirected to their new addresses, the Google Business Profile was optimized, and every page was checked for indexing after launch.
+Six service pages form the core of the site, each written around what people search for in those cities, with its own page title, description and structured data. Every service page has its own set of blog posts that link back to it, which helps the page rank. Each page is also built for conversions: a short contact form near the top, plus contact and booking buttons at natural stopping points, so a visitor who's ready to reach out never has to look for how.
+
+Each office has a location page with its Google Business Profile map and directions, the maps also appear on the home page and service pages, and the address matches the profile everywhere it appears. The Google Business Profile was set up with the right categories, services and photos to help the practice show up in Google Maps in each city.
