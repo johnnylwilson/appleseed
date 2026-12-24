@@ -1430,7 +1430,8 @@ html.pv-lock { overflow: hidden; }
 .pv-dialog .choice .circle { margin-bottom: 16px; }
 .pv-close { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--navy); font-size: 30px; line-height: 1; cursor: pointer; }
 .pv-close:hover, .pv-close:focus-visible { background: var(--p100); }
-.pv-back { background: none; border: 0; padding: 0; font: inherit; font-size: 15px; cursor: pointer; display: inline-flex; gap: 6px; margin-bottom: 14px; }
+/* Top left of the dialog, level with the close button (same top and height) */
+.pv-back { position: absolute; top: 14px; left: 24px; height: 44px; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .pv-dialog [data-pv-state="custom"] { max-width: 640px; margin: 0 auto; }
 .pv-dialog [data-pv-state="custom"] .h2 { margin-bottom: 22px; }
 .pv-dialog .form-panel { box-shadow: 0 0 0 1px var(--card-line); }
@@ -1438,7 +1439,11 @@ html.pv-lock { overflow: hidden; }
   .pv-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); padding: 52px 20px 24px; }
   .pv-dialog .form-panel { padding: 24px 18px; }
   .pv-dialog [data-pv-state="custom"] .h2 { font-size: 26px; }
+  .pv-back { left: 16px; }
 }
 .pv-dialog .choice .circle { background: var(--p50); }
 
 .pv-back[hidden] { display: none; }
+/* Room for the back link above the custom form's title (not when the form opens on its own, without the link) */
+.pv-dialog [data-pv-state="custom"]:has(.pv-back:not([hidden])) { padding-top: 34px; }
+@media (max-width: 640px) { .pv-dialog [data-pv-state="custom"]:has(.pv-back:not([hidden])) { padding-top: 26px; } }
