@@ -1468,3 +1468,6 @@ a[href^="tel:"] { white-space: nowrap; }
 @media (max-width: 760px) { .project-hero .wrap { grid-template-columns: 1fr; } }
 .project-shot { width: 100%; max-width: 820px; margin: 0 auto !important; }
 .project-shots--written .article-cta { width: 100%; max-width: 820px; margin-left: auto; margin-right: auto; }
+
+/* The headline result in the project facts: the value in teal so it stands out a little */
+.project-facts .project-result dd { color: var(--teal); }

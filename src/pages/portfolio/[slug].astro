@@ -30,7 +30,8 @@ const seo = projectSeo(d);
 const more = items.filter((i) => i.id !== entry.id && i.data.category === d.category).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---
 <BaseLayout title={metaTitle(seo.focus)} description={seo.description} current="portfolio" image={d.images[0].src} section={d.category} schema={projectSchema(d, entry.id)}>
-  <!-- Header: left aligned on a periwinkle gradient, lined up with the screenshots; Johnny waving on the right -->
+  <!-- Header: on a periwinkle gradient, in the page's reading column. Johnny waves on the right only on projects without a
+       write-up yet (on written ones he's in the results box). -->
   <section class="article-hero project-hero">
     <div class="wrap">
       <div>
@@ -42,14 +43,14 @@ const more = items.filter((i) => i.id !== entry.id && i.data.category === d.cate
             {d.type && <div><dt>Project</dt><dd>{d.type}</dd></div>}
             {d.url && <div><dt>Website</dt><dd>{d.url}</dd></div>}
             {d.note && <div><dt>Campaign</dt><dd>{d.note}</dd></div>}
-            {d.metric && <div><dt>{d.metric.label}</dt><dd>{d.metric.value}</dd></div>}
+            {d.metric && <div class="project-result"><dt>{d.metric.label}</dt><dd>{d.metric.value}</dd></div>}
           </dl>
         )}
       </div>
-      <picture class="project-johnny">
+      {!hasBody && <picture class="project-johnny">
         <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-waving.webp" />
         <img src="/brand/mascot/johnny-waving-motion.webp" width="370" height="550" alt="Johnny, the Appleseed mascot, waving hello" />
-      </picture>
+      </picture>}
     </div>
   </section>
   <!-- Screenshots first, then the write-up (projects that have one) and its results in the navy closing box,
