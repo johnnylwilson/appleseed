@@ -1454,7 +1454,6 @@ a[href^="tel:"] { white-space: nowrap; }
 .project-shots--written .prose { margin-top: 12px; }
 .project-shots--written .prose > :first-child { margin-top: 0; }
 .project-shots--written .article-cta { margin-top: 32px; }
-.project-shots--written .article-cta p { max-width: 500px; }
 /* Project pages: one reading column like a blog post. The title, facts and text share the 720px column; the
    screenshot and the results box are 820px; Johnny sits just right of the column. */
 .project-hero .wrap { max-width: none; grid-template-columns: 1fr minmax(0, 720px) 1fr; gap: 0; }

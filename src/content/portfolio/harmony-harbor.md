@@ -17,9 +17,9 @@ images:
     label: "Homepage"
 # On a project with a write-up, this is the Results box after it (paragraphs and links allowed).
 cta:
-  title: "Eight #1 rankings in Sarasota"
+  title: "Eight services at #1 in Sarasota"
   text: |
-    In Sarasota, the practice currently ranks #1 on Google for eight searches, including depression therapy, art therapy, brainspotting, DBT therapy and somatic therapy. Thirteen of the 14 Sarasota searches I track are on page one, and ten are in the top three.
+    In Sarasota, the practice currently ranks #1 on Google for eight services, including depression therapy, art therapy, brainspotting, DBT therapy and somatic therapy. Thirteen of the 14 services I track in Sarasota are on page one, and ten are in the top three.
 
     Several of those started from nothing or close to it. Depression therapy in Sarasota wasn't ranking at all before the work and now holds the top spot, borderline personality disorder therapy climbed from outside the top 10 to #1, and anxiety therapy went from unranked to #4. The [local search optimization](/local-seo) reaches past the office city too, with somatic therapy at #2 in Venice and DBT therapy at #2 in Bradenton.
 ---
