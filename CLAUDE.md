@@ -33,6 +33,15 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 - Blog posts: one category each (Local SEO, Web Design or AI Search); each service page shows only its own posts.
   Vary the closing-box link wording to the service page within reason; an occasional repeat is fine once the
   natural variations run out.
+- The link to the service page in a closing box (blog posts, portfolio results) is contextual: a phrase inside a
+  sentence that makes a real point, never an add-on line written just to hold the link ("To learn more about...",
+  "If you'd like help, see my...", "You can see how I... on my ... page").
+- Portfolio write-ups: a high-level overview, about 250 to 400 words. One brief line about the practice or business,
+  then Design (the branded look), Local SEO (rankings, conversions, Google Business Profile and Maps, blog posts
+  supporting each service page) and the results in the closing box. Use the business name only in the title, URL
+  and required meta description, so the page doesn't rank for the client's name. No owner or staff names. Say
+  "service pages", not "specialty pages". No dates ("currently", not "as of December"). Results come from Johnny's
+  rankings (before and after where possible); never invent numbers.
 
 ## Appleseed brand (applies to every page)
 - Fonts: Fraunces (medium cut) for headings, DM Sans for body and UI (Dec 2026 trial, after DM Serif Display and

@@ -10,7 +10,7 @@ date: "2026-12-20"
 closing:
   title: "Keep it simple and accurate"
   text: |
-    Structured data works best as a tidy summary of what your pages already say. Get the basics right, keep them in step with your website and listings, and put most of your effort into clear, useful pages. If you want your markup checked as part of a wider look at how AI tools see your business, it's included when I review [AI visibility for local businesses](/ai-search).
+    Structured data works best as a tidy summary of what your pages already say. Get the basics right, keep them in step with your website and listings, and put most of your effort into clear, useful pages, since those are what [AI visibility for local businesses](/ai-search) depends on.
 ---
 Structured data can help AI search read your business details correctly, but it won't get you recommended on its own. It's a way of labeling facts that are already on your pages, like your name, phone, hours and services, so search engines and AI tools don't have to guess. Google says no special markup is needed to appear in its AI features, and that any markup you use should match what visitors can see.
 

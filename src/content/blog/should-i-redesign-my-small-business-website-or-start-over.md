@@ -10,7 +10,7 @@ date: "2026-12-09"
 closing:
   title: "Final thoughts"
   text: |
-    Redesign or rebuild, the goal is the same: a site that loads fast, explains what you do and where, and makes it easy to call. If you're not sure which side of the line your site is on, I'm happy to take a look and tell you straight. You can see how I approach new builds on my [small business website design](/website-design) page.
+    Redesign or rebuild, the goal is the same: a [small business website](/website-design) that loads fast, explains what you do and where, and makes it easy to call. If you're not sure which side of the line your site is on, I'm happy to take a look and tell you which way I'd go.
 ---
 Redesign your current website if it loads quickly, you can update it yourself, and it already has a page for each main service. Start over if it's slow on phones, stuck on a platform you can't edit, or built around a single page or outdated services. When more than one of those problems shows up at once, a new site is usually faster and cheaper than patching the old one.
 

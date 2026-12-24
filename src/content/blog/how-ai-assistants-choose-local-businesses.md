@@ -10,7 +10,7 @@ date: "2026-12-20"
 closing:
   title: "Where to start"
   text: |
-    AI assistants can only recommend what they can find, read and trust. A clear website with a page for each service, consistent business details everywhere you're listed, and genuine reviews give them all three. If you'd like a second set of eyes on how AI tools see your business today, checking that is where my [AI search optimization](/ai-search) starts.
+    AI assistants can only recommend what they can find, read and trust. A clear website with a page for each service, consistent business details everywhere you're listed, and genuine reviews give them all three, which is why those come first in [AI search optimization](/ai-search).
 ---
 AI assistants recommend the local businesses they can find, understand and confirm. When someone asks ChatGPT or Google's AI Mode for "a good roofer near me," the tool searches the web, reads what it finds and names the few businesses that look like the clearest match. Your website, your listings and what other people say about you all feed that decision.
 

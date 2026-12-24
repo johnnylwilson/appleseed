@@ -22,7 +22,7 @@ cta:
   text: |
     Before the new site, the practice wasn't ranking at all for anxiety therapy or depression therapy in Denver. Both are now on Google's first page, at #9 and #5, and depression therapy has reached the top three. In Westminster, LGBTQ therapy went from outside the top 30 to #9 within about a month, and EMDR therapy climbed from around #10 to #4.
 
-    Eight of the 20 searches I track for the site are currently on page one. To see how that work could look for your business, read about my [local SEO services](/local-seo) or start with a free preview.
+    With [local SEO](/local-seo) built into every service and location page, 8 of the 20 searches I track for the site are currently on page one.
 ---
 
 ## The project

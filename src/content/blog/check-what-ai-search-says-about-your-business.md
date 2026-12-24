@@ -10,7 +10,7 @@ date: "2026-12-20"
 closing:
   title: "Make it a habit"
   text: |
-    AI answers change often, so one check is a snapshot, not a verdict. Run the same questions every month or two, keep your notes in one place, and fix the sources behind any wrong detail rather than the answer itself. If you'd rather hand the checking and the fixes to someone, my [AI search services](/ai-search) cover both.
+    AI answers change often, so one check is a snapshot, not a verdict. Run the same questions every month or two, keep your notes in one place, and fix the [sources AI search relies on](/ai-search) behind any wrong detail rather than the answer itself.
 ---
 You can check what AI search says about your business by asking the tools the same questions your customers ask, then writing down what they get right, what they get wrong and who they name instead. It takes about 20 minutes, and it shows you exactly where to start.
 

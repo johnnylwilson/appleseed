@@ -10,7 +10,7 @@ date: "2026-11-25"
 closing:
   title: "Bottom line"
   text: |
-    Google Business Profile posts aren't a ranking shortcut, and they don't need to be. Treat them as a quick, free way to make your listing more useful to the people already looking at it. Post regularly, keep it specific, and pair it with the work that does move rankings. If you'd like help putting that whole picture together, get in touch about my [local SEO services](/local-seo).
+    Google Business Profile posts aren't a ranking shortcut, and they don't need to be. Treat them as a quick, free way to make your listing more useful to the people already looking at it. Post regularly, keep it specific, and pair it with the [local SEO work](/local-seo) that does move rankings.
 ---
 Google Business Profile posts don't appear to be a direct ranking factor, so posting on its own probably won't move you up the map pack. Where they help is with the people who already found your listing. A recent, useful post shows your business is active, answers questions before someone calls, and gives them a reason to choose you. That makes posts a small but worthwhile part of a local SEO plan.
 
