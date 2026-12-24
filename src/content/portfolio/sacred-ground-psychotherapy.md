@@ -7,7 +7,11 @@ order: 3
 # Shown as plain text, not a link.
 url: "sgpsych.com"
 # One-sentence intro under the title.
-summary: "A site upgrade for Sacred Ground Psychotherapy, based in Keller, Texas."
+summary: "A site upgrade for a relationship-focused therapy practice in Keller, Texas."
+# Headline result in the project facts under the title.
+metric:
+  label: "Page one"
+  value: "21 of 26 services"
 # Meta description. Must include "Sacred Ground Psychotherapy Local SEO", "Lake Mary, FL", and "Appleseed".
 description: "See the Sacred Ground Psychotherapy Local SEO project from Appleseed in Lake Mary, FL, a site upgrade for a Keller, Texas business."
 # The first image is the card preview and the share image. All of them show on the project page.
@@ -15,8 +19,23 @@ images:
   - src: "/images/portfolio/sacred-ground.jpg"
     alt: "Sacred Ground Psychotherapy homepage with the headline Where healing isn\u2019t just learned, it\u2019s felt and a Book Now button"
     label: "Homepage"
-# Closing call to action on this project's page.
+# On a project with a write-up, this is the Results box after it (paragraphs and links allowed).
 cta:
-  title: "Is your practice's site due for an upgrade?"
-  text: "Share the address and I'll send a free preview of an updated version, built on the content you already have."
+  title: "Page one for 21 of 26 services"
+  text: |
+    In Keller, where the office is, the practice currently ranks #1 on Google for grief counseling, Catholic therapy and couples intensives, and nine of the ten services I track there are on page one. Across Keller and the nearby cities, 21 of the 26 services I track are on page one, 12 are in the top three and five hold the #1 spot.
+
+    Those gains came on a site that was already live. Grief counseling in Keller climbed from the low teens to #1, Christian counseling in Keller went from barely ranking to #6, and premarital counseling in Southlake rose from unranked to #2. The [local SEO upgrade](/local-seo) also took Catholic therapy in Trophy Club from unranked to #1.
 ---
+
+## The project
+
+A relationship-focused therapy practice in Keller, Texas had a site it liked that wasn't pulling its weight in search. The goal was to keep the look and make the site rank and convert.
+
+## Design
+
+The upgrade kept the practice's established brand: the classic serif wordmark, the bronze emblem, navy buttons and warm, close-up photography. Around it, the home page got shorter and clearer, with a welcome message that speaks to what clients are going through, service tiles right below it and the navigation pulled onto a single line. The about content was split into separate approach and team pages, the footer was simplified, and every image was compressed so pages load quickly on phones.
+
+## Local SEO
+
+Four new service pages were written around the terms people search for most, from couples therapy to grief counseling. Each one has structured data, the office map, its own blog posts linking back to it and a short contact form with booking buttons, so a visitor can reach out from wherever they are on the page. Existing posts were sorted under the right service page, the Google Business Profile was optimized, the office address was matched to it everywhere on the site, and a location page carried the site's reach into the surrounding cities.

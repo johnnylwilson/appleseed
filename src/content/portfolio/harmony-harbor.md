@@ -8,6 +8,10 @@ order: 5
 url: "harmony-harbor.com"
 # One-sentence intro under the title.
 summary: "A full website build for a counseling and wellness practice in Sarasota, Florida."
+# Headline result in the project facts under the title.
+metric:
+  label: "#1 in Sarasota"
+  value: "8 services"
 # Meta description. Must include "Harmony Harbor Local SEO", "Lake Mary, FL", and "Appleseed".
 description: "See the Harmony Harbor Local SEO project from Appleseed in Lake Mary, FL, a full website build for a Sarasota, Florida business."
 # The first image is the card preview and the share image. All of them show on the project page.

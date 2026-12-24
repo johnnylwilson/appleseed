@@ -8,6 +8,10 @@ order: 4
 url: "betterlifecolorado.com"
 # One-sentence intro under the title.
 summary: "A full website build for a therapy practice with four offices in Colorado."
+# Headline result in the project facts under the title.
+metric:
+  label: "Page one"
+  value: "8 of 20 services"
 # Meta description. Must include "Better Life Therapy Local SEO", "Lake Mary, FL", and "Appleseed".
 description: "See the Better Life Therapy Local SEO project from Appleseed in Lake Mary, FL, a full website build for four Colorado locations."
 # The first image is the card preview and the share image. All of them show on the project page.
