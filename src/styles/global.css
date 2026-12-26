@@ -1473,3 +1473,9 @@ a[href^="tel:"] { white-space: nowrap; }
 .project-facts .project-result { background: var(--t100); border-radius: 12px; padding: 8px 14px; margin: -8px 0; }
 @media (max-width: 640px) { .project-facts .project-result { margin: 4px 0 0; } }
 .project-facts .project-result dt, .project-facts .project-result dd { color: var(--teal); }
+
+/* Closing box on phones: no mascot, less inner padding so the text has room */
+@media (max-width: 640px) {
+  .article-johnny { display: none; }
+  .article-cta { padding: 32px 22px; }
+}
