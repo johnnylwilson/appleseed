@@ -38,6 +38,6 @@ The look takes its cue from the practice's wave logo and coastal setting: a sky 
 
 ## Local SEO
 
-Each type of therapy the practice offers has its own service page, built around how people in Sarasota search for it, and a second round of work added five more for the conditions clients ask about most. Every service page pairs a short contact form near the top with booking buttons further down, so visitors can reach out the moment they're ready, and a set of blog posts links back to each one to strengthen its rankings.
+Each type of therapy the practice offers has its own service page, and a second round of work added five more for the conditions clients ask about most. Keyword research set a focus keyword and supporting secondary keywords for every page, and the title tags follow one pattern: the service, then Sarasota, then the practice. Schema markup was added to the home page and the service pages, and every service page pairs a short contact form near the top with booking buttons further down, so visitors can reach out the moment they're ready.
 
-The office's Google Business Profile map appears on the home page and service pages, the address in the top bar matches the profile exactly, and the profile lists every service the site covers.
+Each service page sits at the top of its own blog silo. The posts in its category link back to it with varied anchor text, which strengthens the page's rankings without looking repetitive to Google. The verified address in the top bar matches the Google Business Profile exactly and links to the location page, the office's map appears on the home page and service pages, and the profile lists every service the site covers.

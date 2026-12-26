@@ -38,4 +38,6 @@ The upgrade kept the site's existing look: the soft aqua panel with its rounded 
 
 ## Local SEO
 
-Four new service pages were written for court-ordered therapy, anger management, domestic violence and substance abuse counselling, each with structured data, a short contact form near the top, booking buttons and its own blog posts linking back to it. Five location pages extended the site's reach to Toronto, Scarborough, Vaughan, Mississauga and Brampton. The office's Google Business Profile was optimized, its map and directions were added to the contact page, the address was matched everywhere it appears, and image compression sped up every page.
+Four new service pages were written for court-ordered therapy, anger management, domestic violence and substance abuse counselling. Each targets a focus keyword and secondary keywords from keyword research, with the title tag following the service, city and practice pattern, and each has schema markup, a short contact form near the top, booking buttons and its own blog posts linking back to it as part of a blog silo. Schema was added to the home page as well.
+
+Five location pages extended the site's reach to Toronto, Scarborough, Vaughan, Mississauga and Brampton. The office's Google Business Profile was optimized, its verified Markham address and a clickable phone number went into the header, its map and directions were added to the contact page, and image compression sped up every page.

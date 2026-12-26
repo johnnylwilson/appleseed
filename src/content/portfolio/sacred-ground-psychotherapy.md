@@ -38,4 +38,6 @@ The upgrade kept the practice's established brand: the classic serif wordmark, t
 
 ## Local SEO
 
-Four new service pages were written around the terms people search for most, from couples therapy to grief counseling. Each one has structured data, the office map, its own blog posts linking back to it and a short contact form with booking buttons, so a visitor can reach out from wherever they are on the page. Existing posts were sorted under the right service page, the Google Business Profile was optimized, the office address was matched to it everywhere on the site, and a location page carried the site's reach into the surrounding cities.
+Four new service pages were written from keyword research, from couples therapy to grief counseling, each built around a focus keyword with secondary keywords worked into the headings and copy. Title tags put the service and city first, and schema markup was added to the home page and each service page. Every page carries the office map and a short contact form with booking buttons, so a visitor can reach out from wherever they are on the page.
+
+Each service page now heads a blog silo: existing posts were sorted into the matching category and their links back to the page were rewritten with varied, contextual anchor text. The Google Business Profile was optimized, the header address was matched to it character for character along with a clickable phone number, and a location page carried the site's reach into the surrounding cities.

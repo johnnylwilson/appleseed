@@ -38,4 +38,6 @@ The upgrade kept the practice's quiet, minimal look: the thin serif wordmark, go
 
 ## Local SEO
 
-Fifteen service pages were written or rewritten around how people search, including pages for the South Asian, Asian and Latinx communities the practice serves, each listing the therapists who speak that language. Every service page has a short contact form, contact and booking buttons and a blog section, and the existing library of more than 200 posts was sorted under the right service pages and linked back to them. Each office has its own location page with a Google Business Profile map and directions, and the profiles were optimized to match.
+Fifteen service pages were written or rewritten from keyword research, each around a focus keyword with secondary keywords in the headings and copy, including pages for the South Asian, Asian and Latinx communities the practice serves. Title tags follow the service, city and practice pattern, H1 and H2 headings were corrected, and URLs were matched to the page titles with 301 redirects from the old addresses so no rankings were lost. Every service page has a short contact form, contact and booking buttons and a filtered blog section.
+
+The library of more than 200 posts was turned into blog silos, with one category per service page and each post linking back to the page it supports. Both verified office addresses appear in the header, each office has its own location page with a Google Business Profile map and directions, and the profiles were optimized to match.

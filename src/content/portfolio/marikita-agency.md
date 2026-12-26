@@ -38,4 +38,8 @@ The look is built around the products themselves. A black background makes each 
 
 ## Local SEO
 
-Each of the three services, franchise products, toys for retailers and corporate gifts, has its own page written around the searches buyers use, with headings, titles and descriptions to match. The pages are built for conversions, with a quote button in the menu and contact buttons on every page, so a visitor who finds the right product can reach out without hunting for a way to do it. I set up the Google Business Profile so the company shows in Google Maps, and the office has a location page with the map embedded. The FAQs answer the questions buyers ask before ordering, and images were compressed so the site loads quickly on phones.
+Each service has its own page built around one focus keyword, the service plus the city, such as corporate gifts in Riyadh. That keyword leads the title tag, the H1 and the meta description, and secondary keywords for related products and buyers are worked into the subheadings and the supporting sections lower on each page. Each service page was also set up as the hub of its own product silo, with the products in that category under it and linking back to it, so Google treats that page as the authority for the service.
+
+The address is woven through the whole site. Riyadh appears in every page title and in the copy, the office has its own location page, and the Google map from the Google Business Profile I set up is embedded on that page and on all three service pages, so Google sees the same business details everywhere.
+
+Schema code was added as well: LocalBusiness markup on the homepage with the address, map coordinates, phone number, hours, service area and the services offered, plus Product and Offer markup on the service pages. The pages are built for conversions, with a quote button in the menu and contact buttons on every page, and images were compressed so the site loads quickly on phones.
