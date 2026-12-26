@@ -8,10 +8,6 @@ order: 1
 url: "spacetimeist.com"
 # One-sentence intro under the title.
 summary: "A new website for a project development firm in Istanbul, built around its new brand identity."
-# Headline result in the project facts under the title.
-metric:
-  label: "Built as"
-  value: "One scrolling page"
 # Meta description. Must include "Spacetime& Web Design", "Lake Mary, FL", and "Appleseed".
 description: "See the Spacetime& Web Design project from Appleseed in Lake Mary, FL, a full build laid out as a single scrolling page."
 # The first image is the card preview and the share image. All of them show on the project page.

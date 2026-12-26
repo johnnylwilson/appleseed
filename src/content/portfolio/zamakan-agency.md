@@ -8,10 +8,6 @@ order: 2
 url: "zamakan.agency"
 # One-sentence intro under the title.
 summary: "A streamlined website for a strategy and marketing group in Riyadh, built to match its rebrand."
-# Headline result in the project facts under the title.
-metric:
-  label: "Services"
-  value: "8 on one page"
 # Meta description. Must include "Zamakan Agency Web Design", "Lake Mary, FL", and "Appleseed".
 description: "See the Zamakan Agency Web Design project from Appleseed in Lake Mary, FL, a full build with a dark, cinematic homepage."
 # The first image is the card preview and the share image. All of them show on the project page.
