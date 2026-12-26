@@ -1477,5 +1477,5 @@ a[href^="tel:"] { white-space: nowrap; }
 /* Closing box on phones: no mascot, less inner padding so the text has room */
 @media (max-width: 640px) {
   .article-johnny { display: none; }
-  .article-cta { padding: 32px 22px; }
+  .article-cta { padding: 32px 32px; }
 }

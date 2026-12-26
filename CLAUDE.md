@@ -28,8 +28,9 @@ Read this before changing copy or pages. These are decisions Johnny has already 
 - Client photos: only for custom builds, and optional ("if you send them", added at launch). Never for template
   sites, and never framed as an ongoing edit in the monthly plan.
 - No captions under section headings unless they serve an SEO purpose.
-- Only the Local SEO and AI search pages have free audit calls to action (both go to /free-audit, which covers Google
-  and AI search); everything else points to the free preview.
+- Only the Local SEO and AI search pages, and the closing boxes on their blog posts and portfolio pages, have free
+  audit calls to action ("Free SEO audit" and "Free AI audit", both to /free-audit, which covers Google and AI search);
+  everything else, including Web Design posts and projects, points to the free preview.
 - Blog posts: one category each (Local SEO, Web Design or AI Search); each service page shows only its own posts.
   Vary the closing-box link wording to the service page within reason; an occasional repeat is fine once the
   natural variations run out.

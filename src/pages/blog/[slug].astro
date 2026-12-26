@@ -20,6 +20,8 @@ const { entry, posts } = Astro.props;
 const { Content } = await render(entry);
 const post = entry.data;
 const svc = services.find((s) => s.name === post.service)!;
+const CTA: Record<string, [string, string]> = { 'Local SEO': ['Free SEO audit', '/free-audit'], 'AI Search': ['Free AI audit', '/free-audit'], 'Web Design': ['Free preview', '/free-preview'] };
+const [ctaLabel, ctaHref] = CTA[post.service];
 // Sentence case for the tag and the "More on ..." heading.
 const LABELS: Record<string, [string, string]> = { 'Local SEO': ['Local SEO', 'Local SEO'], 'Web Design': ['Web design', 'web design'], 'AI Search': ['AI search', 'AI search'] };
 const [label, labelLower] = LABELS[post.service];
@@ -45,7 +47,7 @@ const emptySlots = Array.from({ length: Math.max(0, 3 - related.length) });
     <aside class="article-cta">
       <h2>{post.closing.title}</h2>
       <Fragment set:html={inlineMarkdown(post.closing.text)} />
-      <CtaPair />
+      <CtaPair audit={ctaLabel} auditHref={ctaHref} />
       <picture class="article-johnny">
         <source media="(prefers-reduced-motion: reduce)" srcset="/brand/mascot/johnny-celebrating.webp" />
         <img src="/brand/mascot/johnny-celebrating-motion.webp" width="260" height="417" alt="Johnny, the Appleseed mascot, celebrating with a fist pump" loading="lazy" />
