@@ -17,7 +17,7 @@ description: "See the Atia Counselling Center Local SEO project from Appleseed i
 # The first image is the card preview and the share image. All of them show on the project page.
 images:
   - src: "/images/portfolio/atia-counselling.jpg"
-    alt: "Atia Counselling Centre homepage with a teal hero, consultation and booking buttons, and the office address in the top bar"
+    alt: "Homepage with a teal hero, consultation and booking buttons, and the office address in the top bar"
     label: "Homepage"
 # On a project with a write-up, this is the Results box after it (paragraphs and links allowed).
 cta:

@@ -17,7 +17,7 @@ description: "See the Sacred Ground Psychotherapy Local SEO project from Applese
 # The first image is the card preview and the share image. All of them show on the project page.
 images:
   - src: "/images/portfolio/sacred-ground.jpg"
-    alt: "Sacred Ground Psychotherapy homepage with the headline Where healing isn\u2019t just learned, it\u2019s felt and a Book Now button"
+    alt: "Homepage with the headline Where healing isn\u2019t just learned, it\u2019s felt and a Book Now button"
     label: "Homepage"
 # On a project with a write-up, this is the Results box after it (paragraphs and links allowed).
 cta:

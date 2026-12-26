@@ -17,7 +17,7 @@ description: "See the Harmony Harbor Local SEO project from Appleseed in Lake Ma
 # The first image is the card preview and the share image. All of them show on the project page.
 images:
   - src: "/images/portfolio/harmony-harbor.jpg"
-    alt: "Harmony Harbor homepage with an ocean photo, the headline Mindful Therapy For Lasting Change, and a Book Now button"
+    alt: "Homepage with an ocean photo, the headline Mindful Therapy For Lasting Change, and a Book Now button"
     label: "Homepage"
 # On a project with a write-up, this is the Results box after it (paragraphs and links allowed).
 cta:

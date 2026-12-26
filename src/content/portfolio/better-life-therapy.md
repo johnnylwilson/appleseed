@@ -17,7 +17,7 @@ description: "See the Better Life Therapy Local SEO project from Appleseed in La
 # The first image is the card preview and the share image. All of them show on the project page.
 images:
   - src: "/images/portfolio/better-life.jpg"
-    alt: "Better Life Therapy homepage with the headline Local Talk Therapy, Covered by Insurance and four Colorado locations in the top bar"
+    alt: "Homepage with the headline Local Talk Therapy, Covered by Insurance and four Colorado locations in the top bar"
     label: "Homepage"
 # Closing call to action on this project's page.
 # On a project with a write-up, this is the Results box after it (paragraphs and links allowed).

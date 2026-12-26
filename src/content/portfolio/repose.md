@@ -17,7 +17,7 @@ description: "See the Repose Local SEO project from Appleseed in Lake Mary, FL, 
 # The first image is the card preview and the share image. All of them show on the project page.
 images:
   - src: "/images/portfolio/repose.jpg"
-    alt: "Repose homepage with office addresses in the header, a soft full-width photo, and a Your Journey Starts Here button"
+    alt: "Homepage with office addresses in the header, a soft full-width photo, and a Your Journey Starts Here button"
     label: "Homepage"
 # On a project with a write-up, this is the Results box after it (paragraphs and links allowed).
 cta:

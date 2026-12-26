@@ -17,7 +17,7 @@ description: "See the Marikita Agency Local SEO project from Appleseed in Lake M
 # The first image is the card preview and the share image. All of them show on the project page.
 images:
   - src: "/images/portfolio/marikita.jpg"
-    alt: "Marikita Agency homepage with promotional products around the headline Original, Memorable Products"
+    alt: "Homepage with promotional products around the headline Original, Memorable Products"
     label: "Homepage"
 # On a project with a write-up, this is the Results box after it (paragraphs and links allowed).
 cta:
